@@ -6,14 +6,14 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 grid gap-10 md:grid-cols-4">
         <div>
           <div className="text-2xl font-bold text-white mb-3">
-            sm<span className="text-smartads-blue">◉</span>rtads
+            sm<span className="text-smartads-red">◉</span>rt<span className="text-smartads-red">ads</span>
           </div>
           <p className="text-sm text-slate-400 mb-4">
             India's leading advertising agency. We help brands plan, buy and measure campaigns across every media channel.
           </p>
           <div className="flex gap-3">
             {[Facebook, Twitter, Linkedin, Instagram, Youtube, Send].map((Icon, i) => (
-              <a key={i} href="#" className="p-2 rounded-full bg-slate-800 hover:bg-smartads-blue transition-colors">
+              <a key={i} href="#" className="p-2 rounded-full bg-slate-800 hover:bg-smartads-red transition-colors">
                 <Icon className="h-4 w-4" />
               </a>
             ))}

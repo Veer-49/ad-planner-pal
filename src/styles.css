@@ -28,36 +28,42 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-smartads-red: var(--smartads-red);
+  --color-smartads-red-dark: var(--smartads-red-dark);
   --color-smartads-blue: var(--smartads-blue);
   --color-smartads-blue-dark: var(--smartads-blue-dark);
-  --color-smartads-orange: var(--smartads-orange);
+  --color-smartads-blue-soft: var(--smartads-blue-soft);
+  --color-smartads-gold: var(--smartads-gold);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.18 0.04 260);
+  --foreground: oklch(0.2 0.02 260);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.04 260);
+  --card-foreground: oklch(0.2 0.02 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.04 260);
-  --primary: oklch(0.52 0.21 258);
+  --popover-foreground: oklch(0.2 0.02 260);
+  --primary: oklch(0.58 0.22 25);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.01 258);
+  --secondary: oklch(0.93 0.03 240);
   --secondary-foreground: oklch(0.25 0.05 260);
-  --muted: oklch(0.97 0.005 258);
-  --muted-foreground: oklch(0.55 0.03 258);
-  --accent: oklch(0.96 0.02 258);
+  --muted: oklch(0.97 0.01 240);
+  --muted-foreground: oklch(0.5 0.02 260);
+  --accent: oklch(0.93 0.03 240);
   --accent-foreground: oklch(0.25 0.05 260);
-  --destructive: oklch(0.6 0.24 27);
+  --destructive: oklch(0.58 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.92 0.01 258);
-  --input: oklch(0.92 0.01 258);
-  --ring: oklch(0.52 0.21 258);
-  --smartads-blue: oklch(0.52 0.21 258);
-  --smartads-blue-dark: oklch(0.42 0.2 258);
-  --smartads-orange: oklch(0.72 0.18 55);
+  --border: oklch(0.9 0.01 258);
+  --input: oklch(0.9 0.01 258);
+  --ring: oklch(0.58 0.22 25);
+  --smartads-red: oklch(0.58 0.22 25);
+  --smartads-red-dark: oklch(0.48 0.22 25);
+  --smartads-blue: oklch(0.82 0.06 240);
+  --smartads-blue-dark: oklch(0.55 0.11 245);
+  --smartads-blue-soft: oklch(0.93 0.03 240);
+  --smartads-gold: oklch(0.78 0.14 80);
 }
 
 .dark {
