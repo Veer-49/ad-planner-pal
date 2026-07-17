@@ -9,8 +9,74 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TvPlannerRouteImport } from './routes/tv-planner'
+import { Route as RadioPlannerRouteImport } from './routes/radio-planner'
+import { Route as ProgrammaticPlannerRouteImport } from './routes/programmatic-planner'
+import { Route as NewspaperPlannerRouteImport } from './routes/newspaper-planner'
+import { Route as MashInsightsRouteImport } from './routes/mash-insights'
+import { Route as IplBudgetEstimatorRouteImport } from './routes/ipl-budget-estimator'
+import { Route as InfluencerPlannerRouteImport } from './routes/influencer-planner'
+import { Route as DoohPlannerRouteImport } from './routes/dooh-planner'
+import { Route as CtvPlannerRouteImport } from './routes/ctv-planner'
+import { Route as CompetitionBenchmarkingRouteImport } from './routes/competition-benchmarking'
+import { Route as BudgetEstimatorRouteImport } from './routes/budget-estimator'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TvPlannerRoute = TvPlannerRouteImport.update({
+  id: '/tv-planner',
+  path: '/tv-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RadioPlannerRoute = RadioPlannerRouteImport.update({
+  id: '/radio-planner',
+  path: '/radio-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgrammaticPlannerRoute = ProgrammaticPlannerRouteImport.update({
+  id: '/programmatic-planner',
+  path: '/programmatic-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewspaperPlannerRoute = NewspaperPlannerRouteImport.update({
+  id: '/newspaper-planner',
+  path: '/newspaper-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MashInsightsRoute = MashInsightsRouteImport.update({
+  id: '/mash-insights',
+  path: '/mash-insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IplBudgetEstimatorRoute = IplBudgetEstimatorRouteImport.update({
+  id: '/ipl-budget-estimator',
+  path: '/ipl-budget-estimator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfluencerPlannerRoute = InfluencerPlannerRouteImport.update({
+  id: '/influencer-planner',
+  path: '/influencer-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoohPlannerRoute = DoohPlannerRouteImport.update({
+  id: '/dooh-planner',
+  path: '/dooh-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CtvPlannerRoute = CtvPlannerRouteImport.update({
+  id: '/ctv-planner',
+  path: '/ctv-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompetitionBenchmarkingRoute = CompetitionBenchmarkingRouteImport.update({
+  id: '/competition-benchmarking',
+  path: '/competition-benchmarking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetEstimatorRoute = BudgetEstimatorRouteImport.update({
+  id: '/budget-estimator',
+  path: '/budget-estimator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +85,186 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/budget-estimator': typeof BudgetEstimatorRoute
+  '/competition-benchmarking': typeof CompetitionBenchmarkingRoute
+  '/ctv-planner': typeof CtvPlannerRoute
+  '/dooh-planner': typeof DoohPlannerRoute
+  '/influencer-planner': typeof InfluencerPlannerRoute
+  '/ipl-budget-estimator': typeof IplBudgetEstimatorRoute
+  '/mash-insights': typeof MashInsightsRoute
+  '/newspaper-planner': typeof NewspaperPlannerRoute
+  '/programmatic-planner': typeof ProgrammaticPlannerRoute
+  '/radio-planner': typeof RadioPlannerRoute
+  '/tv-planner': typeof TvPlannerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/budget-estimator': typeof BudgetEstimatorRoute
+  '/competition-benchmarking': typeof CompetitionBenchmarkingRoute
+  '/ctv-planner': typeof CtvPlannerRoute
+  '/dooh-planner': typeof DoohPlannerRoute
+  '/influencer-planner': typeof InfluencerPlannerRoute
+  '/ipl-budget-estimator': typeof IplBudgetEstimatorRoute
+  '/mash-insights': typeof MashInsightsRoute
+  '/newspaper-planner': typeof NewspaperPlannerRoute
+  '/programmatic-planner': typeof ProgrammaticPlannerRoute
+  '/radio-planner': typeof RadioPlannerRoute
+  '/tv-planner': typeof TvPlannerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/budget-estimator': typeof BudgetEstimatorRoute
+  '/competition-benchmarking': typeof CompetitionBenchmarkingRoute
+  '/ctv-planner': typeof CtvPlannerRoute
+  '/dooh-planner': typeof DoohPlannerRoute
+  '/influencer-planner': typeof InfluencerPlannerRoute
+  '/ipl-budget-estimator': typeof IplBudgetEstimatorRoute
+  '/mash-insights': typeof MashInsightsRoute
+  '/newspaper-planner': typeof NewspaperPlannerRoute
+  '/programmatic-planner': typeof ProgrammaticPlannerRoute
+  '/radio-planner': typeof RadioPlannerRoute
+  '/tv-planner': typeof TvPlannerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/budget-estimator'
+    | '/competition-benchmarking'
+    | '/ctv-planner'
+    | '/dooh-planner'
+    | '/influencer-planner'
+    | '/ipl-budget-estimator'
+    | '/mash-insights'
+    | '/newspaper-planner'
+    | '/programmatic-planner'
+    | '/radio-planner'
+    | '/tv-planner'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/budget-estimator'
+    | '/competition-benchmarking'
+    | '/ctv-planner'
+    | '/dooh-planner'
+    | '/influencer-planner'
+    | '/ipl-budget-estimator'
+    | '/mash-insights'
+    | '/newspaper-planner'
+    | '/programmatic-planner'
+    | '/radio-planner'
+    | '/tv-planner'
+  id:
+    | '__root__'
+    | '/'
+    | '/budget-estimator'
+    | '/competition-benchmarking'
+    | '/ctv-planner'
+    | '/dooh-planner'
+    | '/influencer-planner'
+    | '/ipl-budget-estimator'
+    | '/mash-insights'
+    | '/newspaper-planner'
+    | '/programmatic-planner'
+    | '/radio-planner'
+    | '/tv-planner'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BudgetEstimatorRoute: typeof BudgetEstimatorRoute
+  CompetitionBenchmarkingRoute: typeof CompetitionBenchmarkingRoute
+  CtvPlannerRoute: typeof CtvPlannerRoute
+  DoohPlannerRoute: typeof DoohPlannerRoute
+  InfluencerPlannerRoute: typeof InfluencerPlannerRoute
+  IplBudgetEstimatorRoute: typeof IplBudgetEstimatorRoute
+  MashInsightsRoute: typeof MashInsightsRoute
+  NewspaperPlannerRoute: typeof NewspaperPlannerRoute
+  ProgrammaticPlannerRoute: typeof ProgrammaticPlannerRoute
+  RadioPlannerRoute: typeof RadioPlannerRoute
+  TvPlannerRoute: typeof TvPlannerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tv-planner': {
+      id: '/tv-planner'
+      path: '/tv-planner'
+      fullPath: '/tv-planner'
+      preLoaderRoute: typeof TvPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/radio-planner': {
+      id: '/radio-planner'
+      path: '/radio-planner'
+      fullPath: '/radio-planner'
+      preLoaderRoute: typeof RadioPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programmatic-planner': {
+      id: '/programmatic-planner'
+      path: '/programmatic-planner'
+      fullPath: '/programmatic-planner'
+      preLoaderRoute: typeof ProgrammaticPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newspaper-planner': {
+      id: '/newspaper-planner'
+      path: '/newspaper-planner'
+      fullPath: '/newspaper-planner'
+      preLoaderRoute: typeof NewspaperPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mash-insights': {
+      id: '/mash-insights'
+      path: '/mash-insights'
+      fullPath: '/mash-insights'
+      preLoaderRoute: typeof MashInsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ipl-budget-estimator': {
+      id: '/ipl-budget-estimator'
+      path: '/ipl-budget-estimator'
+      fullPath: '/ipl-budget-estimator'
+      preLoaderRoute: typeof IplBudgetEstimatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/influencer-planner': {
+      id: '/influencer-planner'
+      path: '/influencer-planner'
+      fullPath: '/influencer-planner'
+      preLoaderRoute: typeof InfluencerPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dooh-planner': {
+      id: '/dooh-planner'
+      path: '/dooh-planner'
+      fullPath: '/dooh-planner'
+      preLoaderRoute: typeof DoohPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ctv-planner': {
+      id: '/ctv-planner'
+      path: '/ctv-planner'
+      fullPath: '/ctv-planner'
+      preLoaderRoute: typeof CtvPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competition-benchmarking': {
+      id: '/competition-benchmarking'
+      path: '/competition-benchmarking'
+      fullPath: '/competition-benchmarking'
+      preLoaderRoute: typeof CompetitionBenchmarkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budget-estimator': {
+      id: '/budget-estimator'
+      path: '/budget-estimator'
+      fullPath: '/budget-estimator'
+      preLoaderRoute: typeof BudgetEstimatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +277,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BudgetEstimatorRoute: BudgetEstimatorRoute,
+  CompetitionBenchmarkingRoute: CompetitionBenchmarkingRoute,
+  CtvPlannerRoute: CtvPlannerRoute,
+  DoohPlannerRoute: DoohPlannerRoute,
+  InfluencerPlannerRoute: InfluencerPlannerRoute,
+  IplBudgetEstimatorRoute: IplBudgetEstimatorRoute,
+  MashInsightsRoute: MashInsightsRoute,
+  NewspaperPlannerRoute: NewspaperPlannerRoute,
+  ProgrammaticPlannerRoute: ProgrammaticPlannerRoute,
+  RadioPlannerRoute: RadioPlannerRoute,
+  TvPlannerRoute: TvPlannerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
