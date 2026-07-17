@@ -13,7 +13,7 @@ export function Footer() {
           </p>
           <div className="flex gap-3">
             {[Facebook, Twitter, Linkedin, Instagram, Youtube, Send].map((Icon, i) => (
-              <a key={i} href="#" className="p-2 rounded-full bg-slate-800 hover:bg-smartads-blue transition-colors">
+              <a key={i} href="#" className="p-2 rounded-full bg-slate-800 hover:bg-smartads-red transition-colors">
                 <Icon className="h-4 w-4" />
               </a>
             ))}
