@@ -61,9 +61,9 @@ function HomePage() {
               <span className="mono-label text-primary">signal live · {TOOLS.length.toString().padStart(2, "0")} planners online</span>
             </div>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[0.95]">
+            <h1 className="font-display text-6xl md:text-8xl lg:text-9xl tracking-tight leading-[0.92]">
               Media planning,<br />
-              <span className="text-primary">engineered</span> for India.
+              <em className="text-primary not-italic font-display italic">engineered</em> for India.
             </h1>
 
             <div className="mt-10 grid gap-8 md:grid-cols-[1.4fr_1fr] items-end">
@@ -201,9 +201,9 @@ function HomePage() {
             <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-8">
               <div className="max-w-xl">
                 <div className="mono-label text-primary mb-3">// custom_plan()</div>
-                <h2 className="text-3xl md:text-5xl font-semibold tracking-tight">
-                  Need a bespoke campaign plan?
-                </h2>
+              <h2 className="font-display text-4xl md:text-6xl tracking-tight">
+                Need a bespoke campaign plan?
+              </h2>
                 <p className="mt-4 text-muted-foreground text-lg">
                   Our specialists have shipped 800+ brand campaigns across India. We'll design one for yours.
                 </p>

@@ -36,7 +36,7 @@ export function ToolPageShell({ name, category, description, icon: Icon, childre
             <div className="grid place-items-center h-14 w-14 rounded-sm border border-primary/40 bg-primary/10 text-primary shrink-0">
               <Icon className="h-7 w-7" strokeWidth={1.75} />
             </div>
-            <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-foreground">{name}</h1>
+            <h1 className="font-display text-5xl md:text-7xl tracking-tight text-foreground">{name}</h1>
           </div>
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{description}</p>
         </div>
