@@ -1,60 +1,71 @@
-import { Facebook, Twitter, Linkedin, Instagram, Youtube, Send, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Twitter, Linkedin, Instagram, Youtube, Mail, Phone, MapPin, Terminal } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 grid gap-10 md:grid-cols-4">
+    <footer id="contact" className="relative border-t border-border bg-background text-foreground">
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+      <div className="relative mx-auto max-w-7xl px-4 py-16 grid gap-10 md:grid-cols-4">
         <div>
-          <div className="text-2xl font-bold text-white mb-3">
-            sm<span className="text-smartads-red">◉</span>rt<span className="text-smartads-red">ads</span>
+          <div className="flex items-center gap-2.5 mb-4">
+            <span className="grid place-items-center h-8 w-8 rounded-sm bg-primary text-primary-foreground">
+              <Terminal className="h-4 w-4" strokeWidth={2.5} />
+            </span>
+            <div className="leading-none">
+              <div className="text-lg font-semibold">smartads<span className="text-primary">/</span>lab</div>
+              <div className="mono-label text-muted-foreground mt-0.5">est. 2011 · mumbai</div>
+            </div>
           </div>
-          <p className="text-sm text-slate-400 mb-4">
-            India's leading advertising agency. We help brands plan, buy and measure campaigns across every media channel.
+          <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+            India's leading media systems studio. We plan, buy and measure campaigns across every channel with an engineer's precision.
           </p>
-          <div className="flex gap-3">
-            {[Facebook, Twitter, Linkedin, Instagram, Youtube, Send].map((Icon, i) => (
-              <a key={i} href="#" className="p-2 rounded-full bg-slate-800 hover:bg-smartads-red transition-colors">
-                <Icon className="h-4 w-4" />
+          <div className="flex gap-2">
+            {[Facebook, Twitter, Linkedin, Instagram, Youtube].map((Icon, i) => (
+              <a
+                key={i}
+                href="#"
+                className="grid place-items-center h-8 w-8 rounded-sm border border-border hover:border-primary hover:text-primary transition-colors"
+              >
+                <Icon className="h-3.5 w-3.5" />
               </a>
             ))}
           </div>
         </div>
 
         <div>
-          <h4 className="text-white font-semibold mb-4">Smart Studio</h4>
-          <ul className="space-y-2 text-sm">
+          <div className="mono-label text-primary mb-4">// studio</div>
+          <ul className="space-y-2.5 text-sm">
             {["Home", "About", "Services", "Contact", "Testimonials", "Blog"].map((l) => (
-              <li key={l}><a href="#" className="hover:text-white">{l}</a></li>
+              <li key={l}><a href="#" className="text-muted-foreground hover:text-primary transition-colors">{l}</a></li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h4 className="text-white font-semibold mb-4">Advertising</h4>
-          <ul className="space-y-2 text-sm">
+          <div className="mono-label text-primary mb-4">// channels</div>
+          <ul className="space-y-2.5 text-sm">
             {["Newspaper", "Radio", "Television", "Outdoor", "Digital", "Cinema", "Airport", "Magazine"].map((l) => (
-              <li key={l}><a href="#" className="hover:text-white">{l}</a></li>
+              <li key={l}><a href="#" className="text-muted-foreground hover:text-primary transition-colors">{l}</a></li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h4 className="text-white font-semibold mb-4">Contact</h4>
-          <ul className="space-y-3 text-sm">
-            <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 shrink-0" /> B-21, Star Trade Center, Chamunda Circle, Borivali (W), Mumbai - 400092</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" /> +91 9090700970</li>
-            <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0" /> info@smartads.in</li>
+          <div className="mono-label text-primary mb-4">// contact</div>
+          <ul className="space-y-3 text-sm text-muted-foreground">
+            <li className="flex gap-2.5"><MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary" /> B-21, Star Trade Center, Chamunda Circle, Borivali (W), Mumbai — 400092</li>
+            <li className="flex gap-2.5"><Phone className="h-4 w-4 shrink-0 text-primary" /> <span className="font-mono">+91 90907·00970</span></li>
+            <li className="flex gap-2.5"><Mail className="h-4 w-4 shrink-0 text-primary" /> info@smartads.in</li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-800">
-        <div className="mx-auto max-w-7xl px-4 py-4 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
-          <span>© {new Date().getFullYear()} SmartAds. All rights reserved.</span>
-          <div className="flex gap-4">
-            <a href="#" className="hover:text-white">Terms</a>
-            <a href="#" className="hover:text-white">Privacy</a>
-            <a href="#" className="hover:text-white">Refund</a>
-            <a href="#" className="hover:text-white">Sitemap</a>
+      <div className="relative border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 py-4 mono-label text-muted-foreground flex flex-wrap justify-between gap-2">
+          <span>© {new Date().getFullYear()} smartads/lab · all rights reserved</span>
+          <div className="flex gap-5">
+            <a href="#" className="hover:text-primary">Terms</a>
+            <a href="#" className="hover:text-primary">Privacy</a>
+            <a href="#" className="hover:text-primary">Refund</a>
+            <a href="#" className="hover:text-primary">Sitemap</a>
           </div>
         </div>
       </div>

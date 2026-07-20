@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, Search, Heart, LogIn, Menu, X } from "lucide-react";
+import { Phone, Menu, X, Terminal, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { TOOLS } from "@/lib/tools";
 
 const PRIMARY_NAV = [
-  { label: "About Us", href: "https://smartads.in/about" },
+  { label: "About", href: "https://smartads.in/about" },
   { label: "Services", href: "https://smartads.in/services" },
   { label: "Blog", href: "https://smartads.in/blog" },
   { label: "Contact", href: "https://smartads.in/contact" },
@@ -15,17 +15,25 @@ export function Header() {
   const [toolsOpen, setToolsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-border/60 shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 shrink-0">
-          <span className="text-2xl md:text-3xl font-bold tracking-tight">
-            sm<span className="text-smartads-red">◉</span>rt<span className="text-smartads-red">ads</span>
+    <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-3.5">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+          <span className="grid place-items-center h-8 w-8 rounded-sm bg-primary text-primary-foreground">
+            <Terminal className="h-4 w-4" strokeWidth={2.5} />
           </span>
+          <div className="leading-none">
+            <div className="text-lg font-semibold tracking-tight">smartads<span className="text-primary">/</span>lab</div>
+            <div className="mono-label text-muted-foreground mt-0.5">media · signal · systems</div>
+          </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 text-[15px] font-medium text-foreground/85">
+        <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-foreground/85">
           {PRIMARY_NAV.map((item) => (
-            <a key={item.label} href={item.href} className="hover:text-smartads-red transition-colors">
+            <a
+              key={item.label}
+              href={item.href}
+              className="px-3 py-2 rounded-sm hover:bg-muted hover:text-primary transition-colors"
+            >
               {item.label}
             </a>
           ))}
@@ -34,25 +42,30 @@ export function Header() {
             onMouseEnter={() => setToolsOpen(true)}
             onMouseLeave={() => setToolsOpen(false)}
           >
-            <button className="flex items-center gap-1 hover:text-smartads-red transition-colors">
-              Tools ▾
+            <button className="px-3 py-2 rounded-sm hover:bg-muted hover:text-primary transition-colors flex items-center gap-1.5">
+              Tools
+              <span className="mono-label text-primary">{TOOLS.length.toString().padStart(2, "0")}</span>
             </button>
             {toolsOpen && (
-              <div className="absolute left-0 top-full pt-3 w-[600px]">
-                <div className="rounded-lg border bg-white p-4 shadow-xl grid grid-cols-2 gap-1">
-                  {TOOLS.map((t) => (
+              <div className="absolute left-0 top-full pt-3 w-[640px]">
+                <div className="rounded-sm border border-border bg-card/95 backdrop-blur p-2 shadow-2xl grid grid-cols-2 gap-1">
+                  {TOOLS.map((t, i) => (
                     <Link
                       key={t.slug}
                       to={t.route}
-                      className="flex items-start gap-2 rounded-md p-2 hover:bg-smartads-blue-soft"
+                      className="flex items-start gap-3 rounded-sm p-2.5 hover:bg-muted group/item"
                     >
-                      <t.icon className="h-4 w-4 mt-0.5 text-smartads-red shrink-0" />
-                      <div>
-                        <div className="text-sm font-medium text-foreground">{t.name}</div>
-                        <div className="text-xs text-muted-foreground line-clamp-1">
+                      <span className="mono-label text-muted-foreground mt-1 w-6 shrink-0">
+                        {(i + 1).toString().padStart(2, "0")}
+                      </span>
+                      <t.icon className="h-4 w-4 mt-0.5 text-primary shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-medium text-foreground truncate">{t.name}</div>
+                        <div className="mono-label text-muted-foreground mt-0.5">
                           {t.category} · {t.type}
                         </div>
                       </div>
+                      <ArrowUpRight className="h-3.5 w-3.5 mt-1 text-muted-foreground opacity-0 group-hover/item:opacity-100 transition-opacity" />
                     </Link>
                   ))}
                 </div>
@@ -61,33 +74,23 @@ export function Header() {
           </div>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
-          <button aria-label="Search" className="hidden md:grid place-items-center h-9 w-9 rounded-full border border-border hover:bg-muted transition-colors">
-            <Search className="h-4 w-4" />
-          </button>
-          <a href="tel:+919004001000" className="hidden md:flex items-center gap-2 text-sm">
-            <span className="grid place-items-center h-9 w-9 rounded-full border border-border">
-              <Phone className="h-4 w-4 text-smartads-red" />
-            </span>
-            <span className="font-semibold">+91 900 400 1000</span>
+        <div className="ml-auto flex items-center gap-2">
+          <a
+            href="tel:+919090700970"
+            className="hidden md:flex items-center gap-2 px-3 py-2 rounded-sm border border-border hover:border-primary hover:text-primary transition-colors text-sm"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span className="font-mono text-xs tracking-tight">+91 90907·00970</span>
           </a>
-          <a href="#" className="hidden md:flex items-center gap-2 text-sm">
-            <span className="grid place-items-center h-9 w-9 rounded-full border border-border">
-              <LogIn className="h-4 w-4" />
-            </span>
-            <span className="font-semibold">LOGIN</span>
-          </a>
-          <button aria-label="Favorites" className="hidden md:grid place-items-center h-9 w-9 rounded-full border border-border hover:bg-muted transition-colors">
-            <Heart className="h-4 w-4" />
-          </button>
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center justify-center rounded-md bg-smartads-red px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-sm hover:bg-smartads-red-dark transition-colors leading-tight text-center"
+            className="hidden sm:inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
           >
-            Free<br className="hidden xl:inline" /> Quote
+            Get Quote
+            <ArrowUpRight className="h-4 w-4" />
           </a>
           <button
-            className="lg:hidden p-2"
+            className="lg:hidden p-2 rounded-sm border border-border"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Menu"
           >
@@ -97,21 +100,21 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t bg-white px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-border bg-card px-4 py-3 space-y-1">
           {PRIMARY_NAV.map((item) => (
-            <a key={item.label} href={item.href} className="block rounded-md p-2 text-sm hover:bg-muted">
+            <a key={item.label} href={item.href} className="block rounded-sm p-2 text-sm hover:bg-muted">
               {item.label}
             </a>
           ))}
-          <div className="pt-2 pb-1 text-xs uppercase font-semibold text-muted-foreground">Tools</div>
+          <div className="pt-3 pb-1 mono-label text-muted-foreground">// Tools</div>
           {TOOLS.map((t) => (
             <Link
               key={t.slug}
               to={t.route}
-              className="flex items-center gap-2 rounded-md p-2 hover:bg-muted text-sm"
+              className="flex items-center gap-2 rounded-sm p-2 hover:bg-muted text-sm"
               onClick={() => setMobileOpen(false)}
             >
-              <t.icon className="h-4 w-4 text-smartads-red" />
+              <t.icon className="h-4 w-4 text-primary" />
               {t.name}
             </Link>
           ))}
