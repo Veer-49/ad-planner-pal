@@ -28,55 +28,49 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  /* Legacy token names retained but repurposed to the new "Signal Lab" palette
-     so every downstream component picks up the new theme without edits. */
   --color-smartads-red: var(--smartads-red);
   --color-smartads-red-dark: var(--smartads-red-dark);
   --color-smartads-blue: var(--smartads-blue);
   --color-smartads-blue-dark: var(--smartads-blue-dark);
   --color-smartads-blue-soft: var(--smartads-blue-soft);
   --color-smartads-gold: var(--smartads-gold);
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --radius: 0.125rem;
+  --radius: 0.75rem;
 
-  /* Signal Lab — deep midnight canvas with neon lime signal */
-  --background: oklch(0.16 0.015 240);
-  --foreground: oklch(0.96 0.01 100);
-  --card: oklch(0.20 0.018 245);
-  --card-foreground: oklch(0.96 0.01 100);
-  --popover: oklch(0.20 0.018 245);
-  --popover-foreground: oklch(0.96 0.01 100);
+  /* Aurora — cool cream canvas with indigo + mint + peach accents */
+  --background: oklch(0.985 0.008 90);         /* warm cream */
+  --foreground: oklch(0.18 0.03 260);          /* deep indigo ink */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 260);
 
-  --primary: oklch(0.90 0.20 128);            /* neon lime */
-  --primary-foreground: oklch(0.16 0.02 240);
-  --secondary: oklch(0.26 0.02 245);
-  --secondary-foreground: oklch(0.96 0.01 100);
-  --muted: oklch(0.24 0.018 245);
-  --muted-foreground: oklch(0.70 0.02 240);
-  --accent: oklch(0.75 0.16 200);              /* electric cyan */
-  --accent-foreground: oklch(0.16 0.02 240);
-  --destructive: oklch(0.65 0.24 25);
+  --primary: oklch(0.52 0.22 275);             /* electric indigo */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.03 200);           /* icy blue */
+  --secondary-foreground: oklch(0.22 0.05 260);
+  --muted: oklch(0.96 0.012 90);
+  --muted-foreground: oklch(0.48 0.03 260);
+  --accent: oklch(0.85 0.15 165);              /* fresh mint */
+  --accent-foreground: oklch(0.22 0.08 200);
+  --destructive: oklch(0.60 0.24 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.30 0.02 245);
-  --input: oklch(0.30 0.02 245);
-  --ring: oklch(0.90 0.20 128);
+  --border: oklch(0.90 0.015 260);
+  --input: oklch(0.90 0.015 260);
+  --ring: oklch(0.52 0.22 275);
 
-  /* Repurposed brand tokens — same names, new personality */
-  --smartads-red: oklch(0.90 0.20 128);        /* primary neon lime */
-  --smartads-red-dark: oklch(0.80 0.19 128);
-  --smartads-blue: oklch(0.75 0.16 200);       /* electric cyan */
-  --smartads-blue-dark: oklch(0.55 0.14 210);
-  --smartads-blue-soft: oklch(0.22 0.02 245);  /* elevated dark surface */
-  --smartads-gold: oklch(0.85 0.17 85);        /* signal amber */
-}
-
-.dark {
-  --background: oklch(0.16 0.015 240);
-  --foreground: oklch(0.96 0.01 100);
+  /* Repurposed brand tokens — light-theme "cool" edition */
+  --smartads-red: oklch(0.52 0.22 275);        /* indigo primary */
+  --smartads-red-dark: oklch(0.42 0.22 275);
+  --smartads-blue: oklch(0.75 0.14 220);       /* sky */
+  --smartads-blue-dark: oklch(0.55 0.16 235);
+  --smartads-blue-soft: oklch(0.94 0.03 200);  /* icy blue surface */
+  --smartads-gold: oklch(0.82 0.15 55);        /* warm peach */
 }
 
 @layer base {
@@ -84,7 +78,7 @@
     border-color: var(--color-border);
   }
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     background-color: var(--color-background);
@@ -92,21 +86,27 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     background-image:
-      radial-gradient(1200px 600px at 85% -10%, color-mix(in oklab, var(--smartads-red) 12%, transparent), transparent 60%),
-      radial-gradient(900px 500px at -10% 20%, color-mix(in oklab, var(--smartads-blue) 10%, transparent), transparent 55%);
+      radial-gradient(1100px 600px at 90% -5%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 55%),
+      radial-gradient(700px 400px at 50% 110%, color-mix(in oklab, var(--smartads-gold) 18%, transparent), transparent 60%);
     background-attachment: fixed;
   }
   ::selection {
-    background-color: var(--smartads-red);
+    background-color: var(--primary);
     color: var(--primary-foreground);
   }
 }
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
   background-size: 42px 42px;
+}
+
+@utility dot-bg {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 @utility mono-label {
@@ -114,4 +114,10 @@
   font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
