@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Zap, Radar, Activity, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ToolCard } from "@/components/site/ToolCard";
@@ -9,14 +9,14 @@ import { TOOLS, MEDIA_TYPES, TOOL_TYPES } from "@/lib/tools";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SmartAds Tools — Media Planning & Campaign Tools" },
+      { title: "smartads/lab — Media Planning Systems" },
       {
         name: "description",
         content:
-          "Free media planning tools by SmartAds: CTV, Radio, Newspaper, DOOH, Programmatic, TV, Influencer, IPL and more.",
+          "Precision media planning tools by SmartAds: CTV, Radio, Newspaper, DOOH, Programmatic, TV, Influencer, IPL and more.",
       },
-      { property: "og:title", content: "SmartAds Tools — Media Planning & Campaign Tools" },
-      { property: "og:description", content: "Comprehensive suite of advertising planning tools." },
+      { property: "og:title", content: "smartads/lab — Media Planning Systems" },
+      { property: "og:description", content: "A precision toolkit for planning, pricing and pacing campaigns across every Indian channel." },
     ],
   }),
   component: HomePage,
@@ -47,107 +47,145 @@ function HomePage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-smartads-blue-soft">
-          <div className="absolute inset-0 opacity-40 pointer-events-none" style={{
-            backgroundImage: "radial-gradient(circle at 20% 30%, oklch(0.98 0 0) 0%, transparent 50%), radial-gradient(circle at 80% 70%, oklch(0.98 0 0) 0%, transparent 50%)"
-          }} />
-          <div className="relative mx-auto max-w-7xl px-4 py-16 md:py-24 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-smartads-red border border-white shadow-sm">
-              नमस्ते भारत · Media Planning Tools
-            </span>
-            <h1 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-              Plan smarter campaigns.
-              <br />
-              <span className="text-smartads-red">Reach every Indian.</span>
+        <section className="relative overflow-hidden border-b border-border">
+          <div className="absolute inset-0 grid-bg opacity-50 pointer-events-none" />
+          <div className="absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[120px] pointer-events-none" />
+          <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent/15 blur-[120px] pointer-events-none" />
+
+          <div className="relative mx-auto max-w-7xl px-4 pt-20 pb-24 md:pt-28 md:pb-32">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+              </span>
+              <span className="mono-label text-primary">signal live · {TOOLS.length.toString().padStart(2, "0")} planners online</span>
+            </div>
+
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[0.95]">
+              Media planning,<br />
+              <span className="text-primary">engineered</span> for India.
             </h1>
-            <p className="mt-5 max-w-2xl mx-auto text-lg text-foreground/70">
-              A comprehensive suite of free advertising tools to plan, optimize, and analyze
-              your media campaigns across every channel — CTV, Radio, Print, DOOH, TV and more.
-            </p>
 
-            {/* Filters */}
-            <div className="mt-10 max-w-4xl mx-auto grid gap-3 md:grid-cols-[1fr_auto_auto]">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search tools by name or use-case..."
-                  className="w-full rounded-md border border-border bg-white pl-10 pr-4 py-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-smartads-red"
-                />
+            <div className="mt-10 grid gap-8 md:grid-cols-[1.4fr_1fr] items-end">
+              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+                A precision toolkit for planning, pricing and pacing campaigns across every Indian channel — from CTV and programmatic to newspaper and IPL. Free to use. Built by media engineers.
+              </p>
+              <div className="flex md:justify-end gap-3">
+                <a
+                  href="#tools"
+                  className="inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                >
+                  Browse tools <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
+                >
+                  Book a call
+                </a>
               </div>
-              <select
-                value={media}
-                onChange={(e) => setMedia(e.target.value)}
-                className="rounded-md border border-border bg-white px-4 py-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-smartads-red"
-              >
-                <option value="">All Media Types</option>
-                {MEDIA_TYPES.map((m) => <option key={m}>{m}</option>)}
-              </select>
-              <select
-                value={type}
-                onChange={(e) => setType(e.target.value)}
-                className="rounded-md border border-border bg-white px-4 py-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-smartads-red"
-              >
-                <option value="">All Tool Types</option>
-                {TOOL_TYPES.map((t) => <option key={t}>{t}</option>)}
-              </select>
             </div>
-          </div>
-        </section>
 
-        {/* Ranking banner */}
-        <section className="bg-white border-y">
-          <div className="mx-auto max-w-7xl px-4 py-6 flex flex-col md:flex-row items-center justify-center gap-4 text-center">
-            <div className="grid place-items-center h-14 w-14 rounded-full bg-smartads-gold text-foreground font-black text-2xl shadow">
-              1
+            {/* metric strip */}
+            <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border rounded-sm overflow-hidden">
+              {[
+                ["800+", "Brands planned"],
+                ["11", "Live planners"],
+                ["14yr", "In market"],
+                ["₹1200Cr", "Media handled"],
+              ].map(([v, l]) => (
+                <div key={l} className="bg-background/80 p-5">
+                  <div className="text-2xl md:text-3xl font-semibold text-foreground">{v}</div>
+                  <div className="mono-label text-muted-foreground mt-1">{l}</div>
+                </div>
+              ))}
             </div>
-            <p className="text-lg md:text-2xl font-bold">
-              INDIA&apos;S Most Recommended{" "}
-              <span className="text-smartads-red">Media Buying Agency</span>
-            </p>
           </div>
         </section>
 
         {/* Tools grid */}
-        <section className="mx-auto max-w-7xl px-4 py-16">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold">All Planning Tools</h2>
-            <p className="mt-2 text-muted-foreground">Free. Instant. Built by media experts.</p>
+        <section id="tools" className="mx-auto max-w-7xl px-4 py-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <div className="mono-label text-primary mb-3">// index</div>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Planning surface</h2>
+              <p className="mt-2 text-muted-foreground max-w-xl">
+                Filter by channel or planner type. Every tool is free, instant, and produces a share-ready plan.
+              </p>
+            </div>
+            <div className="mono-label text-muted-foreground">
+              showing <span className="text-foreground">{filtered.length.toString().padStart(2, "0")}</span> / {TOOLS.length.toString().padStart(2, "0")}
+            </div>
           </div>
+
+          {/* Filters */}
+          <div className="grid gap-3 md:grid-cols-[1fr_auto_auto] mb-10">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="grep tools by name, channel, use-case..."
+                className="w-full rounded-sm border border-border bg-card/60 pl-10 pr-4 py-3 text-sm font-mono focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+              />
+            </div>
+            <select
+              value={media}
+              onChange={(e) => setMedia(e.target.value)}
+              className="rounded-sm border border-border bg-card/60 px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+            >
+              <option value="">All channels</option>
+              {MEDIA_TYPES.map((m) => <option key={m}>{m}</option>)}
+            </select>
+            <select
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+              className="rounded-sm border border-border bg-card/60 px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+            >
+              <option value="">All types</option>
+              {TOOL_TYPES.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+
           {filtered.length === 0 ? (
-            <p className="text-center text-muted-foreground py-16">
-              No tools match your filters.
-            </p>
+            <div className="border border-dashed border-border rounded-sm p-16 text-center">
+              <div className="mono-label text-muted-foreground mb-2">// no matches</div>
+              <p className="text-muted-foreground">Try clearing a filter or changing the query.</p>
+            </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((tool) => (
-                <ToolCard key={tool.slug} tool={tool} />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((tool, i) => (
+                <ToolCard key={tool.slug} tool={tool} index={i} />
               ))}
             </div>
           )}
         </section>
 
         {/* How it works */}
-        <section className="bg-smartads-blue-soft/60 border-y">
-          <div className="mx-auto max-w-7xl px-4 py-16">
-            <div className="text-center mb-12">
-              <span className="text-xs font-semibold uppercase tracking-widest text-smartads-red">Process</span>
-              <h2 className="mt-2 text-3xl md:text-4xl font-bold">How it works</h2>
-              <p className="mt-3 text-muted-foreground">Plan a full campaign in four steps.</p>
+        <section className="relative border-y border-border bg-card/40">
+          <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
+          <div className="relative mx-auto max-w-7xl px-4 py-20">
+            <div className="mb-14 max-w-2xl">
+              <div className="mono-label text-primary mb-3">// workflow</div>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
+                From brief to plan in four moves.
+              </h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-4">
+            <div className="grid gap-px bg-border border border-border rounded-sm overflow-hidden md:grid-cols-4">
               {[
-                ["01", "Pick a tool", "Choose the media channel you want to plan for."],
-                ["02", "Enter your brief", "Budget, audience, geography, timing."],
-                ["03", "Get estimates", "Instant reach, frequency and cost projections."],
-                ["04", "Talk to an expert", "Refine the plan with our media specialists."],
-              ].map(([n, t, d]) => (
-                <div key={n} className="rounded-xl bg-white p-6 border shadow-sm">
-                  <div className="text-smartads-red font-black text-3xl">{n}</div>
-                  <h3 className="mt-2 font-semibold text-lg">{t}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+                { n: "01", i: Radar, t: "Pick a channel", d: "Choose the medium you want to plan for." },
+                { n: "02", i: Zap, t: "Enter the brief", d: "Budget, audience, geography, timing." },
+                { n: "03", i: Activity, t: "Get estimates", d: "Instant reach, frequency and cost projections." },
+                { n: "04", i: ArrowUpRight, t: "Ship it", d: "Refine with our specialists and go live." },
+              ].map(({ n, i: Icon, t, d }) => (
+                <div key={n} className="bg-background/70 p-7 hover:bg-background transition-colors group">
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="mono-label text-primary">{n}</span>
+                    <Icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </div>
+                  <h3 className="font-semibold text-lg">{t}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{d}</p>
                 </div>
               ))}
             </div>
@@ -155,17 +193,29 @@ function HomePage() {
         </section>
 
         {/* CTA */}
-        <section className="mx-auto max-w-4xl px-4 py-20 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold">Need a custom plan?</h2>
-          <p className="mt-3 text-muted-foreground">
-            Our media specialists have planned campaigns for 800+ brands across India.
-          </p>
-          <a
-            href="#contact"
-            className="mt-6 inline-flex rounded-md bg-smartads-red px-6 py-3 text-sm font-bold uppercase tracking-wide text-white shadow hover:bg-smartads-red-dark transition-colors"
-          >
-            Book a free consultation
-          </a>
+        <section className="mx-auto max-w-5xl px-4 py-24">
+          <div className="relative overflow-hidden rounded-sm border border-primary/40 bg-card/40 p-10 md:p-14">
+            <div className="absolute inset-0 pointer-events-none" style={{
+              backgroundImage: "radial-gradient(400px 200px at 90% 10%, color-mix(in oklab, var(--primary) 25%, transparent), transparent 60%)"
+            }} />
+            <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-8">
+              <div className="max-w-xl">
+                <div className="mono-label text-primary mb-3">// custom_plan()</div>
+                <h2 className="text-3xl md:text-5xl font-semibold tracking-tight">
+                  Need a bespoke campaign plan?
+                </h2>
+                <p className="mt-4 text-muted-foreground text-lg">
+                  Our specialists have shipped 800+ brand campaigns across India. We'll design one for yours.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                className="shrink-0 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                Book consultation <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
         </section>
       </main>
 

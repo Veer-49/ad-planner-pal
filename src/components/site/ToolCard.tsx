@@ -1,45 +1,57 @@
 import { Link } from "@tanstack/react-router";
 import type { Tool, ToolBadge } from "@/lib/tools";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const BADGE_STYLES: Record<ToolBadge, string> = {
-  New: "bg-emerald-500 text-white",
-  Popular: "bg-foreground text-background",
-  Featured: "bg-smartads-red text-white",
-  Seasonal: "bg-smartads-gold text-foreground",
-  Exclusive: "bg-purple-600 text-white",
+  New: "border-primary/60 text-primary",
+  Popular: "border-foreground/40 text-foreground",
+  Featured: "border-accent/60 text-accent",
+  Seasonal: "border-smartads-gold/60 text-smartads-gold",
+  Exclusive: "border-fuchsia-400/60 text-fuchsia-300",
 };
 
-export function ToolCard({ tool }: { tool: Tool }) {
+export function ToolCard({ tool, index }: { tool: Tool; index?: number }) {
   const Icon = tool.icon;
   return (
-    <div className="group flex flex-col rounded-xl border bg-card p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-smartads-red/40 transition-all">
-      <div className="flex items-start justify-between mb-5">
-        <div className="rounded-xl bg-smartads-blue-soft p-3.5">
-          <Icon className="h-6 w-6 text-smartads-red" />
+    <Link
+      to={tool.route}
+      className="group relative flex flex-col rounded-sm border border-border bg-card/60 p-6 transition-all hover:border-primary/60 hover:bg-card hover:-translate-y-0.5"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+      />
+      <div className="flex items-start justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <div className="grid place-items-center h-11 w-11 rounded-sm border border-border bg-background text-primary">
+            <Icon className="h-5 w-5" strokeWidth={1.75} />
+          </div>
+          {typeof index === "number" && (
+            <span className="mono-label text-muted-foreground">
+              {(index + 1).toString().padStart(3, "0")}
+            </span>
+          )}
         </div>
-        <div className="flex flex-wrap gap-1.5 justify-end">
+        <div className="flex flex-wrap gap-1 justify-end">
           {tool.badges.map((b) => (
             <span
               key={b}
-              className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${BADGE_STYLES[b]}`}
+              className={`mono-label rounded-sm border px-1.5 py-0.5 bg-background/40 ${BADGE_STYLES[b]}`}
             >
               {b}
             </span>
           ))}
         </div>
       </div>
-      <h3 className="text-lg font-bold leading-tight">{tool.name}</h3>
-      <p className="text-xs text-muted-foreground mt-1 font-medium">
-        {tool.category} • {tool.type}
-      </p>
-      <p className="text-sm text-muted-foreground mt-4 flex-1">{tool.description}</p>
-      <Link
-        to={tool.route}
-        className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-md bg-smartads-red px-4 py-2.5 text-sm font-semibold text-white hover:bg-smartads-red-dark transition-colors group-hover:gap-2.5"
-      >
-        Launch Tool <ArrowRight className="h-4 w-4 transition-all" />
-      </Link>
-    </div>
+      <h3 className="text-lg font-semibold leading-tight text-foreground">{tool.name}</h3>
+      <div className="mono-label text-muted-foreground mt-1.5">
+        {tool.category} · {tool.type}
+      </div>
+      <p className="text-sm text-muted-foreground mt-4 flex-1 leading-relaxed">{tool.description}</p>
+      <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+        <span className="mono-label text-primary group-hover:tracking-[0.28em] transition-all">Launch →</span>
+        <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+      </div>
+    </Link>
   );
 }
