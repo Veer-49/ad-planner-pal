@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Monitor } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { DOOHPlanner } from "@/components/site/DOOHPlanner";
 
 export const Route = createFileRoute("/dooh-planner")({
   head: () => ({
     meta: [
       { title: "DOOH Planner — SmartAds Tools" },
-      { name: "description", content: "Digital Out-of-Home advertising planner for maximum visibility and impact." },
+      { name: "description", content: "Plan & Estimate Your DOOH Campaign in Minutes. SmartAds DOOH Planner lets you target by city, venue, screen type, and more." },
       { property: "og:title", content: "DOOH Planner — SmartAds Tools" },
-      { property: "og:description", content: "Digital Out-of-Home advertising planner for maximum visibility and impact." },
+      { property: "og:description", content: "Plan & Estimate Your DOOH Campaign in Minutes. SmartAds DOOH Planner lets you target by city, venue, screen type, and more." },
     ],
   }),
   component: Page,
@@ -21,12 +20,9 @@ function Page() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <ToolPageShell
-          name="DOOH Planner"
-          category="DOOH"
-          description={"Digital Out-of-Home advertising planner for maximum visibility and impact."}
-          icon={Monitor}
-        />
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <DOOHPlanner />
+        </div>
       </main>
       <Footer />
     </div>

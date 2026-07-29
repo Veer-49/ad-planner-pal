@@ -12,8 +12,36 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Separator } from "@/components/ui/separator";
 
 const cities = [
-  "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Pune", "Hyderabad", "Ahmedabad", "Surat", "Jaipur"
+  "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Pune", "Hyderabad", "Ahmedabad", "Surat", "Jaipur",
+  "Lucknow", "Coimbatore", "Nagpur", "Indore", "Bhopal", "Visakhapatnam", "Kanpur", "Patna", "Kochi",
+  "Chandigarh", "Amritsar", "Jamshedpur", "Raipur"
 ];
+
+const radioStationsByCity: Record<string, string[]> = {
+  "Bangalore": ["Radio Indigo", "FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio One", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Delhi": ["Ishq FM", "FM Rainbow", "Vividh Bharati", "FM Gold", "Radio Mirchi", "Fever FM", "Radio One", "Radio Nasha", "Radio City", "Red FM", "Big FM", "Punjabi Fever", "Air FM"],
+  "Mumbai": ["Ishq FM", "FM Rainbow", "Vividh Bharati", "FM Gold", "Radio Mirchi", "Fever FM", "Radio One", "Radio Nasha", "Radio City", "Red FM", "Magic FM", "Big FM", "Air FM"],
+  "Chennai": ["Hello FM", "Suryan FM", "FM Rainbow", "Vividh Bharati", "FM Gold", "Radio Mirchi", "Fever FM", "Radio One", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Hyderabad": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Kolkata": ["Ishq FM", "FM Rainbow", "Vividh Bharati", "FM Gold", "Radio Mirchi", "Fever FM", "Radio One", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Pune": ["Air FM", "Big FM", "Fever FM", "Radio City", "Radio Mirchi", "Radio One", "Red FM", "Vividh Bharati"],
+  "Jaipur": ["FM Tadka", "Vividh Bharati", "Radio Mirchi", "MYFM", "Radio City", "Red FM"],
+  "Lucknow": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Coimbatore": ["Hello FM", "Suryan FM", "FM Rainbow", "Radio Mirchi", "Radio City", "Red FM", "Air FM"],
+  "Nagpur": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Indore": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Red FM", "Big FM", "Air FM"],
+  "Bhopal": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Red FM", "Big FM", "Air FM"],
+  "Visakhapatnam": ["FM Rainbow", "Radio Mirchi", "Radio City", "Air FM"],
+  "Surat": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Radio City", "Red FM", "Big FM"],
+  "Kanpur": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio City", "Red FM", "Big FM"],
+  "Patna": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Kochi": ["Club FM", "Radio Mango", "FM Rainbow", "Radio Mirchi", "Red FM", "Air FM"],
+  "Chandigarh": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "MYFM", "Red FM", "Big FM"],
+  "Amritsar": ["Radio Mirchi", "MYFM", "Red FM", "Big FM"],
+  "Ahmedabad": ["Fever FM", "Vividh Bharati", "Radio Mirchi", "Radio One", "MYFM", "Radio City", "Red FM", "Air FM"],
+  "Jamshedpur": ["Radio Dhoom", "Vividh Bharati", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Raipur": ["FM Tadka", "Vividh Bharati", "Radio Mirchi", "MYFM", "Air FM"]
+};
 
 const audiences = [
   "18-24 Years", "25-34 Years", "35-44 Years", "45-54 Years", "55+ Years"
@@ -97,7 +125,8 @@ export function RadioPlanner() {
     targetCity: "",
     budget: [50000],
     duration: "",
-    audience: ""
+    audience: "",
+    radioStation: ""
   });
 
   const [showEstimates, setShowEstimates] = useState(false);
@@ -316,7 +345,7 @@ export function RadioPlanner() {
                 <div className="space-y-4">
                   <div>
                     <Label>Target City</Label>
-                    <Select value={formData.targetCity} onValueChange={(value) => setFormData({ ...formData, targetCity: value })}>
+                    <Select value={formData.targetCity} onValueChange={(value) => setFormData({ ...formData, targetCity: value, radioStation: "" })}>
                       <SelectTrigger>
                         <SelectValue placeholder="Search or select your target city" />
                       </SelectTrigger>
@@ -327,6 +356,22 @@ export function RadioPlanner() {
                       </SelectContent>
                     </Select>
                   </div>
+
+                  {formData.targetCity && (
+                    <div>
+                      <Label>Radio Station</Label>
+                      <Select value={formData.radioStation} onValueChange={(value) => setFormData({ ...formData, radioStation: value })}>
+                        <SelectTrigger className="mt-2">
+                          <SelectValue placeholder="Select a radio station" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {radioStationsByCity[formData.targetCity]?.map((station) => (
+                            <SelectItem key={station} value={station}>{station}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
 
                   <div>
                     <Label>Campaign Budget: ₹{(formData.budget[0] / 1000).toFixed(0)}K</Label>
