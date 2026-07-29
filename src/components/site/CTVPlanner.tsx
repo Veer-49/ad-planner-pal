@@ -20,11 +20,11 @@ const platforms = [
 ];
 
 const objectives = [
-  "Brand Awareness", "Lead Generation", "Website Traffic", "App Install", "Sales Conversion"
+  "Brand Awareness", "Reach", "Conversions", "App Installs", "Website Traffic", "Lead Generation", "Video Views", "Engagement"
 ];
 
 const ageGroups = [
-  "18-24 years", "25-34 years", "35-44 years", "45-54 years", "55+ years"
+  "18-24", "25-34", "35-44", "45-54", "55+"
 ];
 
 const genders = [
@@ -34,6 +34,130 @@ const genders = [
 const durations = [
   "1 Week", "2 Weeks", "1 Month", "3 Months", "6 Months"
 ];
+
+const CTV_RATE_DATA = {
+  base_cpm_rates: {
+    "YouTube": { base_cpm_inr: 400 },
+    "JioHotstar": { base_cpm_inr: 350 },
+    "Amazon Prime Video": { base_cpm_inr: 350 },
+    "MX Player": { base_cpm_inr: 300 },
+    "SonyLIV": { base_cpm_inr: 300 },
+    "Zee5": { base_cpm_inr: 350 }
+  },
+  
+  location_multipliers: {
+    "mumbai": { cpm_factor: 1.30 },
+    "delhi": { cpm_factor: 1.28 },
+    "kolkata": { cpm_factor: 1.25 },
+    "chennai": { cpm_factor: 1.22 },
+    "bangalore": { cpm_factor: 1.22 },
+    "hyderabad": { cpm_factor: 1.20 },
+    "ahmedabad": { cpm_factor: 1.18 },
+    "pune": { cpm_factor: 1.15 },
+    "surat": { cpm_factor: 1.12 },
+    "other_locations": { cpm_factor: 1.0 }
+  },
+  
+  objective_multipliers: {
+    "brand-awareness": { cpm_factor: 1.0 },
+    "reach": { cpm_factor: 1.05 },
+    "conversions": { cpm_factor: 1.4 },
+    "app-installs": { cpm_factor: 1.35 },
+    "website-traffic": { cpm_factor: 1.2 },
+    "lead-generation": { cpm_factor: 1.45 },
+    "video-views": { cpm_factor: 1.1 },
+    "engagement": { cpm_factor: 1.15 }
+  },
+  
+  audience_age_multipliers: {
+    "18-24": { cpm_factor: 0.85 },
+    "25-34": { cpm_factor: 1.10 },
+    "35-44": { cpm_factor: 1.10 },
+    "45-54": { cpm_factor: 0.95 },
+    "55+": { cpm_factor: 0.90 }
+  },
+  
+  audience_gender_multipliers: {
+    "male": { cpm_factor: 1.10 },
+    "female": { cpm_factor: 0.95 },
+    "all": { cpm_factor: 1.0 }
+  }
+};
+
+function calculateCTVEstimate(formData: any) {
+  const { targetCities, platforms, budget, objective, ageGroup, gender } = formData;
+
+  if (!platforms || platforms.length === 0) {
+    return {
+      estimatedImpressions: 0,
+      estimatedReach: 0,
+      estimatedCPM: 0,
+      platformBreakdown: [],
+      warning: "Please select at least one platform"
+    };
+  }
+
+  // Calculate location multiplier (average of selected cities)
+  let locationMultiplier = 1.0;
+  if (targetCities && targetCities.length > 0) {
+    const cityFactors = targetCities.map((city: string) => {
+      const cityKey = city.toLowerCase() as keyof typeof CTV_RATE_DATA.location_multipliers;
+      return CTV_RATE_DATA.location_multipliers[cityKey]?.cpm_factor || 
+             CTV_RATE_DATA.location_multipliers.other_locations.cpm_factor;
+    });
+    locationMultiplier = cityFactors.reduce((sum: number, factor: number) => sum + factor, 0) / cityFactors.length;
+  }
+
+  // Get objective multiplier
+  const objectiveKey = objective.toLowerCase().replace(/\s+/g, "-") as keyof typeof CTV_RATE_DATA.objective_multipliers;
+  const objectiveMultiplier = CTV_RATE_DATA.objective_multipliers[objectiveKey]?.cpm_factor || 1.0;
+
+  // Get age multiplier
+  const ageMultiplier = CTV_RATE_DATA.audience_age_multipliers[ageGroup as keyof typeof CTV_RATE_DATA.audience_age_multipliers]?.cpm_factor || 1.0;
+
+  // Get gender multiplier
+  const genderMultiplier = CTV_RATE_DATA.audience_gender_multipliers[gender.toLowerCase() as keyof typeof CTV_RATE_DATA.audience_gender_multipliers]?.cpm_factor || 1.0;
+
+  // Calculate for each platform
+  const platformBreakdown = platforms.map((platform: string) => {
+    // Get base CPM
+    const baseCPM = CTV_RATE_DATA.base_cpm_rates[platform as keyof typeof CTV_RATE_DATA.base_cpm_rates]?.base_cpm_inr || 400;
+
+    // Calculate final CPM
+    const finalCPM = Math.round(baseCPM * locationMultiplier * objectiveMultiplier * ageMultiplier * genderMultiplier);
+
+    // Calculate platform budget
+    const platformBudget = budget[0] / platforms.length;
+
+    // Calculate platform impressions
+    const platformImpressions = Math.floor((platformBudget / finalCPM) * 1000);
+
+    // Calculate platform reach (60% of impressions)
+    const platformReach = Math.floor(platformImpressions * 0.6);
+
+    return {
+      platform,
+      baseCPM,
+      finalCPM,
+      platformBudget,
+      platformImpressions,
+      platformReach
+    };
+  });
+
+  // Aggregate results
+  const estimatedImpressions = platformBreakdown.reduce((sum: number, p: any) => sum + p.platformImpressions, 0);
+  const estimatedReach = platformBreakdown.reduce((sum: number, p: any) => sum + p.platformReach, 0);
+  const estimatedCPM = Math.round(platformBreakdown.reduce((sum: number, p: any) => sum + p.finalCPM, 0) / platformBreakdown.length);
+
+  return {
+    estimatedImpressions,
+    estimatedReach,
+    estimatedCPM,
+    platformBreakdown,
+    warning: null
+  };
+}
 
 // Custom hook for counting animation
 function useCountUp(end: number, duration: number = 2000, decimals: number = 0) {
@@ -117,6 +241,7 @@ export function CTVPlanner() {
   });
 
   const [showEstimates, setShowEstimates] = useState(false);
+  const [estimate, setEstimate] = useState<any>(null);
   const estimatesRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
 
@@ -140,6 +265,8 @@ export function CTVPlanner() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const calculatedEstimate = calculateCTVEstimate(formData);
+    setEstimate(calculatedEstimate);
     setShowEstimates(true);
     
     // Scroll to estimates section after a short delay to allow state update
@@ -424,40 +551,61 @@ export function CTVPlanner() {
             <CardContent>
               {showEstimates ? (
                 <div className="space-y-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Estimated Impressions</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">
-                        {((formData.budget[0] / 1000) * (formData.targetCities.length || 1) * 0.8).toFixed(0)}K
+                  {estimate?.warning && (
+                    <div className="p-4 rounded-sm border border-red-200 bg-red-50 text-red-800">
+                      <div className="text-sm font-medium">{estimate.warning}</div>
+                    </div>
+                  )}
+                  {!estimate?.warning && (
+                    <>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-4 rounded-sm border border-border bg-card/40">
+                          <div className="text-sm text-muted-foreground">Estimated Impressions</div>
+                          <div className="text-2xl font-bold text-foreground mt-1">
+                            {estimate?.estimatedImpressions?.toLocaleString() || 0}
+                          </div>
+                        </div>
+                        <div className="p-4 rounded-sm border border-border bg-card/40">
+                          <div className="text-sm text-muted-foreground">Estimated Reach</div>
+                          <div className="text-2xl font-bold text-foreground mt-1">
+                            {estimate?.estimatedReach?.toLocaleString() || 0}
+                          </div>
+                        </div>
+                        <div className="p-4 rounded-sm border border-border bg-card/40">
+                          <div className="text-sm text-muted-foreground">Average CPM</div>
+                          <div className="text-2xl font-bold text-foreground mt-1">₹{estimate?.estimatedCPM || 0}</div>
+                        </div>
+                        <div className="p-4 rounded-sm border border-border bg-card/40">
+                          <div className="text-sm text-muted-foreground">Completion Rate</div>
+                          <div className="text-2xl font-bold text-foreground mt-1">85-95%</div>
+                        </div>
                       </div>
-                    </div>
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Expected CPM</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">₹{Math.round(formData.budget[0] / ((formData.budget[0] / 1000) * (formData.targetCities.length || 1) * 0.8))}</div>
-                    </div>
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Completion Rate</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">85-95%</div>
-                    </div>
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Viewability</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">90%+</div>
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
-                    <div className="text-sm text-primary font-medium mb-2">Selected Platforms</div>
-                    <div className="text-foreground">
-                      {formData.platforms.length > 0 ? formData.platforms.join(", ") : "Select platforms"}
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-sm border border-border bg-muted/30">
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-medium text-foreground">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. For precise planning, please consult with our media experts.
-                    </p>
-                  </div>
-                  <Button className="w-full" variant="outline">
-                    Connect with Expert for Detailed Plan
-                  </Button>
+                      {estimate?.platformBreakdown && estimate.platformBreakdown.length > 0 && (
+                        <div className="p-4 rounded-sm border border-border bg-card/40">
+                          <div className="text-sm text-primary font-medium mb-3">Platform Breakdown</div>
+                          <div className="space-y-3">
+                            {estimate.platformBreakdown.map((pb: any) => (
+                              <div key={pb.platform} className="flex justify-between items-center text-sm">
+                                <span className="text-foreground font-medium">{pb.platform}</span>
+                                <div className="text-right">
+                                  <div className="text-muted-foreground">CPM: ₹{pb.finalCPM}</div>
+                                  <div className="text-muted-foreground">Impressions: {pb.platformImpressions.toLocaleString()}</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      <div className="p-4 rounded-sm border border-border bg-muted/30">
+                        <p className="text-xs text-muted-foreground">
+                          <span className="font-medium text-foreground">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.
+                        </p>
+                      </div>
+                      <Button className="w-full" variant="outline">
+                        Connect with Expert for Detailed Plan
+                      </Button>
+                    </>
+                  )}
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-64 text-center">
