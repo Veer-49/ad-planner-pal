@@ -53,7 +53,7 @@ export function Footer() {
           <div className="mono-label text-primary mb-4">// contact</div>
           <ul className="space-y-3 text-sm text-muted-foreground">
             <li className="flex gap-2.5"><MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary" /> B-21, Star Trade Center, Chamunda Circle, Borivali (W), Mumbai — 400092</li>
-            <li className="flex gap-2.5"><Phone className="h-4 w-4 shrink-0 text-primary" /> <span className="font-mono">+91 90907·00970</span></li>
+            <li className="flex gap-2.5"><Phone className="h-4 w-4 shrink-0 text-primary" /> <span className="font-mono">9004001000</span></li>
             <li className="flex gap-2.5"><Mail className="h-4 w-4 shrink-0 text-primary" /> info@smartads.in</li>
           </ul>
         </div>

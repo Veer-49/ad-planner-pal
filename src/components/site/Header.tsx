@@ -76,11 +76,11 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2">
           <a
-            href="tel:+919090700970"
+            href="tel:+919004001000"
             className="hidden md:flex items-center gap-2 px-3 py-2 rounded-sm border border-border hover:border-primary hover:text-primary transition-colors text-sm"
           >
             <Phone className="h-3.5 w-3.5" />
-            <span className="font-mono text-xs tracking-tight">+91 90907·00970</span>
+            <span className="font-mono text-xs tracking-tight">9004001000</span>
           </a>
           <a
             href="#contact"

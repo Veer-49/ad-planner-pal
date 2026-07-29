@@ -1,0 +1,800 @@
+import { useState, useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
+import { Tv, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Monitor, Radio, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Separator } from "@/components/ui/separator";
+
+const cities = [
+  "Mumbai", "Delhi", "Bangalore", "Kolkata", "Chennai", "Hyderabad", "Ahmedabad", "Surat", "Pune"
+];
+
+const platforms = [
+  "YouTube", "JioHotstar", "Amazon Prime Video", "MX Player", "SonyLIV", "Zee5"
+];
+
+const objectives = [
+  "Brand Awareness", "Lead Generation", "Website Traffic", "App Install", "Sales Conversion"
+];
+
+const ageGroups = [
+  "18-24 years", "25-34 years", "35-44 years", "45-54 years", "55+ years"
+];
+
+const genders = [
+  "All", "Male", "Female"
+];
+
+const durations = [
+  "1 Week", "2 Weeks", "1 Month", "3 Months", "6 Months"
+];
+
+// Custom hook for counting animation
+function useCountUp(end: number, duration: number = 2000, decimals: number = 0) {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => {
+      if (ref.current) {
+        observer.unobserve(ref.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let startTime: number;
+    let animationFrame: number;
+
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      const currentCount = end * easeOutQuart;
+      
+      setCount(currentCount);
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+    };
+  }, [isVisible, end, duration]);
+
+  return { count, ref };
+}
+
+export function CTVPlanner() {
+  // Animated counters for dashboard stats
+  const activeCampaigns = useCountUp(12, 2000);
+  const totalImpressions = useCountUp(2.4, 2000);
+  const completionRate = useCountUp(87, 2000);
+  const roas = useCountUp(4.2, 2000);
+
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    company: "",
+    targetCities: [] as string[],
+    platforms: [] as string[],
+    budget: [500000],
+    objective: "",
+    ageGroup: "",
+    gender: "",
+    duration: ""
+  });
+
+  const [showEstimates, setShowEstimates] = useState(false);
+  const estimatesRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+
+  const handleCityToggle = (city: string) => {
+    setFormData(prev => ({
+      ...prev,
+      targetCities: prev.targetCities.includes(city)
+        ? prev.targetCities.filter(c => c !== city)
+        : [...prev.targetCities, city]
+    }));
+  };
+
+  const handlePlatformToggle = (platform: string) => {
+    setFormData(prev => ({
+      ...prev,
+      platforms: prev.platforms.includes(platform)
+        ? prev.platforms.filter(p => p !== platform)
+        : [...prev.platforms, platform]
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setShowEstimates(true);
+    
+    // Scroll to estimates section after a short delay to allow state update
+    setTimeout(() => {
+      estimatesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
+
+  return (
+    <div className="space-y-16">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
+        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+        <div className="relative px-4 py-16 md:py-24">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+              Plan Your Connected TV Advertising Campaign with SmartAds
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
+              Create interactive, highly targeted CTV ad campaigns that engage viewers and drive real results across India's 300+ million connected TV audience.
+            </p>
+            <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+              Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
+            </Button>
+
+            {/* Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+              <div className="text-center">
+                <div className="font-display text-5xl font-bold text-primary mb-2">300M+</div>
+                <div className="text-muted-foreground">CTV Viewers</div>
+              </div>
+              <div className="text-center">
+                <div className="font-display text-5xl font-bold text-primary mb-2">85%</div>
+                <div className="text-muted-foreground">Completion Rate</div>
+              </div>
+              <div className="text-center">
+                <div className="font-display text-5xl font-bold text-primary mb-2">3x</div>
+                <div className="text-muted-foreground">Better ROI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dashboard Stats */}
+      <section className="rounded-sm border border-border bg-card/40">
+        <div className="px-4 py-8">
+          <h3 className="font-display text-2xl tracking-tight mb-6">SmartAds CTV Dashboard</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={activeCampaigns.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {Math.round(activeCampaigns.count)}
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">Active Campaigns</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={totalImpressions.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {totalImpressions.count.toFixed(1)}M
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">Total Impressions</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={completionRate.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {Math.round(completionRate.count)}%
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">Completion Rate</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={roas.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {roas.count.toFixed(1)}x
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">ROAS</div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Campaign Planning Tool */}
+      <section ref={formRef}>
+        <div className="mb-8">
+          <h3 className="font-display text-3xl tracking-tight mb-3">Interactive Campaign Planning Tool</h3>
+          <p className="text-muted-foreground max-w-2xl">
+            Plan your CTV campaign with our intelligent tool. Get instant recommendations and connect with our experts for a detailed media plan.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Form */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Campaign Details</CardTitle>
+              <CardDescription>Contact Information</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="fullName">Full Name *</Label>
+                    <Input
+                      id="fullName"
+                      placeholder="Your full name"
+                      value={formData.fullName}
+                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="email">Email Address *</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="your@email.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="phone">Phone Number</Label>
+                    <Input
+                      id="phone"
+                      placeholder="+91 XXXXX XXXXX"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="company">Company Name</Label>
+                    <Input
+                      id="company"
+                      placeholder="Your company"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="space-y-4">
+                  <div>
+                    <Label>Target Cities *</Label>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-2">
+                      {cities.map((city) => (
+                        <div key={city} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={city}
+                            checked={formData.targetCities.includes(city)}
+                            onCheckedChange={() => handleCityToggle(city)}
+                          />
+                          <Label htmlFor={city} className="cursor-pointer">{city}</Label>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-3">
+                      Note: If your target city is not listed above, please contact our team directly. Our media experts will help you plan campaigns for any location across India.
+                    </p>
+                  </div>
+
+                  <div>
+                    <Label>Select Platform *</Label>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-2">
+                      {platforms.map((platform) => (
+                        <div key={platform} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={platform}
+                            checked={formData.platforms.includes(platform)}
+                            onCheckedChange={() => handlePlatformToggle(platform)}
+                          />
+                          <Label htmlFor={platform} className="cursor-pointer">{platform}</Label>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">
+                      Select one or more platforms for your campaign estimate. You can change this selection anytime.
+                    </p>
+                  </div>
+
+                  <div>
+                    <Label>Campaign Budget</Label>
+                    <div className="mt-2">
+                      <Slider
+                        value={formData.budget}
+                        onValueChange={(value) => setFormData({ ...formData, budget: value })}
+                        min={100000}
+                        max={5000000}
+                        step={100000}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-sm text-muted-foreground mt-2">
+                        <span>₹1L</span>
+                        <span className="font-semibold text-foreground">₹{(formData.budget[0] / 100000).toFixed(0)}L</span>
+                        <span>₹50L</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="objective">Campaign Objective *</Label>
+                    <Select value={formData.objective} onValueChange={(value) => setFormData({ ...formData, objective: value })} required>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select your primary objective" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {objectives.map((objective) => (
+                          <SelectItem key={objective} value={objective}>{objective}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label>Audience Demographics</Label>
+                    <div className="grid md:grid-cols-2 gap-4 mt-2">
+                      <div>
+                        <Label htmlFor="ageGroup" className="text-sm">Age Group</Label>
+                        <Select value={formData.ageGroup} onValueChange={(value) => setFormData({ ...formData, ageGroup: value })}>
+                          <SelectTrigger className="mt-1">
+                            <SelectValue placeholder="Select age group" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {ageGroups.map((age) => (
+                              <SelectItem key={age} value={age}>{age}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label htmlFor="gender" className="text-sm">Gender</Label>
+                        <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value })}>
+                          <SelectTrigger className="mt-1">
+                            <SelectValue placeholder="Select gender" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {genders.map((gender) => (
+                              <SelectItem key={gender} value={gender}>{gender}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="duration">Campaign Duration</Label>
+                    <Select value={formData.duration} onValueChange={(value) => setFormData({ ...formData, duration: value })}>
+                      <SelectTrigger className="mt-2">
+                        <SelectValue placeholder="Select campaign duration" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {durations.map((duration) => (
+                          <SelectItem key={duration} value={duration}>{duration}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <Button type="submit" size="lg" className="w-full">
+                  Generate My Campaign Plan
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          {/* Estimates */}
+          <Card ref={estimatesRef}>
+            <CardHeader>
+              <CardTitle>Campaign Estimates</CardTitle>
+              <CardDescription>
+                {showEstimates ? "Based on your campaign parameters" : "Submit the form to see your campaign estimates"}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {showEstimates ? (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="text-sm text-muted-foreground">Estimated Impressions</div>
+                      <div className="text-2xl font-bold text-foreground mt-1">
+                        {((formData.budget[0] / 1000) * (formData.targetCities.length || 1) * 0.8).toFixed(0)}K
+                      </div>
+                    </div>
+                    <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="text-sm text-muted-foreground">Expected CPM</div>
+                      <div className="text-2xl font-bold text-foreground mt-1">₹{Math.round(formData.budget[0] / ((formData.budget[0] / 1000) * (formData.targetCities.length || 1) * 0.8))}</div>
+                    </div>
+                    <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="text-sm text-muted-foreground">Completion Rate</div>
+                      <div className="text-2xl font-bold text-foreground mt-1">85-95%</div>
+                    </div>
+                    <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="text-sm text-muted-foreground">Viewability</div>
+                      <div className="text-2xl font-bold text-foreground mt-1">90%+</div>
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
+                    <div className="text-sm text-primary font-medium mb-2">Selected Platforms</div>
+                    <div className="text-foreground">
+                      {formData.platforms.length > 0 ? formData.platforms.join(", ") : "Select platforms"}
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-sm border border-border bg-muted/30">
+                    <p className="text-xs text-muted-foreground">
+                      <span className="font-medium text-foreground">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. For precise planning, please consult with our media experts.
+                    </p>
+                  </div>
+                  <Button className="w-full" variant="outline">
+                    Connect with Expert for Detailed Plan
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex items-center justify-center h-64 text-center">
+                  <div className="text-muted-foreground">
+                    <BarChart3 className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                    <p>Fill out the form to generate estimates</p>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* What is CTV & Market Overview */}
+      <section className="rounded-sm border border-border bg-card/40">
+        <div className="px-4 py-12">
+          <h3 className="font-display text-3xl tracking-tight mb-4">What is Connected TV (CTV)?</h3>
+          <p className="text-muted-foreground max-w-3xl mb-8">
+            Connected TV refers to internet-enabled television sets and devices that allow viewers to stream content from various platforms. CTV advertising combines the premium big-screen experience of traditional television with the precision targeting capabilities of digital advertising.
+          </p>
+          
+          {/* CTV Types */}
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <Monitor className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">Smart TVs</h4>
+                <p className="text-sm text-muted-foreground">Internet-enabled television sets with built-in streaming capabilities</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <Radio className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">Streaming Devices</h4>
+                <p className="text-sm text-muted-foreground">External devices like Fire TV Stick, Chromecast, and Apple TV</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <Smartphone className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">OTT Platforms</h4>
+                <p className="text-sm text-muted-foreground">Streaming apps and services delivering content over the internet</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Separator className="mb-12" />
+
+          {/* India CTV Market Stats */}
+          <div className="mb-12">
+            <h4 className="font-display text-2xl tracking-tight mb-6">India CTV Market</h4>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <div className="text-5xl font-bold text-primary mb-2">300M+</div>
+                <div className="text-muted-foreground">Active Viewers</div>
+              </div>
+              <div>
+                <div className="text-5xl font-bold text-primary mb-2">45%</div>
+                <div className="text-muted-foreground">YoY Growth</div>
+              </div>
+            </div>
+          </div>
+
+          <Separator className="mb-12" />
+
+          {/* Why CTV Advertising */}
+          <div className="mb-12">
+            <h4 className="font-display text-2xl tracking-tight mb-6">Why CTV Advertising?</h4>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card>
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Premium viewing environment</h4>
+                  <p className="text-sm text-muted-foreground">Undivided attention on the big screen</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-6">
+                  <Zap className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Advanced targeting</h4>
+                  <p className="text-sm text-muted-foreground">Beyond traditional TV demographics</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-6">
+                  <BarChart3 className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Real-time optimization</h4>
+                  <p className="text-sm text-muted-foreground">Detailed analytics and campaign adjustments</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-6">
+                  <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Higher completion rates</h4>
+                  <p className="text-sm text-muted-foreground">Compared to mobile/desktop video</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Indian Market Context */}
+          <div>
+            <h4 className="font-display text-2xl tracking-tight mb-6">Indian Market Context</h4>
+            <p className="text-muted-foreground max-w-3xl mb-8">
+              With over 300 million CTV viewers and rapid adoption of streaming services like Hotstar, JioCinema, and YouTube, India presents unprecedented opportunities for targeted television advertising.
+            </p>
+            <div className="grid md:grid-cols-2 gap-8">
+              <Card>
+                <CardContent className="pt-6">
+                  <Monitor className="h-10 w-10 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Big Screen Experience</h4>
+                  <p className="text-sm text-muted-foreground">Leverage the premium viewing experience of large screens with digital precision targeting</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-6">
+                  <Target className="h-10 w-10 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Precise Targeting</h4>
+                  <p className="text-sm text-muted-foreground">Combine traditional TV reach with digital advertising's targeting capabilities</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-6">
+                  <Users className="h-10 w-10 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Engaged Audience</h4>
+                  <p className="text-sm text-muted-foreground">Reach highly engaged viewers in a lean-back, premium viewing environment</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="pt-6">
+                  <TrendingUp className="h-10 w-10 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Growing Market</h4>
+                  <p className="text-sm text-muted-foreground">Tap into India's rapidly expanding CTV market with 300+ million viewers</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Types of CTV Advertising */}
+      <section>
+        <h3 className="font-display text-3xl tracking-tight mb-4">Types of CTV Advertising</h3>
+        <p className="text-muted-foreground max-w-3xl mb-8">
+          Choose from three powerful CTV advertising approaches to reach your target audience across India's diverse connected TV ecosystem.
+        </p>
+        <Accordion type="single" collapsible className="w-full">
+          <AccordionItem value="entertainment">
+            <AccordionTrigger className="text-lg">
+              <div className="flex items-center gap-3">
+                <Play className="h-5 w-5 text-primary" />
+                Entertainment Platform CTV
+              </div>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="pt-4 space-y-6">
+                <p className="text-muted-foreground">Advertise on popular streaming platforms and video services</p>
+                
+                <div>
+                  <h4 className="font-semibold mb-3">Popular Platforms</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {platforms.map((platform) => (
+                      <span key={platform} className="px-3 py-1 rounded-full border border-border bg-card/40 text-sm">
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <h4 className="font-semibold mb-2">Key Benefits</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Premium content environment</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> High engagement rates</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Advanced audience targeting</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Multiple format options</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Market Reach</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li><span className="font-semibold text-foreground">250M+</span> monthly active users</li>
+                      <li><span className="font-semibold text-foreground">85-95%</span> Completion Rate</li>
+                      <li><span className="font-semibold text-foreground">90%+</span> Viewability</li>
+                      <li><span className="font-semibold text-foreground">Premium</span> Brand Safety</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+          
+          <AccordionItem value="oem">
+            <AccordionTrigger className="text-lg">
+              <div className="flex items-center gap-3">
+                <Monitor className="h-5 w-5 text-primary" />
+                OEM-Based CTV Advertising
+              </div>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="pt-4">
+                <p className="text-muted-foreground">Advertise directly on smart TV manufacturer platforms and operating systems</p>
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+          
+          <AccordionItem value="broadband">
+            <AccordionTrigger className="text-lg">
+              <div className="flex items-center gap-3">
+                <Radio className="h-5 w-5 text-primary" />
+                Broadband/Telecom CTV
+              </div>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="pt-4">
+                <p className="text-muted-foreground">Reach audiences through ISP and telecom operator platforms</p>
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </section>
+
+      {/* How It Works */}
+      <section className="rounded-sm border border-border bg-card/40">
+        <div className="px-4 py-12">
+          <h3 className="font-display text-3xl tracking-tight mb-4">How SmartAds CTV Planning Tool Works</h3>
+          <p className="text-muted-foreground max-w-3xl mb-12">
+            Our intelligent platform simplifies CTV campaign planning with automated recommendations and expert optimization to maximize your advertising ROI.
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="space-y-4">
+              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">1</div>
+              <h4 className="font-semibold">Share Your Goals</h4>
+              <p className="text-sm text-muted-foreground">Tell us your target locations, campaign objectives, audience demographics, and budget preferences.</p>
+              <ul className="space-y-1 text-xs text-muted-foreground">
+                <li>• Target cities/states selection</li>
+                <li>• Campaign objectives</li>
+                <li>• Audience demographics</li>
+                <li>• Budget range and timeline</li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">2</div>
+              <h4 className="font-semibold">AI-Powered Recommendations</h4>
+              <p className="text-sm text-muted-foreground">Our automated system generates an optimized media plan, refined by our expert campaign planners.</p>
+              <ul className="space-y-1 text-xs text-muted-foreground">
+                <li>• AI analyzes market data</li>
+                <li>• Platform recommendation</li>
+                <li>• Budget allocation</li>
+                <li>• Expert review and optimization</li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">3</div>
+              <h4 className="font-semibold">Launch & Monitor</h4>
+              <p className="text-sm text-muted-foreground">Campaign goes live with real-time monitoring through our comprehensive dashboard.</p>
+              <ul className="space-y-1 text-xs text-muted-foreground">
+                <li>• Seamless campaign setup</li>
+                <li>• Real-time performance tracking</li>
+                <li>• Automated optimization</li>
+                <li>• 24/7 monitoring and support</li>
+              </ul>
+            </div>
+            <div className="space-y-4">
+              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">4</div>
+              <h4 className="font-semibold">Results & Insights</h4>
+              <p className="text-sm text-muted-foreground">Track performance, analyze results, and optimize for better ROI with detailed reporting.</p>
+              <ul className="space-y-1 text-xs text-muted-foreground">
+                <li>• Performance reports</li>
+                <li>• Audience insights</li>
+                <li>• ROI analysis</li>
+                <li>• Campaign recommendations</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Live Dashboard Preview */}
+      <section className="rounded-sm border border-border bg-card/40">
+        <div className="px-4 py-12">
+          <h3 className="font-display text-3xl tracking-tight mb-4">Live Campaign Dashboard Preview</h3>
+          <p className="text-muted-foreground max-w-3xl mb-8">
+            Monitor your CTV campaigns in real-time with comprehensive analytics
+          </p>
+          <div className="grid md:grid-cols-4 gap-6">
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <div className="text-4xl font-bold text-foreground mb-2">2.4M</div>
+                <div className="text-sm text-muted-foreground">Total Impressions</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <div className="text-4xl font-bold text-foreground mb-2">87%</div>
+                <div className="text-sm text-muted-foreground">Completion Rate</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <div className="text-4xl font-bold text-foreground mb-2">₹2.3L</div>
+                <div className="text-sm text-muted-foreground">Spent</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <div className="text-4xl font-bold text-foreground mb-2">4.2x</div>
+                <div className="text-sm text-muted-foreground">ROAS</div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="rounded-sm border border-border bg-primary/5">
+        <div className="px-4 py-12 text-center">
+          <h3 className="font-display text-3xl tracking-tight mb-4">Try The Campaign Planner</h3>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
+            Start planning your CTV campaign today and reach millions of engaged viewers across India's connected TV ecosystem.
+          </p>
+          <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+            Start Planning <ArrowRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </section>
+
+      {/* Back to All Tools */}
+      <section className="text-center py-8">
+        <Link to="/">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
+        </Link>
+      </section>
+    </div>
+  );
+}

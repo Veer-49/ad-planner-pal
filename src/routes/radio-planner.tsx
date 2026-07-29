@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Radio } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { RadioPlanner } from "@/components/site/RadioPlanner";
 
 export const Route = createFileRoute("/radio-planner")({
   head: () => ({
     meta: [
       { title: "Radio Planner — SmartAds Tools" },
-      { name: "description", content: "Create comprehensive radio advertising strategies with reach and frequency analysis." },
+      { name: "description", content: "Plan optimized radio campaigns in minutes, powered by AI and industry experts." },
       { property: "og:title", content: "Radio Planner — SmartAds Tools" },
-      { property: "og:description", content: "Create comprehensive radio advertising strategies with reach and frequency analysis." },
+      { property: "og:description", content: "Plan optimized radio campaigns in minutes, powered by AI and industry experts." },
     ],
   }),
   component: Page,
@@ -21,12 +20,9 @@ function Page() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <ToolPageShell
-          name="Radio Planner"
-          category="Radio"
-          description={"Create comprehensive radio advertising strategies with reach and frequency analysis."}
-          icon={Radio}
-        />
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <RadioPlanner />
+        </div>
       </main>
       <Footer />
     </div>

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronRight, type LucideIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { ReactNode } from "react";
 
 interface Props {
@@ -60,12 +61,11 @@ export function ToolPageShell({ name, category, description, icon: Icon, childre
         )}
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 pb-16">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 mono-label text-primary hover:underline"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> back to index
+      <div className="mx-auto max-w-7xl px-4 pb-16 text-center">
+        <Link to="/">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
         </Link>
       </div>
     </div>

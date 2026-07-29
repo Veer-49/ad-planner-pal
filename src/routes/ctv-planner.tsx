@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Tv } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { CTVPlanner } from "@/components/site/CTVPlanner";
 
 export const Route = createFileRoute("/ctv-planner")({
   head: () => ({
     meta: [
       { title: "CTV Planner — SmartAds Tools" },
-      { name: "description", content: "Plan and optimize Connected TV advertising campaigns with advanced targeting options." },
+      { name: "description", content: "Plan Your Connected TV Advertising Campaign with SmartAds. Create interactive, highly targeted CTV ad campaigns across India's 300+ million connected TV audience." },
       { property: "og:title", content: "CTV Planner — SmartAds Tools" },
-      { property: "og:description", content: "Plan and optimize Connected TV advertising campaigns with advanced targeting options." },
+      { property: "og:description", content: "Plan Your Connected TV Advertising Campaign with SmartAds. Create interactive, highly targeted CTV ad campaigns across India's 300+ million connected TV audience." },
     ],
   }),
   component: Page,
@@ -21,12 +20,9 @@ function Page() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <ToolPageShell
-          name="CTV Planner"
-          category="CTV"
-          description={"Plan and optimize Connected TV advertising campaigns with advanced targeting options."}
-          icon={Tv}
-        />
+        <div className="mx-auto max-w-7xl px-4 py-8">
+          <CTVPlanner />
+        </div>
       </main>
       <Footer />
     </div>
