@@ -473,9 +473,11 @@ export function RadioPlanner() {
                       <span className="font-medium text-foreground">Important Rate Information:</span> These rates are approximate estimates and may vary based on specific factors including location, time slots, seasonality, and current market conditions. For accurate rate quotations and exclusive offers, please contact our media experts directly.
                     </p>
                   </div>
-                  <Button className="w-full" variant="outline">
-                    Connect with Expert for Detailed Plan
-                  </Button>
+                  <a href="tel:9004001000" className="block">
+                    <Button className="w-full" variant="outline">
+                      Call 9004001000 for Detailed Plan
+                    </Button>
+                  </a>
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-64 text-center">

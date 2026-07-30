@@ -437,7 +437,6 @@ export function IPLPlanner() {
     email: "",
     mobile: "",
     company: "",
-    brand: "",
     matchFormat: "",
     matchCount: "",
     objective: "",
@@ -636,16 +635,6 @@ export function IPLPlanner() {
                     />
                   </div>
                 </div>
-                <div>
-                  <Label htmlFor="brand">Brand Name *</Label>
-                  <Input
-                    id="brand"
-                    placeholder="Enter your brand name"
-                    value={formData.brand}
-                    onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                    required
-                  />
-                </div>
               </div>
 
               <Separator />
@@ -797,9 +786,11 @@ export function IPLPlanner() {
                       <div className="text-sm font-medium">Please Note: The rates shown are indicative for IPL 2025 and may vary each year based on market conditions and team performance.</div>
                       <div className="text-sm mt-1">For more accurate and competitive rates, call us at 9004001000 and we'll get you the latest rates with the best deals! 😊</div>
                     </div>
-                    <Button className="w-full" variant="outline">
-                      Connect with Expert for Detailed Plan
-                    </Button>
+                    <a href="tel:9004001000" className="block">
+                      <Button className="w-full" variant="outline">
+                        Call 9004001000 for Detailed Plan
+                      </Button>
+                    </a>
                   </>
                 )}
               </div>
@@ -1171,10 +1162,12 @@ export function IPLPlanner() {
                 </div>
               </div>
 
-              <Button className="w-full mt-6" size="lg">
-                <Phone className="h-4 w-4 mr-2" />
-                Schedule Expert Consultation
-              </Button>
+              <a href="tel:9004001000" className="block">
+                <Button className="w-full mt-6" size="lg">
+                  <Phone className="h-4 w-4 mr-2" />
+                  Call 9004001000 for Expert Consultation
+                </Button>
+              </a>
             </div>
           </div>
         </div>

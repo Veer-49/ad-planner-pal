@@ -601,9 +601,11 @@ export function CTVPlanner() {
                           <span className="font-medium text-foreground">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.
                         </p>
                       </div>
-                      <Button className="w-full" variant="outline">
-                        Connect with Expert for Detailed Plan
-                      </Button>
+                      <a href="tel:9004001000" className="block">
+                        <Button className="w-full" variant="outline">
+                          Call 9004001000 for Detailed Plan
+                        </Button>
+                      </a>
                     </>
                   )}
                 </div>
