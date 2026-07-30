@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Trophy } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { IPLPlanner } from "@/components/site/IPLPlanner";
 
 export const Route = createFileRoute("/ipl-budget-estimator")({
   head: () => ({
@@ -21,12 +20,9 @@ function Page() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <ToolPageShell
-          name="IPL Budget Estimator"
-          category="Campaign"
-          description={"Plan and budget your IPL cricket campaign with specialized targeting and reach estimates."}
-          icon={Trophy}
-        />
+        <div className="container mx-auto px-4 py-8">
+          <IPLPlanner />
+        </div>
       </main>
       <Footer />
     </div>
