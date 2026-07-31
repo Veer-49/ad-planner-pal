@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Phone, Menu, X, Terminal, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { TOOLS } from "@/lib/tools";
@@ -13,6 +13,10 @@ const PRIMARY_NAV = [
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const location = useLocation();
+  
+  const currentTool = TOOLS.find(t => t.route === location.pathname);
+  const isHomePage = location.pathname === "/";
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
@@ -23,7 +27,9 @@ export function Header() {
           </span>
           <div className="leading-none">
             <div className="text-lg font-semibold tracking-tight">smartads<span className="text-primary">/</span>lab</div>
-            <div className="mono-label text-muted-foreground mt-0.5">media · signal · systems</div>
+            <div className="mono-label text-muted-foreground mt-0.5">
+              {isHomePage ? "Media tool" : currentTool?.name || "Media tool"}
+            </div>
           </div>
         </Link>
 
