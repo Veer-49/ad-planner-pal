@@ -9,6 +9,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
 
 // Helper function to format numbers with Indian numbering system
 const formatNumber = (num: number | undefined): string => {
@@ -23,7 +25,7 @@ const formatNumber = (num: number | undefined): string => {
 type MediaType = 'digital' | 'tv' | 'radio' | 'print' | 'ooh' | 'cinema' | 'airport';
 type Location = 'mumbai' | 'delhi' | 'bangalore' | 'hyderabad' | 'chennai' | 'kolkata' | 'pune' | 'ahmedabad' | 'other';
 type BrandStage = 'Startup' | 'Growing' | 'Established' | 'Enterprise';
-type CampaignObjective = 'Brand Awareness' | 'Lead Generation' | 'Sales' | 'Engagement' | 'Traffic';
+type CampaignObjective = 'Brand Awareness' | 'Sales' | 'Engagement' | 'Traffic';
 
 // Location mapping
 const cityToConfigKey: Record<string, Location> = {
@@ -70,7 +72,6 @@ const MEDIA_BUDGET_DATA = {
       const objectiveMultipliers: Record<CampaignObjective, number> = {
         'Brand Awareness': 1.0,
         'Engagement': 1.1,
-        'Lead Generation': 1.2,
         'Sales': 1.3,
         'Traffic': 1.1
       };
@@ -155,7 +156,6 @@ const MEDIA_BUDGET_DATA = {
       // Campaign objective factors
       const objectiveFactors: Record<CampaignObjective, { minFactor: number; maxFactor: number }> = {
         'Brand Awareness': { minFactor: 1.0, maxFactor: 1.1 },
-        'Lead Generation': { minFactor: 1.1, maxFactor: 1.2 },
         'Sales': { minFactor: 1.2, maxFactor: 1.3 },
         'Engagement': { minFactor: 0.9, maxFactor: 1.0 },
         'Traffic': { minFactor: 0.85, maxFactor: 0.95 }
@@ -243,7 +243,6 @@ const MEDIA_BUDGET_DATA = {
       // Campaign objective factors
       const objectiveFactors: Record<CampaignObjective, number> = {
         'Brand Awareness': 1.0,
-        'Lead Generation': 1.1,
         'Sales': 1.2,
         'Engagement': 1.0,
         'Traffic': 1.0
@@ -317,7 +316,6 @@ const MEDIA_BUDGET_DATA = {
       // Campaign objective factors
       const objectiveFactors: Record<CampaignObjective, { minFactor: number; maxFactor: number }> = {
         'Brand Awareness': { minFactor: 1.0, maxFactor: 1.1 },
-        'Lead Generation': { minFactor: 1.1, maxFactor: 1.2 },
         'Sales': { minFactor: 1.1, maxFactor: 1.2 },
         'Engagement': { minFactor: 0.95, maxFactor: 1.05 },
         'Traffic': { minFactor: 1.0, maxFactor: 1.0 }
@@ -416,7 +414,6 @@ const MEDIA_BUDGET_DATA = {
       // Campaign objective factors
       const objectiveFactors: Record<CampaignObjective, { minFactor: number; maxFactor: number }> = {
         'Brand Awareness': { minFactor: 1.0, maxFactor: 1.05 },
-        'Lead Generation': { minFactor: 1.02, maxFactor: 1.07 },
         'Sales': { minFactor: 1.05, maxFactor: 1.1 },
         'Engagement': { minFactor: 0.98, maxFactor: 1.03 },
         'Traffic': { minFactor: 0.95, maxFactor: 1.0 }
@@ -501,7 +498,6 @@ const MEDIA_BUDGET_DATA = {
       // Campaign objective factors
       const objectiveFactors: Record<CampaignObjective, number> = {
         'Brand Awareness': 1.0,
-        'Lead Generation': 1.05,
         'Sales': 1.1,
         'Engagement': 1.0,
         'Traffic': 1.0
@@ -579,7 +575,6 @@ const MEDIA_BUDGET_DATA = {
       // Campaign objective factors
       const objectiveFactors: Record<CampaignObjective, number> = {
         'Brand Awareness': 1.2,
-        'Lead Generation': 1.15,
         'Sales': 1.3,
         'Engagement': 1.0,
         'Traffic': 1.0
@@ -630,7 +625,6 @@ const locations = [
 const brandStages = ['Startup', 'Growing', 'Established', 'Enterprise'];
 const objectives = [
   'Brand Awareness', 
-  'Lead Generation', 
   'Sales', 
   'Engagement',
   'Traffic'
@@ -834,10 +828,22 @@ export function BudgetEstimator() {
     locations: [] as string[],
     brandStage: "Established" as BrandStage,
     objective: "Brand Awareness" as CampaignObjective,
-    targetReach: 5000000
+    targetReach: 5000000,
+    
+    // Print-specific duration
+    printDurationType: "Single Day" as "Single Day" | "Weekly" | "Monthly",
+    printDays: 1,
+    printFrequency: 1,
+    printDayOfMonth: 1
   });
 
   const [showResults, setShowResults] = useState(false);
+  const [errors, setErrors] = useState({
+    mediaTypes: "",
+    contact: "",
+    phone: ""
+  });
+  const [isCalculating, setIsCalculating] = useState(false);
 
   // Calculate budget allocation based on media weights
   const budgetAllocation = useMemo(() => {
@@ -943,7 +949,39 @@ export function BudgetEstimator() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setShowResults(true);
+    
+    // Validation
+    const newErrors = {
+      mediaTypes: "",
+      contact: "",
+      phone: ""
+    };
+    
+    if (formData.mediaTypes.length === 0) {
+      newErrors.mediaTypes = "Please select at least one media type";
+    }
+    
+    if (!formData.name || !formData.email || !formData.phone) {
+      newErrors.contact = "Please fill in all required contact fields";
+    }
+    
+    if (formData.phone && formData.phone.length !== 10) {
+      newErrors.phone = "Please enter a valid 10-digit mobile number";
+    }
+    
+    setErrors(newErrors);
+    
+    if (newErrors.mediaTypes || newErrors.contact || newErrors.phone) {
+      return;
+    }
+    
+    setIsCalculating(true);
+    
+    // Simulate calculation delay
+    setTimeout(() => {
+      setIsCalculating(false);
+      setShowResults(true);
+    }, 1500);
   };
 
   const formatCurrency = (value: number): string => {
@@ -963,8 +1001,11 @@ export function BudgetEstimator() {
   };
 
   return (
-    <div className="space-y-16">
-      {/* Hero Section */}
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1">
+        <div className="space-y-16">
+          {/* Hero Section */}
       <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="relative px-4 py-16 md:py-24">
@@ -1099,6 +1140,13 @@ export function BudgetEstimator() {
                   </div>
                 </div>
 
+                {errors.contact && (
+                  <p className="text-sm text-red-500">{errors.contact}</p>
+                )}
+                {errors.phone && (
+                  <p className="text-sm text-red-500">{errors.phone}</p>
+                )}
+
                 <Separator />
 
                 {/* Media Types */}
@@ -1118,6 +1166,9 @@ export function BudgetEstimator() {
                       </div>
                     ))}
                   </div>
+                  {errors.mediaTypes && (
+                    <p className="text-sm text-red-500 mt-2">{errors.mediaTypes}</p>
+                  )}
                 </div>
 
                 {/* Budget Slider */}
@@ -1142,21 +1193,100 @@ export function BudgetEstimator() {
                 {/* Duration Slider */}
                 <div>
                   <div className="flex justify-between mb-2">
-                    <Label>Duration: {formData.duration} weeks</Label>
+                    <Label>
+                      Duration: {formData.duration} {formData.mediaTypes.includes('airport') ? 'month' + (formData.duration > 1 ? 's' : '') : 'week' + (formData.duration > 1 ? 's' : '')}
+                    </Label>
                   </div>
                   <Slider
                     min={1}
-                    max={12}
+                    max={formData.mediaTypes.includes('airport') ? 36 : 12}
                     step={1}
                     value={[formData.duration]}
                     onValueChange={([value]) => setFormData({ ...formData, duration: value })}
                     className="w-full"
                   />
                   <div className="flex justify-between text-sm text-muted-foreground mt-2">
-                    <span>1 week</span>
-                    <span>12 weeks</span>
+                    <span>{formData.mediaTypes.includes('airport') ? '1 month' : '1 week'}</span>
+                    <span>{formData.mediaTypes.includes('airport') ? '36 months' : '12 weeks'}</span>
                   </div>
                 </div>
+
+                {/* Print-specific Duration Controls */}
+                {formData.mediaTypes.includes('print') && (
+                  <div className="space-y-4 p-4 bg-muted/30 rounded-lg">
+                    <h4 className="font-semibold">Print Campaign Duration</h4>
+                    
+                    <div>
+                      <Label>Duration Type</Label>
+                      <Select
+                        value={formData.printDurationType}
+                        onValueChange={(value) => setFormData({ ...formData, printDurationType: value as "Single Day" | "Weekly" | "Monthly" })}
+                      >
+                        <SelectTrigger className="mt-2">
+                          <SelectValue placeholder="Select duration type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Single Day">Single Day</SelectItem>
+                          <SelectItem value="Weekly">Weekly</SelectItem>
+                          <SelectItem value="Monthly">Monthly</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {formData.printDurationType === "Single Day" && (
+                      <div>
+                        <Label>Number of Days (1-6)</Label>
+                        <Input
+                          type="number"
+                          min={1}
+                          max={6}
+                          value={formData.printDays}
+                          onChange={(e) => setFormData({ ...formData, printDays: Math.min(6, Math.max(1, Number(e.target.value))) })}
+                          className="mt-2"
+                        />
+                      </div>
+                    )}
+
+                    {formData.printDurationType === "Weekly" && (
+                      <div>
+                        <Label>Frequency (in weeks)</Label>
+                        <Input
+                          type="number"
+                          min={1}
+                          value={formData.printFrequency}
+                          onChange={(e) => setFormData({ ...formData, printFrequency: Math.max(1, Number(e.target.value)) })}
+                          className="mt-2"
+                        />
+                      </div>
+                    )}
+
+                    {formData.printDurationType === "Monthly" && (
+                      <div className="space-y-4">
+                        <div>
+                          <Label>Frequency (in months)</Label>
+                          <Input
+                            type="number"
+                            min={1}
+                            value={formData.printFrequency}
+                            onChange={(e) => setFormData({ ...formData, printFrequency: Math.max(1, Number(e.target.value)) })}
+                            className="mt-2"
+                          />
+                        </div>
+                        <div>
+                          <Label>Select Days (1-30)</Label>
+                          <Input
+                            type="number"
+                            min={1}
+                            max={30}
+                            value={formData.printDayOfMonth}
+                            onChange={(e) => setFormData({ ...formData, printDayOfMonth: Math.min(30, Math.max(1, Number(e.target.value))) })}
+                            className="mt-2"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Locations */}
                 <div>
@@ -1233,9 +1363,9 @@ export function BudgetEstimator() {
                   type="submit" 
                   size="lg" 
                   className="w-full"
-                  disabled={formData.mediaTypes.length === 0}
+                  disabled={formData.mediaTypes.length === 0 || isCalculating}
                 >
-                  Calculate Budget Allocation
+                  {isCalculating ? "Calculating..." : "Calculate Budget Allocation"}
                 </Button>
               </form>
             </CardContent>
@@ -1471,6 +1601,9 @@ export function BudgetEstimator() {
           </Tabs>
         </div>
       </section>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 }
