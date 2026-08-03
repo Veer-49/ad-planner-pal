@@ -23,15 +23,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-3.5">
-        <a href="https://smartads.in/" className="flex items-center gap-2.5 shrink-0 group">
-          <span className="grid place-items-center h-8 w-8 rounded-sm bg-primary text-primary-foreground">
-            <Terminal className="h-4 w-4" strokeWidth={2.5} />
-          </span>
-          <div className="leading-none">
-            <div className="text-lg font-semibold tracking-tight">smartads<span className="text-primary">/</span>lab</div>
-            <div className="mono-label text-muted-foreground mt-0.5">{breadcrumbText}</div>
-          </div>
+      <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-5">
+        <a href="https://smartads.in/" className="flex flex-col shrink-0 group">
+          <img src="/smartadslogo.webp" alt="SmartAds Logo" className="h-12 w-50" />
+          <div className="mono-label text-muted-foreground mt-1">{breadcrumbText}</div>
         </a>
 
         <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-foreground/85">
