@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ChevronRight, type LucideIcon } from "lucide-react";
+import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ReactNode } from "react";
 
@@ -14,14 +14,6 @@ interface Props {
 export function ToolPageShell({ name, category, description, icon: Icon, children }: Props) {
   return (
     <div>
-      <div className="border-b border-border bg-card/40">
-        <div className="mx-auto max-w-7xl px-4 py-3 mono-label text-muted-foreground flex items-center gap-2">
-          <Link to="/" className="hover:text-primary">tools</Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-foreground">{name.toLowerCase().replace(/\s+/g, "-")}</span>
-        </div>
-      </div>
-
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="absolute inset-0 pointer-events-none" style={{

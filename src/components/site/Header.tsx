@@ -4,34 +4,35 @@ import { useState } from "react";
 import { TOOLS } from "@/lib/tools";
 
 const PRIMARY_NAV = [
-  { label: "About", href: "https://smartads.in/about" },
+  { label: "About", href: "https://smartads.in/about-us" },
   { label: "Services", href: "https://smartads.in/services" },
-  { label: "Blog", href: "https://smartads.in/blog" },
-  { label: "Contact", href: "https://smartads.in/contact" },
+  { label: "Blog", href: "https://smartads.in/blogs" },
+  { label: "Contact", href: "https://smartads.in/contact-us" },
 ];
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const location = useLocation();
-  
-  const currentTool = TOOLS.find(t => t.route === location.pathname);
-  const isHomePage = location.pathname === "/";
+
+  // Get current tool name if on a tool page
+  const currentTool = TOOLS.find(tool => tool.route === location.pathname);
+  const breadcrumbText = currentTool 
+    ? `SmartAds · Tools · ${currentTool.name}`
+    : "SmartAds · Tools";
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-3.5">
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+        <a href="https://smartads.in/" className="flex items-center gap-2.5 shrink-0 group">
           <span className="grid place-items-center h-8 w-8 rounded-sm bg-primary text-primary-foreground">
             <Terminal className="h-4 w-4" strokeWidth={2.5} />
           </span>
           <div className="leading-none">
             <div className="text-lg font-semibold tracking-tight">smartads<span className="text-primary">/</span>lab</div>
-            <div className="mono-label text-muted-foreground mt-0.5">
-              {isHomePage ? "Media tool" : currentTool?.name || "Media tool"}
-            </div>
+            <div className="mono-label text-muted-foreground mt-0.5">{breadcrumbText}</div>
           </div>
-        </Link>
+        </a>
 
         <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-foreground/85">
           {PRIMARY_NAV.map((item) => (
