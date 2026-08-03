@@ -16,18 +16,33 @@ export function Header() {
   const location = useLocation();
 
   // Get current tool name if on a tool page
-  const currentTool = TOOLS.find(tool => tool.route === location.pathname);
-  const breadcrumbText = currentTool 
-    ? `SmartAds · Tools · ${currentTool.name}`
-    : "SmartAds · Tools";
+  const currentTool = TOOLS.find(tool => tool.route === location.pathname || tool.route === location.pathname.replace(/\/$/, ""));
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-5">
-        <a href="https://smartads.in/" className="flex flex-col shrink-0 group">
-          <img src="/smartadslogo.webp" alt="SmartAds Logo" className="h-12 w-50" />
-          <div className="mono-label text-muted-foreground mt-1">{breadcrumbText}</div>
-        </a>
+        <div className="flex flex-col shrink-0 group">
+          <a href="https://smartads.in/" className="mb-1">
+            <img src="/smartadslogo.webp" alt="SmartAds Logo" className="h-12 w-50" />
+          </a>
+          <div className="mono-label text-muted-foreground">
+            {currentTool ? (
+              <>
+                <a href="https://smartads.in/" className="hover:text-primary">SmartAds</a>
+                <span> · </span>
+                <Link to="/" className="hover:text-primary">Tools</Link>
+                <span> · </span>
+                <span className="text-foreground">{currentTool.name}</span>
+              </>
+            ) : (
+              <>
+                <a href="https://smartads.in/" className="hover:text-primary">SmartAds</a>
+                <span> · </span>
+                <span className="text-foreground">Tools</span>
+              </>
+            )}
+          </div>
+        </div>
 
         <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-foreground/85">
           {PRIMARY_NAV.map((item) => (

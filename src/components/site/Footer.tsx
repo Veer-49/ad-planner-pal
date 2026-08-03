@@ -6,14 +6,8 @@ export function Footer() {
       <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-4 py-16 grid gap-10 md:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2.5 mb-4">
-            <span className="grid place-items-center h-8 w-8 rounded-sm bg-primary text-primary-foreground">
-              <Terminal className="h-4 w-4" strokeWidth={2.5} />
-            </span>
-            <div className="leading-none">
-              <div className="text-lg font-semibold">smartads<span className="text-primary">/</span>lab</div>
-              <div className="mono-label text-muted-foreground mt-0.5">est. 2011 · mumbai</div>
-            </div>
+          <div className="mb-4">
+            <img src="/smartadslogo.webp" alt="SmartAds Logo" className="h-12 w-auto" />
           </div>
           <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
             India's leading media systems studio. We plan, buy and measure campaigns across every channel with an engineer's precision.
@@ -32,7 +26,7 @@ export function Footer() {
         </div>
 
         <div>
-          <div className="mono-label text-primary mb-4">// studio</div>
+          <div className="mono-label text-primary mb-4">Smart Studio</div>
           <ul className="space-y-2.5 text-sm">
             {["Home", "About", "Services", "Contact", "Testimonials", "Blog"].map((l) => (
               <li key={l}><a href="#" className="text-muted-foreground hover:text-primary transition-colors">{l}</a></li>
@@ -41,7 +35,7 @@ export function Footer() {
         </div>
 
         <div>
-          <div className="mono-label text-primary mb-4">// channels</div>
+          <div className="mono-label text-primary mb-4">Smart Tools</div>
           <ul className="space-y-2.5 text-sm">
             {["Newspaper", "Radio", "Television", "Outdoor", "Digital", "Cinema", "Airport", "Magazine"].map((l) => (
               <li key={l}><a href="#" className="text-muted-foreground hover:text-primary transition-colors">{l}</a></li>
@@ -59,14 +53,8 @@ export function Footer() {
         </div>
       </div>
       <div className="relative border-t border-border">
-        <div className="mx-auto max-w-7xl px-4 py-4 mono-label text-muted-foreground flex flex-wrap justify-between gap-2">
+        <div className="mx-auto max-w-7xl px-4 py-4 mono-label text-muted-foreground">
           <span>© {new Date().getFullYear()} smartads/lab · all rights reserved</span>
-          <div className="flex gap-5">
-            <a href="#" className="hover:text-primary">Terms</a>
-            <a href="#" className="hover:text-primary">Privacy</a>
-            <a href="#" className="hover:text-primary">Refund</a>
-            <a href="#" className="hover:text-primary">Sitemap</a>
-          </div>
         </div>
       </div>
     </footer>

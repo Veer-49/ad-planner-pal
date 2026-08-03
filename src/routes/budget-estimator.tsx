@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
 import { BudgetEstimator } from "@/components/site/BudgetEstimator";
 
 export const Route = createFileRoute("/budget-estimator")({
@@ -14,5 +16,13 @@ export const Route = createFileRoute("/budget-estimator")({
 });
 
 function Page() {
-  return <BudgetEstimator />;
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1">
+        <BudgetEstimator />
+      </main>
+      <Footer />
+    </div>
+  );
 }

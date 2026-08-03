@@ -9,8 +9,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
 
 // Helper function to format numbers with Indian numbering system
 const formatNumber = (num: number | undefined): string => {
@@ -1001,10 +999,7 @@ export function BudgetEstimator() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1">
-        <div className="space-y-16">
+    <div className="space-y-16">
           {/* Hero Section */}
       <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
@@ -1602,8 +1597,5 @@ export function BudgetEstimator() {
         </div>
       </section>
         </div>
-      </main>
-      <Footer />
-    </div>
   );
 }
