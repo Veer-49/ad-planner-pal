@@ -1,0 +1,1213 @@
+import { useState, useEffect } from "react";
+import { Newspaper, ArrowRight, Check, Zap, Calendar, TrendingUp, Shield, Target, DollarSign, Phone, Mail, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { NEWSPAPER_RATE_DATA, SUPPORTED_CITIES, SUPPORTED_AD_TYPES, SUPPORTED_AD_FORMATS, SUPPORTED_PLACEMENTS, SUPPORTED_CATEGORIES, SUPPORTED_ADDONS } from "@/data/newspaperRates";
+
+const NEWSPAPER_TYPES = ["National Daily", "Regional Daily", "Business Daily", "Local Daily", "Sunday Supplement", "Magazine Supplement"];
+const LANGUAGES = ["English", "Hindi", "Tamil", "Telugu", "Bengali", "Marathi", "Gujarati", "Kannada", "Malayalam", "Punjabi"];
+const COLOR_PREFERENCES = [
+  { value: "color", label: "Full Color" },
+  { value: "bw", label: "Black & White" },
+  { value: "spot", label: "Spot Color" }
+];
+const FREQUENCY_OPTIONS = [
+  { value: "single", label: "Single Day" },
+  { value: "daily", label: "Daily" },
+  { value: "weekly", label: "Weekly" },
+  { value: "monthly", label: "Monthly" }
+];
+const OBJECTIVES = [
+  { display: "Brand Visibility", description: "Increase brand awareness and recognition" },
+  { display: "Product Promotion", description: "Promote specific products or services" },
+  { display: "Lead Generation", description: "Generate leads and inquiries" }
+];
+
+const CITY_PUBLISHERS: Record<string, string[]> = {
+  "Mumbai": ["Times of India", "Hindustan Times", "Indian Express", "Mid Day", "Mumbai Mirror", "Economic Times", "Business Standard", "Maharashtra Times", "Loksatta", "Lokmat", "Sakal", "Navbharat Times", "Gujarat Samachar", "Sandesh", "Divya Bhaskar", "Dina Thanthi", "Malayala Manorama"],
+  "Delhi": ["Hindustan Times", "Times of India", "Indian Express", "The Hindu", "The Pioneer", "Business Standard", "Dainik Jagran", "Hindustan", "Dainik Bhaskar", "Amar Ujala", "Navbharat Times", "Jansatta", "Punjab Kesari", "The Tribune", "Rashtriya Sahara"],
+  "Bangalore": ["Deccan Herald", "Times of India", "The Hindu", "Indian Express", "Bangalore Mirror", "Economic Times", "Prajavani", "Vijaya Karnataka", "Kannada Prabha", "Udayavani", "Eenadu", "Sakshi", "Dina Thanthi", "Malayala Manorama", "Dainik Jagran"],
+  "Chennai": ["The Hindu", "The New Indian Express", "Times of India", "Deccan Chronicle", "Business Line", "Dina Thanthi", "Dinamalar", "Dinakaran", "Dina Mani", "Tamil Murasu", "Malai Malar", "Eenadu", "Malayala Manorama", "Udayavani"],
+  "Kolkata": ["The Telegraph", "The Statesman", "Times of India", "Hindustan Times", "Economic Times", "Anandabazar Patrika", "Bartaman", "Sangbad Pratidin", "Ei Samay", "Aajkaal", "Ganashakti", "Dainik Jagran", "Prabhat Khabar", "Aabshar", "Azad Hind"],
+  "Hyderabad": ["Eenadu", "Sakshi", "Andhra Jyothy", "Namaste Telangana", "Vaarttha", "Deccan Chronicle", "The Hindu", "Times of India", "Indian Express", "Hans India", "Siasat Daily", "Munsif Daily", "Dainik Bhaskar"],
+  "Pune": ["Sakal", "Lokmat", "Pudhari", "Maharashtra Times", "Loksatta", "Times of India", "Indian Express", "Hindustan Times", "Pune Mirror", "Dainik Bhaskar", "Gujarat Samachar"],
+  "Ahmedabad": ["Gujarat Samachar", "Sandesh", "Divya Bhaskar", "Phulchhab", "Jai Hind", "Times of India", "Indian Express", "Ahmedabad Mirror", "Dainik Bhaskar", "Gujarat Mitra"],
+  "Jaipur": ["Rajasthan Patrika", "Dainik Bhaskar", "Patrika", "Amar Ujala", "Dainik Navajyoti", "Times of India", "Hindustan Times", "Indian Express"],
+  "Lucknow": ["Dainik Jagran", "Amar Ujala", "Hindustan", "Dainik Bhaskar", "Rashtriya Sahara", "Navbharat Times", "Jansatta", "Times of India", "Hindustan Times", "The Pioneer", "Sahafat"],
+  "Chandigarh": ["The Tribune", "Hindustan Times", "Times of India", "Indian Express", "Dainik Bhaskar", "Punjab Kesari", "Dainik Tribune", "Punjabi Tribune", "Ajit", "Jag Bani"],
+  "Bhopal": ["Dainik Bhaskar", "Nai Dunia", "Nav Bharat", "Patrika", "Dainik Jagran", "Times of India", "Hindustan Times", "The Hitavada", "The Free Press Journal"]
+};
+
+const PUBLISHER_KEY_MAP: Record<string, string> = {
+  "Times of India": "TOI",
+  "Hindustan Times": "HT",
+  "Dainik Jagran": "DainikJagran",
+  "Indian Express": "IndianExpress",
+  "The Hindu": "TheHindu",
+  "Economic Times": "EconomicTimes",
+  "Business Standard": "BusinessStandard",
+  "Deccan Chronicle": "DeccanChronicle",
+  "Anandabazar Patrika": "AnandabazarPatrika",
+  "Dainik Bhaskar": "DainikBhaskar",
+  "Malayala Manorama": "MalayalaManorama",
+  "Dina Thanthi": "DinaThanthi",
+  "The Telegraph": "TheTelegraph",
+  "The Tribune": "TheTribune",
+  "Gujarat Samachar": "GujaratSamachar",
+  "Rajasthan Patrika": "RajasthanPatrika",
+  "Eenadu": "Eenadu",
+  "Divya Bhaskar": "DivyaBhaskar",
+  "Loksatta": "Loksatta",
+  "Sakal": "Sakal",
+  "Prajavani": "Prajavani",
+  "Deccan Herald": "DeccanHerald"
+};
+
+export function NewspaperPlanner() {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [formData, setFormData] = useState({
+    city: "",
+    publisher: "",
+    newspaperType: "",
+    language: "",
+    adType: "",
+    adFormat: "",
+    placement: "",
+    colorPreference: "",
+    startDate: "",
+    endDate: "",
+    frequency: "",
+    category: "",
+    objective: "",
+    addons: [] as string[],
+    customSize: { width: "", height: "" },
+    contactName: "",
+    contactEmail: "",
+    contactPhone: ""
+  });
+
+  const [calculationResult, setCalculationResult] = useState<{
+    baseRate: number;
+    finalCost: number;
+    estimatedReach: number;
+    costPerThousand: number;
+  } | null>(null);
+
+  // Get available publishers for selected city
+  const getPublishersForCity = (city: string) => {
+    return CITY_PUBLISHERS[city] || [];
+  };
+
+  // Reset publisher when city changes
+  useEffect(() => {
+    if (formData.city && formData.publisher) {
+      const cityPublishers = CITY_PUBLISHERS[formData.city] || [];
+      if (!cityPublishers.includes(formData.publisher)) {
+        setFormData({ ...formData, publisher: "" });
+      }
+    }
+  }, [formData.city]);
+
+  const calculateAdCost = () => {
+    const { city, publisher, adType, adFormat, placement, category, addons, frequency, customSize, newspaperType } = formData;
+    
+    if (!city || !publisher || !adType || !adFormat) {
+      return;
+    }
+
+    const baseRates = NEWSPAPER_RATE_DATA.newspaper_rate_data.base_rates;
+    const rateMultipliers = NEWSPAPER_RATE_DATA.newspaper_rate_data.rate_multipliers;
+    
+    // Map publisher name to key code
+    const publisherCode = PUBLISHER_KEY_MAP[publisher] || publisher.replace(/\s+/g, '');
+    const publisherKey = `${publisherCode}_${city}` as keyof typeof baseRates;
+    
+    let publisherData = baseRates[publisherKey];
+    
+    let cityData: any;
+    
+    // Fallback: if exact publisher not found, use estimated rates based on city tier
+    if (!publisherData) {
+      const fallbackLogic = NEWSPAPER_RATE_DATA.calculation_logic.fallback_logic;
+      const cityTierMultiplier = fallbackLogic.city_tier_multipliers[city as keyof typeof fallbackLogic.city_tier_multipliers] || 1.0;
+      
+      // Get base multiplier from newspaper type
+      let baseMultiplier = 0.8;
+      if (newspaperType === "National Daily") {
+        baseMultiplier = 1.2;
+      } else if (newspaperType === "Business Daily") {
+        baseMultiplier = 1.1;
+      }
+      
+      // Use TOI_Mumbai as reference
+      const referencePublisher = baseRates.TOI_Mumbai;
+      if (!referencePublisher || !referencePublisher.Mumbai) {
+        return;
+      }
+      
+      const referenceRates = referencePublisher.Mumbai.base_rates;
+      const referenceCirculation = referencePublisher.Mumbai.circulation_approx;
+      
+      // Scale by cityMultiplier * baseMultiplier
+      const cityMultiplier = cityTierMultiplier * baseMultiplier;
+      
+      cityData = {
+        base_rates: {
+          full_page_color_inr: Math.round(referenceRates.full_page_color_inr * cityMultiplier),
+          half_page_color_inr: Math.round(referenceRates.half_page_color_inr * cityMultiplier),
+          quarter_page_color_inr: Math.round(referenceRates.quarter_page_color_inr * cityMultiplier),
+          column_cm_rate_display_inr: Math.round(referenceRates.column_cm_rate_display_inr * cityMultiplier)
+        },
+        circulation_approx: Math.round(referenceCirculation * cityMultiplier)
+      };
+    } else {
+      // Extract city data from publisher object
+      cityData = Object.entries(publisherData).find(([key]) => key === city)?.[1];
+      if (!cityData || typeof cityData !== 'object') return;
+      
+      // Type guard to ensure cityData has the expected structure
+      if (!('base_rates' in cityData) || !('circulation_approx' in cityData)) return;
+    }
+
+    const typedCityData = cityData as {
+      base_rates: {
+        full_page_color_inr: number;
+        half_page_color_inr: number;
+        quarter_page_color_inr: number;
+        column_cm_rate_display_inr: number;
+      };
+      circulation_approx: number;
+    };
+
+    const baseRatesData = typedCityData.base_rates;
+    
+    // Step 1: Get base rate based on ad format (exact logic)
+    let baseRate = 0;
+    if (adFormat === "Full Page") {
+      baseRate = baseRatesData.full_page_color_inr;
+    } else if (adFormat === "Half Page") {
+      baseRate = baseRatesData.half_page_color_inr;
+    } else if (adFormat === "Quarter Page") {
+      baseRate = baseRatesData.quarter_page_color_inr;
+    } else if (adFormat === "1/8 Page") {
+      baseRate = baseRatesData.quarter_page_color_inr * (rateMultipliers.ad_formats["1/8 Page"] || 0.11);
+    } else if (adFormat === "Column cm (specify)" || adFormat.includes("Column")) {
+      baseRate = baseRatesData.column_cm_rate_display_inr * 100; // assumes default 100 sq cm
+    } else {
+      baseRate = baseRatesData.full_page_color_inr; // default to full page
+    }
+    
+    // Step 2: Apply multipliers (exact logic)
+    const adTypeMultiplier = rateMultipliers.ad_types[adType as keyof typeof rateMultipliers.ad_types] || 1.0;
+    
+    const placementMultiplier = rateMultipliers.placements[placement as keyof typeof rateMultipliers.placements] || 1.0;
+    
+    const categoryMultiplier = category ? (rateMultipliers.ad_categories[category as keyof typeof rateMultipliers.ad_categories] || 1.0) : 1.0;
+    
+    let addOnMultiplier = 1.0;
+    addons.forEach(addon => {
+      addOnMultiplier *= (rateMultipliers.add_ons[addon as keyof typeof rateMultipliers.add_ons] || 1.0);
+    });
+    
+    // Step 3: Calculate final cost (exact logic)
+    const finalCost = Math.round(baseRate * adTypeMultiplier * placementMultiplier * categoryMultiplier * addOnMultiplier);
+    
+    // Step 4: Calculate reach & CPT (exact logic)
+    const passAlongRate = 2.8; // constant
+    const estimatedReach = Math.round(typedCityData.circulation_approx * passAlongRate);
+    
+    const costPerThousand = Math.round((finalCost / estimatedReach) * 1000);
+
+    setCalculationResult({
+      baseRate,
+      finalCost,
+      estimatedReach,
+      costPerThousand
+    });
+  };
+
+  const handleNext = () => {
+    if (currentStep < 3) {
+      setCurrentStep(currentStep + 1);
+      // Scroll to form start
+      setTimeout(() => {
+        const formElement = document.getElementById('planner-form');
+        if (formElement) {
+          formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1);
+      // Scroll to form start
+      setTimeout(() => {
+        const formElement = document.getElementById('planner-form');
+        if (formElement) {
+          formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  };
+
+  const handleCalculate = () => {
+    calculateAdCost();
+    setCurrentStep(3); // Show results in same step
+  };
+
+  const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(value);
+  };
+
+  const formatNumber = (value: number) => {
+    return new Intl.NumberFormat('en-IN').format(value);
+  };
+
+  return (
+    <div className="space-y-16">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
+        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+        <div className="relative px-4 py-16 md:py-24">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+              Plan & Estimate Your Newspaper Ad Campaign Instantly
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
+              SmartAds Newspaper Advertising Planner lets you compare options, understand formats, and get rate estimates—no guesswork.
+            </p>
+            <Button size="lg" className="gap-2" onClick={() => document.getElementById('planner-form')?.scrollIntoView({ behavior: 'smooth' })}>
+              Start Planning My Newspaper Ad <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-4">
+              <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
+                <Newspaper className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold">500+</div>
+                <div className="text-sm text-muted-foreground">Newspapers</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-4">
+              <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
+                <Target className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold">100+</div>
+                <div className="text-sm text-muted-foreground">Cities Covered</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-4">
+              <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
+                <Zap className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <div className="text-2xl font-bold">24/7</div>
+                <div className="text-sm text-muted-foreground">Expert Support</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* How It Works */}
+      <section>
+        <div className="text-center mb-12">
+          <h3 className="text-3xl font-bold mb-4">How It Works</h3>
+          <p className="text-muted-foreground">Plan your newspaper campaign in minutes with AI-powered recommendations</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <Card>
+            <CardHeader>
+              <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
+                <span className="font-bold">1</span>
+              </div>
+              <CardTitle>Select Publication</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">Choose from 500+ newspapers across India</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
+                <span className="font-bold">2</span>
+              </div>
+              <CardTitle>Configure Ad</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">Set your ad format, size, and placement preferences</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
+                <span className="font-bold">3</span>
+              </div>
+              <CardTitle>Get Estimate</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">Receive instant rate estimates and reach projections</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Main Planner Section */}
+      <section id="planner-form" className="bg-card/40 rounded-sm border border-border p-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold mb-2">Newspaper Ad Planner & Rate Calculator</h3>
+            <p className="text-muted-foreground">Configure your newspaper advertisement and get instant rate estimates</p>
+          </div>
+
+          {/* Step Indicator */}
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground">Step {currentStep} of 3</span>
+            </div>
+            <div className="flex gap-2">
+              <div className={`h-2 w-8 rounded-sm ${currentStep >= 1 ? 'bg-primary' : 'bg-muted'}`} />
+              <div className={`h-2 w-8 rounded-sm ${currentStep >= 2 ? 'bg-primary' : 'bg-muted'}`} />
+              <div className={`h-2 w-8 rounded-sm ${currentStep >= 3 ? 'bg-primary' : 'bg-muted'}`} />
+            </div>
+          </div>
+
+          {/* Step 1: Location & Publication */}
+          {currentStep === 1 && (
+            <div className="space-y-6">
+              <div>
+                <h4 className="text-xl font-semibold mb-4">Step 1: Location & Publication Details</h4>
+                <p className="text-muted-foreground mb-6">Select your target location and newspaper</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <Label>Target City/Location</Label>
+                  <Select value={formData.city} onValueChange={(value) => setFormData({ ...formData, city: value, publisher: "" })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select city" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SUPPORTED_CITIES.map(city => (
+                        <SelectItem key={city} value={city}>{city}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Newspaper Publisher</Label>
+                  <Select 
+                    value={formData.publisher} 
+                    onValueChange={(value) => setFormData({ ...formData, publisher: value })}
+                    disabled={!formData.city}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select publisher" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {getPublishersForCity(formData.city).map(publisher => (
+                        <SelectItem key={publisher} value={publisher}>
+                          {publisher}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Newspaper Type</Label>
+                  <Select value={formData.newspaperType} onValueChange={(value) => setFormData({ ...formData, newspaperType: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select newspaper type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {NEWSPAPER_TYPES.map(type => (
+                        <SelectItem key={type} value={type}>{type}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Language of Publication</Label>
+                  <Select value={formData.language} onValueChange={(value) => setFormData({ ...formData, language: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select language" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {LANGUAGES.map(lang => (
+                        <SelectItem key={lang} value={lang}>{lang}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="flex justify-end">
+                <Button onClick={handleNext} disabled={!formData.city || !formData.publisher}>
+                  Next <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Advertisement Configuration */}
+          {currentStep === 2 && (
+            <div className="space-y-6">
+              <div>
+                <h4 className="text-xl font-semibold mb-4">Step 2: Advertisement Configuration</h4>
+                <p className="text-muted-foreground mb-6">Configure your advertisement details</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <Label>Ad Type</Label>
+                  <Select value={formData.adType} onValueChange={(value) => setFormData({ ...formData, adType: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select ad type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SUPPORTED_AD_TYPES.map(type => (
+                        <SelectItem key={type} value={type}>{type}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Ad Format</Label>
+                  <Select value={formData.adFormat} onValueChange={(value) => setFormData({ ...formData, adFormat: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select ad format" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SUPPORTED_AD_FORMATS.map(format => (
+                        <SelectItem key={format} value={format}>{format}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {formData.adFormat === "Column cm (specify)" && (
+                  <>
+                    <div className="space-y-2">
+                      <Label>Width (cm)</Label>
+                      <Input 
+                        type="number" 
+                        value={formData.customSize.width}
+                        onChange={(e) => setFormData({ ...formData, customSize: { ...formData.customSize, width: e.target.value } })}
+                        placeholder="Enter width"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Height (cm)</Label>
+                      <Input 
+                        type="number" 
+                        value={formData.customSize.height}
+                        onChange={(e) => setFormData({ ...formData, customSize: { ...formData.customSize, height: e.target.value } })}
+                        placeholder="Enter height"
+                      />
+                    </div>
+                  </>
+                )}
+
+                <div className="space-y-2">
+                  <Label>Placement</Label>
+                  <Select value={formData.placement} onValueChange={(value) => setFormData({ ...formData, placement: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select placement" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SUPPORTED_PLACEMENTS.map(placement => (
+                        <SelectItem key={placement} value={placement}>{placement}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Color Preference</Label>
+                  <Select value={formData.colorPreference} onValueChange={(value) => setFormData({ ...formData, colorPreference: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select color preference" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {COLOR_PREFERENCES.map(pref => (
+                        <SelectItem key={pref.value} value={pref.value}>{pref.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2 md:col-span-2">
+                  <Label>Add-ons</Label>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                    {SUPPORTED_ADDONS.map(addon => (
+                      <div key={addon} className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id={addon}
+                          checked={formData.addons.includes(addon)}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setFormData({ ...formData, addons: [...formData.addons, addon] });
+                            } else {
+                              setFormData({ ...formData, addons: formData.addons.filter(a => a !== addon) });
+                            }
+                          }}
+                          className="rounded border-border"
+                        />
+                        <label htmlFor={addon} className="text-sm">{addon}</label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={handlePrevious}>Previous</Button>
+                <Button onClick={handleNext} disabled={!formData.adType || !formData.adFormat}>
+                  Next <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Campaign & Contact Details */}
+          {currentStep === 3 && !calculationResult && (
+            <div className="space-y-6">
+              <div>
+                <h4 className="text-xl font-semibold mb-4">Step 3: Campaign & Contact Details</h4>
+                <p className="text-muted-foreground mb-6">Configure your campaign schedule and provide contact details</p>
+              </div>
+
+              <div className="space-y-8">
+                {/* Campaign Details */}
+                <div>
+                  <h5 className="font-semibold mb-4">Campaign Details</h5>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label>Start Date</Label>
+                      <Input 
+                        type="date" 
+                        value={formData.startDate}
+                        onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>End Date</Label>
+                      <Input 
+                        type="date" 
+                        value={formData.endDate}
+                        onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>Frequency</Label>
+                      <Select value={formData.frequency} onValueChange={(value) => setFormData({ ...formData, frequency: value })}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select frequency" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {FREQUENCY_OPTIONS.map(freq => (
+                            <SelectItem key={freq.value} value={freq.value}>{freq.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>Category</Label>
+                      <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {SUPPORTED_CATEGORIES.map(category => (
+                            <SelectItem key={category} value={category}>{category}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2 md:col-span-2">
+                      <Label>Objective</Label>
+                      <Select value={formData.objective} onValueChange={(value) => setFormData({ ...formData, objective: value })}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select objective" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {OBJECTIVES.map(obj => (
+                            <SelectItem key={obj.display} value={obj.display}>
+                              {obj.display}
+                              <span className="text-muted-foreground text-xs ml-2">{obj.description}</span>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2 md:col-span-2">
+                      <Label>Add-ons</Label>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                        {SUPPORTED_ADDONS.map(addon => (
+                          <div key={addon} className="flex items-center space-x-2">
+                            <input
+                              type="checkbox"
+                              id={`step3-${addon}`}
+                              checked={formData.addons.includes(addon)}
+                              onChange={(e) => {
+                                if (e.target.checked) {
+                                  setFormData({ ...formData, addons: [...formData.addons, addon] });
+                                } else {
+                                  setFormData({ ...formData, addons: formData.addons.filter(a => a !== addon) });
+                                }
+                              }}
+                              className="rounded border-border"
+                            />
+                            <label htmlFor={`step3-${addon}`} className="text-sm">{addon}</label>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contact Details */}
+                <div>
+                  <h5 className="font-semibold mb-4">Contact Details</h5>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label>Name *</Label>
+                      <Input 
+                        value={formData.contactName}
+                        onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
+                        placeholder="Enter your name"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>Email *</Label>
+                      <Input 
+                        type="email"
+                        value={formData.contactEmail}
+                        onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
+                        placeholder="Enter your email"
+                      />
+                    </div>
+
+                    <div className="space-y-2 md:col-span-2">
+                      <Label>Phone *</Label>
+                      <Input 
+                        type="tel"
+                        value={formData.contactPhone}
+                        onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
+                        placeholder="Enter your phone number"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={handlePrevious}>Previous</Button>
+                <Button onClick={() => { 
+                  calculateAdCost();
+                  // Scroll to form start after calculation
+                  setTimeout(() => {
+                    const formElement = document.getElementById('planner-form');
+                    if (formElement) {
+                      formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }, 100);
+                }} disabled={!formData.contactName || !formData.contactEmail || !formData.contactPhone}>
+                  Calculate My Campaign <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Results (shown in Step 3 after calculation) */}
+          {currentStep === 3 && calculationResult && (
+            <div className="space-y-6">
+              <div>
+                <h4 className="text-xl font-semibold mb-4">Your Campaign Estimate</h4>
+                <p className="text-muted-foreground mb-6">Here's your newspaper ad cost estimate</p>
+              </div>
+
+              <Card className="bg-primary/5 border-primary/20">
+                <CardHeader>
+                  <CardTitle className="text-2xl">Estimated Cost: {formatCurrency(calculationResult.finalCost)}</CardTitle>
+                  <CardDescription>Based on your selected parameters</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Base Rate</span>
+                      <span className="font-medium">{formatCurrency(calculationResult.baseRate)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Estimated Reach</span>
+                      <span className="font-medium">{formatNumber(Math.round(calculationResult.estimatedReach))} readers</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Cost Per Thousand (CPT)</span>
+                      <span className="font-medium">{formatCurrency(calculationResult.costPerThousand)}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <p className="text-sm text-muted-foreground text-center">
+                Note: These rates are indicative and may vary. Please connect with our media expert to get the latest rates and exclusive offers.
+              </p>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setCalculationResult(null)}>Back to Form</Button>
+                <Button onClick={() => { setCalculationResult(null); setCurrentStep(1); }}>Start Over</Button>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Professional Strategy Guide */}
+      <section className="bg-card/40 rounded-sm border border-border p-8">
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-2xl font-bold mb-6">Professional Strategy Guide</h3>
+          <p className="text-muted-foreground mb-8">Expert insights and proven strategies to maximize your newspaper advertising ROI</p>
+
+          <Tabs defaultValue="scheduling">
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="scheduling">Scheduling</TabsTrigger>
+              <TabsTrigger value="budget">Budget</TabsTrigger>
+              <TabsTrigger value="tracking">Tracking</TabsTrigger>
+              <TabsTrigger value="compliance">Compliance</TabsTrigger>
+            </TabsList>
+            <TabsContent value="scheduling" className="mt-6">
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <div className="h-8 w-8 rounded-sm bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                    <span className="font-bold">1</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Launch Phase</h4>
+                    <p className="text-sm text-muted-foreground mb-3">Consecutive days for 1 week for high recall</p>
+                    <div className="flex gap-2">
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Mon</span>
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Tue</span>
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Wed</span>
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Thu</span>
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Fri</span>
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Sat</span>
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Sun</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="h-8 w-8 rounded-sm bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                    <span className="font-bold">2</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Sustained Presence</h4>
+                    <p className="text-sm text-muted-foreground mb-3">1-2 insertions per week for brand reinforcement</p>
+                    <div className="flex gap-2">
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Weekly</span>
+                      <span className="px-2 py-1 bg-muted rounded text-xs">Bi-weekly</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="h-8 w-8 rounded-sm bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                    <span className="font-bold">3</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Special Days</h4>
+                    <p className="text-sm text-muted-foreground mb-3">Weekends - Sunday editions have higher readership</p>
+                    <div className="flex gap-2">
+                      <span className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">Sunday Premium</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+            <TabsContent value="budget" className="mt-6">
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-semibold mb-4">Recommended Budget Allocation</h4>
+                  <p className="text-sm text-muted-foreground mb-6">Illustrative budget breakdown for optimal campaign performance</p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-32 text-sm font-medium">Creative Design</div>
+                    <div className="flex-1 bg-muted rounded-full h-3">
+                      <div className="bg-primary h-3 rounded-full" style={{ width: '10%' }} />
+                    </div>
+                    <div className="w-12 text-sm font-semibold">10%</div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="w-32 text-sm font-medium">National English Dailies</div>
+                    <div className="flex-1 bg-muted rounded-full h-3">
+                      <div className="bg-primary h-3 rounded-full" style={{ width: '40%' }} />
+                    </div>
+                    <div className="w-12 text-sm font-semibold">40%</div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="w-32 text-sm font-medium">Regional Language Newspapers</div>
+                    <div className="flex-1 bg-muted rounded-full h-3">
+                      <div className="bg-primary h-3 rounded-full" style={{ width: '35%' }} />
+                    </div>
+                    <div className="w-12 text-sm font-semibold">35%</div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="w-32 text-sm font-medium">Inserts & Classified Display</div>
+                    <div className="flex-1 bg-muted rounded-full h-3">
+                      <div className="bg-primary h-3 rounded-full" style={{ width: '10%' }} />
+                    </div>
+                    <div className="w-12 text-sm font-semibold">10%</div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="w-32 text-sm font-medium">Monitoring & Clipping Service</div>
+                    <div className="flex-1 bg-muted rounded-full h-3">
+                      <div className="bg-primary h-3 rounded-full" style={{ width: '5%' }} />
+                    </div>
+                    <div className="w-12 text-sm font-semibold">5%</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-primary/5 border border-primary/20 rounded-sm">
+                  <div className="flex items-start gap-2">
+                    <Zap className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <h5 className="font-semibold mb-1">Pro Tip:</h5>
+                      <p className="text-sm text-muted-foreground">National dailies reach broader audiences but regional papers often have higher engagement rates in local markets.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+            <TabsContent value="tracking" className="mt-6">
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-semibold mb-4">ROI Measurement Best Practices</h4>
+                  <p className="text-sm text-muted-foreground mb-6">Set up tracking before campaign launch, Use different tracking codes for each publication, Monitor response rates weekly</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <Phone className="h-4 w-4 text-primary" />
+                        Unique Phone Numbers
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">Dedicated tracking numbers for each campaign</p>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <Zap className="h-4 w-4 text-primary" />
+                        QR Codes
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">Track digital engagement from print ads</p>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <Check className="h-4 w-4 text-primary" />
+                        Coupon Redemption
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">Store codes for walk-in tracking</p>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-primary" />
+                        Media Monitoring
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">Third-party clipping services for proof</p>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+            <TabsContent value="compliance" className="mt-6">
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-semibold mb-4">Quick Compliance Checklist</h4>
+                  <p className="text-sm text-muted-foreground mb-6">Ensure your campaign meets all publication requirements</p>
+                </div>
+
+                <div className="space-y-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base">Booking Window</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">48–72 hours prior for most publications</p>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base">Creative Specs</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">CMYK, 300 DPI, exact trim size</p>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base">Regional Translation</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">Proofread and culturally appropriate</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="p-4 bg-muted/50 rounded-sm">
+                  <h5 className="font-semibold mb-3">Checklist:</h5>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" className="rounded border-border" />
+                      <span className="text-sm">Creative assets in CMYK format</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" className="rounded border-border" />
+                      <span className="text-sm">300 DPI resolution confirmed</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" className="rounded border-border" />
+                      <span className="text-sm">Size matches publication specs</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" className="rounded border-border" />
+                      <span className="text-sm">Regional translations proofread</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" className="rounded border-border" />
+                      <span className="text-sm">Booking submitted 48-72h prior</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" className="rounded border-border" />
+                      <span className="text-sm">Tracking mechanisms ready</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          <div className="mt-6 p-4 bg-muted/50 rounded-sm">
+            <p className="text-sm text-muted-foreground">Note: The optimal strategy may vary depending on your specific product.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Understanding Newspaper Advertising */}
+      <section>
+        <div className="text-center mb-12">
+          <h3 className="text-3xl font-bold mb-4">Understanding Newspaper Advertising</h3>
+          <p className="text-muted-foreground">Learn about different ad formats, placement strategies, and best practices to make your newspaper campaigns more effective.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Newspaper className="h-5 w-5 text-primary" />
+                Display Ads
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">Visual advertisements with graphics, logos, and images. Perfect for brand awareness and product promotion.</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Full creative control</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Various sizes available</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Color or B&W options</li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-primary" />
+                Classified Display
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">Text-based ads with basic formatting. Cost-effective for recruitment, property, and business listings.</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Organized by category</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Lower cost per word</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> High reader engagement</li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <TrendingUp className="h-5 w-5 text-primary" />
+                Lineage
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">Simple text advertisements without graphics. Most economical option for personal and business needs.</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Lowest cost option</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Quick to create</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Wide reach</li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Zap className="h-5 w-5 text-primary" />
+                Inserts & Jackets
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">Separate promotional materials inserted into newspapers. High impact for product launches and events.</p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Tangible marketing material</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Higher retention</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Premium visibility</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Tips Section */}
+      <section className="bg-card/40 rounded-sm border border-border p-8">
+        <div className="max-w-4xl mx-auto">
+          <h3 className="text-2xl font-bold mb-6">Tips for Effective Newspaper Advertising</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="flex gap-4">
+              <div className="h-10 w-10 rounded-sm bg-primary/10 flex items-center justify-center shrink-0">
+                <Target className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h4 className="font-semibold mb-2">Choose the Right Publication</h4>
+                <p className="text-sm text-muted-foreground">Select newspapers that align with your target audience demographics and geographic focus.</p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <div className="h-10 w-10 rounded-sm bg-primary/10 flex items-center justify-center shrink-0">
+                <Calendar className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h4 className="font-semibold mb-2">Timing Matters</h4>
+                <p className="text-sm text-muted-foreground">Consider publication days, seasonal trends, and news cycles when planning your campaign schedule.</p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <div className="h-10 w-10 rounded-sm bg-primary/10 flex items-center justify-center shrink-0">
+                <TrendingUp className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h4 className="font-semibold mb-2">Know Your Audience</h4>
+                <p className="text-sm text-muted-foreground">Understand readership patterns, age groups, and interests of different newspaper sections.</p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <div className="h-10 w-10 rounded-sm bg-primary/10 flex items-center justify-center shrink-0">
+                <DollarSign className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h4 className="font-semibold mb-2">Budget Optimization</h4>
+                <p className="text-sm text-muted-foreground">Mix different ad types and sizes to maximize reach within your budget constraints.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Section */}
+      <section>
+        <div className="text-center mb-12">
+          <h3 className="text-3xl font-bold mb-4">Why Choose Newspaper Advertising?</h3>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card>
+            <CardHeader>
+              <Shield className="h-8 w-8 text-primary mb-2" />
+              <CardTitle>Credible Medium</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">Newspapers are trusted sources of information, lending credibility to your brand.</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <Target className="h-8 w-8 text-primary mb-2" />
+              <CardTitle>Targeted Reach</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">Reach specific demographics through language, geography, and section placement.</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <DollarSign className="h-8 w-8 text-primary mb-2" />
+              <CardTitle>Cost Effective</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">Competitive rates with flexible formats to suit any budget requirement.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+    </div>
+  );
+}

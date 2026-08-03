@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Newspaper } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { NewspaperPlanner } from "@/components/site/NewspaperPlanner";
 
 export const Route = createFileRoute("/newspaper-planner")({
   head: () => ({
@@ -21,12 +20,9 @@ function Page() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <ToolPageShell
-          name="Newspaper Planner"
-          category="Print"
-          description={"Plan newspaper advertising campaigns with instant rate estimates and expert guidance."}
-          icon={Newspaper}
-        />
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <NewspaperPlanner />
+        </div>
       </main>
       <Footer />
     </div>
