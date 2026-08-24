@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Phone, Menu, X, Terminal, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { TOOLS } from "@/lib/tools";
+import { ContactModal } from "@/components/site/ContactModal";
 
 const PRIMARY_NAV = [
   { label: "About", href: "https://smartads.in/about-us" },
@@ -99,13 +100,12 @@ export function Header() {
             <Phone className="h-3.5 w-3.5" />
             <span className="font-mono text-xs tracking-tight">9004001000</span>
           </a>
-          <a
-            href="#contact"
-            className="hidden sm:inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-          >
-            Get Quote
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+          <ContactModal>
+            <button className="hidden sm:inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
+              Get Quote
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </ContactModal>
           <button
             className="lg:hidden p-2 rounded-sm border border-border"
             onClick={() => setMobileOpen(!mobileOpen)}

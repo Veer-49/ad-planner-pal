@@ -4,6 +4,8 @@ import { Search, Zap, Radar, Activity, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { ToolCard } from "@/components/site/ToolCard";
+import { ContactForm } from "@/components/site/ContactForm";
+import { ContactModal } from "@/components/site/ContactModal";
 import { TOOLS, MEDIA_TYPES, TOOL_TYPES } from "@/lib/tools";
 
 export const Route = createFileRoute("/")({
@@ -77,12 +79,11 @@ function HomePage() {
                 >
                   Browse tools <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
-                >
-                  Book a call
-                </a>
+                <ContactModal>
+                  <button className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 text-sm font-semibold hover:border-primary hover:text-primary transition-colors">
+                    Book a call
+                  </button>
+                </ContactModal>
               </div>
             </div>
 
@@ -198,22 +199,8 @@ function HomePage() {
             <div className="absolute inset-0 pointer-events-none" style={{
               backgroundImage: "radial-gradient(400px 200px at 90% 10%, color-mix(in oklab, var(--primary) 25%, transparent), transparent 60%)"
             }} />
-            <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-8">
-              <div className="max-w-xl">
-                <div className="mono-label text-primary mb-3">// custom_plan()</div>
-              <h2 className="font-display text-4xl md:text-6xl tracking-tight">
-                Need a bespoke campaign plan?
-              </h2>
-                <p className="mt-4 text-muted-foreground text-lg">
-                  Our specialists have shipped 800+ brand campaigns across India. We'll design one for yours.
-                </p>
-              </div>
-              <a
-                href="#contact"
-                className="shrink-0 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-              >
-                Book consultation <ArrowUpRight className="h-4 w-4" />
-              </a>
+            <div className="relative">
+              <ContactForm />
             </div>
           </div>
         </section>
