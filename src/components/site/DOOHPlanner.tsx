@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Monitor, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Search, Clock, Award, MapPin, ArrowLeft, Building, Plane, Train, Building2, Dumbbell, Hospital, Utensils, Fuel, GraduationCap, AlertCircle } from "lucide-react";
+import { Monitor, Play, Users, TrendingUp, ArrowRight, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Search, Clock, Award, MapPin, ArrowLeft, Building, Plane, Train, Building2, Dumbbell, Hospital, Utensils, Fuel, GraduationCap, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
@@ -822,22 +821,29 @@ function calculateDOOHEstimate(formData: any) {
     "Jumbo": "led_wall"
   };
 
-  let screenKey = screenSizeMap[screenSize];
+  let screenKey: string;
 
-  if (!screenKey) {
-    const screenTypeSizeMap: Record<string, string> = {
-      "Interactive Kiosk": "32_43_inch",
-      "Elevator Screen": "32_43_inch",
-      "Digital Poster": "55_65_inch",
-      "LCD Panel": "55_65_inch",
-      "Transit Display": "55_65_inch",
-      "LED Billboard": "75_plus_inch",
-      "Video Wall": "75_plus_inch",
-      "Unipole LED Screens": "75_plus_inch",
-      "Gantries with LED Panels": "75_plus_inch",
-      "Toll Plaza LED Screens": "75_plus_inch"
-    };
-    screenKey = screenTypeSizeMap[screenType] || "55_65_inch";
+  // Special handling for highway billboards - always use jumbo_led_wall
+  if (venueKey === "highway_billboard") {
+    screenKey = "jumbo_led_wall";
+  } else {
+    screenKey = screenSizeMap[screenSize];
+
+    if (!screenKey) {
+      const screenTypeSizeMap: Record<string, string> = {
+        "Interactive Kiosk": "32_43_inch",
+        "Elevator Screen": "32_43_inch",
+        "Digital Poster": "55_65_inch",
+        "LCD Panel": "55_65_inch",
+        "Transit Display": "55_65_inch",
+        "LED Billboard": "75_plus_inch",
+        "Video Wall": "75_plus_inch",
+        "Unipole LED Screens": "75_plus_inch",
+        "Gantries with LED Panels": "75_plus_inch",
+        "Toll Plaza LED Screens": "75_plus_inch"
+      };
+      screenKey = screenTypeSizeMap[screenType] || "55_65_inch";
+    }
   }
 
   let venueData: any = null;
@@ -871,7 +877,6 @@ function calculateDOOHEstimate(formData: any) {
   } else if (venueKey === "highway_billboard" && (DOOH_RATE_DATA.venue_rates as any).highway_billboards[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).highway_billboards[cityKey];
     footfall = venueData.footfall_per_day;
-    screenKey = "jumbo_led_wall";
   } else if (venueKey === "university_campus" && (DOOH_RATE_DATA.venue_rates as any).university_campus[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).university_campus[cityKey].premium_colleges;
     footfall = venueData.footfall_per_day;
@@ -902,7 +907,7 @@ function calculateDOOHEstimate(formData: any) {
   } else if (durationKey === "6_months") {
     baseRate = (venueData[screenKey].monthly_rate_inr || venueData[screenKey].weekly_rate_inr * 4) * 5.0;
   } else if (durationKey === "1_year") {
-    baseRate = (venueData[screenKey].monthly_rate_inr || venueData[screenKey].weekly_rate_inr * 4) * 10.0;
+    baseRate = (venueData[screenKey].monthly_rate_inr || venueData[screenKey].weekly_rate_inr * 4) * 12;
   } else {
     baseRate = venueData[screenKey].weekly_rate_inr || venueData[screenKey].daily_rate_inr * 7;
   }
@@ -970,10 +975,13 @@ export function DOOHPlanner() {
   const [estimate, setEstimate] = useState<any>(null);
 
   const formRef = useRef<HTMLDivElement>(null);
+  const estimateRef = useRef<HTMLDivElement>(null);
 
   const handleNextStep = () => {
     if (currentStep < 3) {
       setCurrentStep(currentStep + 1);
+      // Scroll to top of form on next step
+      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -988,6 +996,10 @@ export function DOOHPlanner() {
     const calculatedEstimate = calculateDOOHEstimate(formData);
     setEstimate(calculatedEstimate);
     setShowEstimate(true);
+    // Scroll to estimate section after a short delay to allow render
+    setTimeout(() => {
+      estimateRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
   };
 
   const toggleCity = (city: string) => {
@@ -1056,65 +1068,161 @@ export function DOOHPlanner() {
           </p>
         </div>
 
-        {/* Progress Indicator */}
-        <Card className="mb-8">
-          <CardContent className="pt-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="text-sm text-muted-foreground">Step {currentStep} of 3</div>
-              <div className="text-sm font-medium text-primary">{Math.round((currentStep / 3) * 100)}% Complete</div>
-            </div>
-            <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-500"
-                style={{ width: `${(currentStep / 3) * 100}%` }}
-              />
-            </div>
-            <div className="flex justify-between mt-4">
-              {[1, 2, 3].map((step) => (
-                <div key={step} className="flex flex-col items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                    step <= currentStep ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
-                  }`}>
-                    {step}
+        {/* Single Form Container */}
+        <form onSubmit={handleSubmit}>
+          {/* Progress Indicator and Step Title */}
+          <Card className="mb-4">
+            <CardContent className="pt-4 pb-4">
+              <div className="mb-4">
+                <h4 className="font-display text-2xl tracking-tight mb-2">
+                  {currentStep === 1 && "Campaign Basics & Location"}
+                  {currentStep === 2 && "Campaign Duration & Budget"}
+                  {currentStep === 3 && "Contact Information"}
+                </h4>
+                <p className="text-muted-foreground">
+                  {currentStep === 1 && "Set up your campaign foundation"}
+                  {currentStep === 2 && "Define your campaign timeline and budget"}
+                  {currentStep === 3 && "Enter your contact details to get your estimate"}
+                </p>
+              </div>
+              <div className="flex justify-between items-center">
+                {[1, 2, 3].map((step) => (
+                  <div key={step} className="flex flex-col items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= currentStep ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
+                    }`}>
+                      {step}
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-2">
+                      {step === 1 ? 'Basics' : step === 2 ? 'Details' : 'Contact'}
+                    </div>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-2">
-                    {step === 1 ? 'Basics' : step === 2 ? 'Details' : 'Review'}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
 
-        {/* Step Content */}
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              {currentStep === 1 && "Campaign Basics & Location"}
-              {currentStep === 2 && "Campaign Duration & Budget"}
-              {currentStep === 3 && "Campaign Summary & Contact"}
-            </CardTitle>
-            <CardDescription>
-              {currentStep === 1 && "Set up your campaign foundation"}
-              {currentStep === 2 && "Define your campaign timeline and budget"}
-              {currentStep === 3 && "Review your campaign and submit for estimate"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+          {/* Campaign Summary & Contact - Show on Step 3 */}
+          {currentStep === 3 && (
+            <div className="space-y-6 mb-8">
+              {/* Campaign Summary */}
+              <Card className="bg-muted/30">
+                <CardHeader>
+                  <Label className="text-lg font-semibold">Campaign Summary</Label>
+                  <p className="text-sm text-muted-foreground">Review your campaign details before submission</p>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span className="text-muted-foreground">City:</span>
+                      <span className="ml-2 font-medium">{formData.targetCities[0] || "Not selected"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Venue:</span>
+                      <span className="ml-2 font-medium">{formData.venueType || "Not selected"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Screen:</span>
+                      <span className="ml-2 font-medium">{formData.screenType || "Not selected"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Size:</span>
+                      <span className="ml-2 font-medium">{formData.screenSize || "Not selected"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Duration:</span>
+                      <span className="ml-2 font-medium">{formData.duration || "Not selected"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Budget:</span>
+                      <span className="ml-2 font-medium">{formData.budgetRange || "Not selected"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Objective:</span>
+                      <span className="ml-2 font-medium">{formData.objective || "Not selected"}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">Audience:</span>
+                      <span className="ml-2 font-medium">{formData.targetAudience || "Any"}</span>
+                    </div>
+                    <div className="col-span-2">
+                      <span className="text-muted-foreground">Special Preferences:</span>
+                      <span className="ml-2 font-medium">{formData.specialPreferences || "None"}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-4">
+                    You can go back to any step to make changes
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Contact Form */}
+              <Card className="bg-muted/30">
+                <CardHeader>
+                  <Label className="text-lg font-semibold">Get Your DOOH Campaign Estimate</Label>
+                  <p className="text-sm text-muted-foreground">Enter your details to view your tailored DOOH campaign estimate and screen recommendations.</p>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-base font-semibold mb-2 block">Full Name *</Label>
+                      <Input
+                        placeholder="Your full name"
+                        value={formData.fullName}
+                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-base font-semibold mb-2 block">Email Address *</Label>
+                      <Input
+                        type="email"
+                        placeholder="Your work email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-base font-semibold mb-2 block">Phone Number *</Label>
+                      <Input
+                        placeholder="Enter your phone number"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-base font-semibold mb-2 block">Company Name (Optional)</Label>
+                      <Input
+                        placeholder="Enter company name (optional)"
+                        value={formData.company}
+                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* Step Content */}
+          <Card>
+          <CardContent className="p-8">
             {currentStep === 1 && (
-              <div className="space-y-6">
+              <div className="space-y-8">
                 {/* Target Cities */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Target Cities</Label>
-                  <p className="text-sm text-muted-foreground mb-4">Choose your target cities</p>
-                  <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Target Cities</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Choose your target cities</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                     {cities.slice(0, 12).map((city) => (
                       <button
                         key={city}
                         onClick={() => toggleCity(city)}
-                        className={`p-3 rounded-xl border-2 transition-all duration-200 text-center ${
+                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-center ${
                           formData.targetCities.includes(city)
-                            ? 'border-primary bg-primary/5 text-primary'
+                            ? 'border-primary bg-primary text-primary-foreground'
                             : 'border-border hover:border-primary/50 hover:bg-muted/50'
                         }`}
                       >
@@ -1124,12 +1232,11 @@ export function DOOHPlanner() {
                   </div>
                 </div>
 
-                <Separator />
-
                 {/* Venue Type */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Venue Type</Label>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Venue Type</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Select the type of venue for your DOOH campaign</p>
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {[
                       { name: "Shopping Mall", icon: Building2 },
                       { name: "Airport", icon: Plane },
@@ -1153,14 +1260,14 @@ export function DOOHPlanner() {
                             screenType: currentScreenTypeValid ? formData.screenType : ""
                           });
                         }}
-                        className={`p-4 rounded-xl border-2 transition-all duration-200 text-left ${
+                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-left ${
                           formData.venueType === venue.name
-                            ? 'border-primary bg-primary/5'
+                            ? 'border-primary bg-primary text-primary-foreground'
                             : 'border-border hover:border-primary/50 hover:bg-muted/50'
                         }`}
                       >
-                        <div className="flex items-center gap-3">
-                          <venue.icon className="h-5 w-5 text-primary" />
+                        <div className="flex flex-col items-center gap-2 text-center">
+                          <venue.icon className="h-6 w-6" />
                           <span className="text-sm font-medium">{venue.name}</span>
                         </div>
                       </button>
@@ -1168,66 +1275,68 @@ export function DOOHPlanner() {
                   </div>
                 </div>
 
-                <Separator />
-
                 {/* Screen Type & Size */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <Label className="text-base font-semibold mb-4 block">Screen Type</Label>
-                    <Select 
-                      value={formData.screenType} 
-                      onValueChange={(value) => setFormData({ ...formData, screenType: value })}
-                      disabled={!formData.venueType}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder={formData.venueType ? "Choose screen type" : "Select venue first"} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {(venueScreenTypes[formData.venueType] || []).map((type: string) => (
-                          <SelectItem key={type} value={type}>{type}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Screen Configuration</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Configure your screen type and size preferences</p>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <Label className="text-base font-semibold mb-3 block">Screen Type</Label>
+                      <Select
+                        value={formData.screenType}
+                        onValueChange={(value) => setFormData({ ...formData, screenType: value })}
+                        disabled={!formData.venueType}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder={formData.venueType ? "Choose screen type" : "Select venue first"} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {(venueScreenTypes[formData.venueType] || []).map((type: string) => (
+                            <SelectItem key={type} value={type}>{type}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label className="text-base font-semibold mb-3 block">Screen Size</Label>
+                      <Select value={formData.screenSize} onValueChange={(value) => setFormData({ ...formData, screenSize: value })}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select size" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {screenSizes.map((size) => (
+                            <SelectItem key={size} value={size}>{size}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
-                  <div>
-                    <Label className="text-base font-semibold mb-4 block">Screen Size</Label>
-                    <Select value={formData.screenSize} onValueChange={(value) => setFormData({ ...formData, screenSize: value })}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select size" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {screenSizes.map((size) => (
-                          <SelectItem key={size} value={size}>{size}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                  <p className="text-xs text-muted-foreground mt-4">
+                    Board dimensions vary by category. Sizes are classified as Small, Medium, Large, or Jumbo, and will be confirmed based on availability.
+                  </p>
                 </div>
-                <p className="text-xs text-muted-foreground">
-                  Board dimensions vary by category. Sizes are classified as Small, Medium, Large, or Jumbo, and will be confirmed based on availability.
-                </p>
               </div>
             )}
 
             {currentStep === 2 && (
-              <div className="space-y-6">
+              <div className="space-y-8">
                 {/* Campaign Duration & Start Date */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Campaign Duration & Start Date</Label>
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Campaign Timeline</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Set your campaign start date and duration</p>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <Label>Start Date</Label>
+                      <Label className="text-base font-semibold mb-3 block">Start Date</Label>
                       <Input
                         type="date"
                         value={formData.startDate}
                         onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                        className="mt-2"
                       />
                     </div>
                     <div>
-                      <Label>Duration</Label>
+                      <Label className="text-base font-semibold mb-3 block">Duration</Label>
                       <Select value={formData.duration} onValueChange={(value) => setFormData({ ...formData, duration: value })}>
-                        <SelectTrigger className="mt-2">
+                        <SelectTrigger>
                           <SelectValue placeholder="Select duration" />
                         </SelectTrigger>
                         <SelectContent>
@@ -1240,19 +1349,18 @@ export function DOOHPlanner() {
                   </div>
                 </div>
 
-                <Separator />
-
                 {/* Budget Range */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Budget Range</Label>
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Budget Range</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Select your campaign budget range</p>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                     {budgetRanges.map((range) => (
                       <button
                         key={range}
                         onClick={() => setFormData({ ...formData, budgetRange: range })}
-                        className={`p-4 rounded-xl border-2 transition-all duration-200 text-center ${
+                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-center ${
                           formData.budgetRange === range
-                            ? 'border-primary bg-primary/5 text-primary'
+                            ? 'border-primary bg-primary text-primary-foreground'
                             : 'border-border hover:border-primary/50 hover:bg-muted/50'
                         }`}
                       >
@@ -1262,19 +1370,18 @@ export function DOOHPlanner() {
                   </div>
                 </div>
 
-                <Separator />
-
                 {/* Campaign Objective */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Campaign Objective</Label>
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Campaign Objective</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Define the primary goal of your campaign</p>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {campaignObjectives.map((objective) => (
                       <button
                         key={objective}
                         onClick={() => setFormData({ ...formData, objective: objective })}
-                        className={`p-3 rounded-xl border-2 transition-all duration-200 text-center ${
+                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-center ${
                           formData.objective === objective
-                            ? 'border-primary bg-primary/5 text-primary'
+                            ? 'border-primary bg-primary text-primary-foreground'
                             : 'border-border hover:border-primary/50 hover:bg-muted/50'
                         }`}
                       >
@@ -1284,11 +1391,10 @@ export function DOOHPlanner() {
                   </div>
                 </div>
 
-                <Separator />
-
                 {/* Target Audience */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Target Audience (Optional)</Label>
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Target Audience (Optional)</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Specify your target audience for better targeting</p>
                   <Select value={formData.targetAudience} onValueChange={(value) => setFormData({ ...formData, targetAudience: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select target audience" />
@@ -1300,139 +1406,44 @@ export function DOOHPlanner() {
                     </SelectContent>
                   </Select>
                 </div>
-              </div>
-            )}
 
-            {currentStep === 3 && (
-              <div className="space-y-6">
                 {/* Special Preferences */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Special Preferences (Optional)</Label>
-                  <p className="text-sm text-muted-foreground mb-4">Any specific preferences? e.g., proximity to competitors, preferred neighborhoods, specific POIs, etc.</p>
+                <div className="bg-muted/30 rounded-xl p-6">
+                  <Label className="text-lg font-semibold mb-2 block">Special Preferences (Optional)</Label>
+                  <p className="text-sm text-muted-foreground mb-6">Any specific preferences? e.g., proximity to competitors, preferred neighborhoods, specific POIs, etc.</p>
                   <Input
                     placeholder="Enter your special preferences"
                     value={formData.specialPreferences}
                     onChange={(e) => setFormData({ ...formData, specialPreferences: e.target.value })}
                   />
                 </div>
-
-                <Separator />
-
-                {/* Campaign Summary */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Campaign Summary</Label>
-                  <Card className="bg-muted/30">
-                    <CardContent className="pt-6">
-                      <div className="grid grid-cols-2 gap-4 text-sm">
-                        <div>
-                          <span className="text-muted-foreground">City:</span>
-                          <span className="ml-2 font-medium">{formData.targetCities[0] || "Not selected"}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Venue:</span>
-                          <span className="ml-2 font-medium">{formData.venueType || "Not selected"}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Screen:</span>
-                          <span className="ml-2 font-medium">{formData.screenType || "Not selected"}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Size:</span>
-                          <span className="ml-2 font-medium">{formData.screenSize || "Not selected"}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Duration:</span>
-                          <span className="ml-2 font-medium">{formData.duration || "Not selected"}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Budget:</span>
-                          <span className="ml-2 font-medium">{formData.budgetRange || "Not selected"}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Objective:</span>
-                          <span className="ml-2 font-medium">{formData.objective || "Not selected"}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Audience:</span>
-                          <span className="ml-2 font-medium">{formData.targetAudience || "Any"}</span>
-                        </div>
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-4">
-                        You can go back to any step to make changes
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
-
-                <Separator />
-
-                {/* Contact Form */}
-                <div>
-                  <Label className="text-base font-semibold mb-4 block">Get Your DOOH Campaign Estimate</Label>
-                  <p className="text-sm text-muted-foreground mb-4">Enter your details to view your tailored DOOH campaign estimate and screen recommendations.</p>
-                  <div className="space-y-4">
-                    <div>
-                      <Label>Full Name *</Label>
-                      <Input
-                        placeholder="Your full name"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <Label>Email Address *</Label>
-                      <Input
-                        type="email"
-                        placeholder="Your work email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <Label>Phone Number *</Label>
-                      <Input
-                        placeholder="Enter your phone number"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <Label>Company Name</Label>
-                      <Input
-                        placeholder="Enter company name (optional)"
-                        value={formData.company}
-                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      />
-                    </div>
-                  </div>
-                </div>
               </div>
             )}
 
-            <div className="flex justify-between pt-4">
-              <Button variant="outline" disabled={currentStep === 1} onClick={handlePrevStep}>
+
+
+            <div className="flex justify-between pt-8">
+              <Button variant="outline" disabled={currentStep === 1} onClick={handlePrevStep} className="px-6">
                 Previous
               </Button>
               {currentStep === 3 ? (
-                <Button onClick={handleSubmit}>
+                <Button type="submit" className="px-6">
                   Submit & Show Estimate <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
               ) : (
-                <Button onClick={handleNextStep}>
+                <Button type="button" onClick={handleNextStep} className="px-6">
                   Next Step <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
               )}
             </div>
           </CardContent>
         </Card>
+      </form>
       </section>
 
       {/* Estimate Results */}
       {showEstimate && estimate && (
-        <section className="rounded-sm border border-border bg-card/40">
+        <section ref={estimateRef} className="rounded-sm border border-border bg-card/40">
           <div className="px-4 py-12">
             <div className="text-center mb-12">
               <h3 className="font-display text-3xl tracking-tight mb-4">Your DOOH Campaign Estimate</h3>
@@ -1441,23 +1452,72 @@ export function DOOHPlanner() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6 mb-8">
-              <Card className="bg-primary/5 border-primary/20">
-                <CardContent className="pt-6 text-center">
-                  <div className="text-sm text-muted-foreground mb-2">Estimated Cost</div>
-                  <div className="text-3xl font-bold text-primary">₹{(estimate.estimatedCost / 1000).toFixed(0)}K</div>
-                </CardContent>
-              </Card>
+            {/* Campaign Summary */}
+            <Card className="mb-8">
+              <CardHeader>
+                <CardTitle>Campaign Summary</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                  <div>
+                    <span className="text-muted-foreground">Target City:</span>
+                    <span className="ml-2 font-medium">{formData.targetCities[0] || "Not selected"}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Venue Type:</span>
+                    <span className="ml-2 font-medium">{formData.venueType || "Not selected"}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Screen Type:</span>
+                    <span className="ml-2 font-medium">{formData.screenType || "Not selected"}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Screen Size:</span>
+                    <span className="ml-2 font-medium">{formData.screenSize || "Not selected"}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Duration:</span>
+                    <span className="ml-2 font-medium">{formData.duration || "Not selected"}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Budget Range:</span>
+                    <span className="ml-2 font-medium">{formData.budgetRange || "Not selected"}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Objective:</span>
+                    <span className="ml-2 font-medium">{formData.objective || "Not selected"}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Target Audience:</span>
+                    <span className="ml-2 font-medium">{formData.targetAudience || "Any"}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Final Cost Display */}
+            <Card className="mb-8 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
+              <CardContent className="pt-8 pb-8 text-center">
+                <div className="text-sm text-muted-foreground mb-2 uppercase tracking-wider">Final Campaign Cost</div>
+                <div className="text-5xl font-bold text-primary mb-2">₹{estimate.estimatedCost.toLocaleString()}</div>
+                <div className="text-sm text-muted-foreground">Estimated total investment for your DOOH campaign</div>
+              </CardContent>
+            </Card>
+
+            {/* Key Metrics */}
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
               <Card className="bg-primary/5 border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <div className="text-sm text-muted-foreground mb-2">Estimated Reach</div>
                   <div className="text-3xl font-bold text-primary">{(estimate.estimatedReach / 1000).toFixed(0)}K</div>
+                  <div className="text-xs text-muted-foreground mt-2">Total impressions</div>
                 </CardContent>
               </Card>
               <Card className="bg-primary/5 border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <div className="text-sm text-muted-foreground mb-2">Cost per Thousand</div>
                   <div className="text-3xl font-bold text-primary">₹{estimate.costPerThousand}</div>
+                  <div className="text-xs text-muted-foreground mt-2">CPT (Cost Per Thousand)</div>
                 </CardContent>
               </Card>
             </div>
