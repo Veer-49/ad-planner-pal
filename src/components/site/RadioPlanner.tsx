@@ -17,6 +17,59 @@ const cities = [
   "Chandigarh", "Amritsar", "Jamshedpur", "Raipur"
 ];
 
+// City indices for rate calculations
+const cityIndices: Record<string, number> = {
+  "Bangalore": 0.85,
+  "Delhi": 0.90,
+  "Mumbai": 0.92,
+  "Chennai": 0.80,
+  "Hyderabad": 0.78,
+  "Kolkata": 0.75,
+  "Pune": 0.80,
+  "Jaipur": 0.72,
+  "Lucknow": 0.70,
+  "Coimbatore": 0.71,
+  "Nagpur": 0.72,
+  "Indore": 0.70,
+  "Bhopal": 0.68,
+  "Visakhapatnam": 0.69,
+  "Surat": 0.72,
+  "Kanpur": 0.68,
+  "Patna": 0.65,
+  "Kochi": 0.75,
+  "Chandigarh": 0.77,
+  "Amritsar": 0.75,
+  "Ahmedabad": 0.78,
+  "Jamshedpur": 0.70,
+  "Raipur": 0.68
+};
+
+// Base rates per slot (standardized to Bangalore index 1.00)
+const baseRates: Record<string, { min: number; max: number }> = {
+  "Radio Indigo": { min: 400, max: 1050 },
+  "FM Rainbow": { min: 200, max: 500 },
+  "Vividh Bharati": { min: 200, max: 500 },
+  "Radio Mirchi": { min: 1000, max: 2700 },
+  "Fever FM": { min: 1000, max: 2700 },
+  "Radio One": { min: 400, max: 1050 },
+  "Radio City": { min: 1000, max: 2700 },
+  "Red FM": { min: 1000, max: 2700 },
+  "Big FM": { min: 1000, max: 2700 },
+  "Air FM": { min: 200, max: 500 },
+  "Ishq FM": { min: 450, max: 1150 },
+  "FM Gold": { min: 225, max: 550 },
+  "Radio Nasha": { min: 450, max: 1150 },
+  "Punjabi Fever": { min: 450, max: 1150 },
+  "Magic FM": { min: 450, max: 1200 },
+  "Hello FM": { min: 375, max: 975 },
+  "Suryan FM": { min: 375, max: 975 },
+  "MY FM": { min: 200, max: 475 },
+  "FM Tadka": { min: 200, max: 475 },
+  "Club FM": { min: 175, max: 475 },
+  "Radio Mango": { min: 175, max: 475 },
+  "Radio Dhoom": { min: 100, max: 275 }
+};
+
 const radioStationsByCity: Record<string, string[]> = {
   "Bangalore": ["Radio Indigo", "FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio One", "Radio City", "Red FM", "Big FM", "Air FM"],
   "Delhi": ["Ishq FM", "FM Rainbow", "Vividh Bharati", "FM Gold", "Radio Mirchi", "Fever FM", "Radio One", "Radio Nasha", "Radio City", "Red FM", "Big FM", "Punjabi Fever", "Air FM"],
@@ -25,31 +78,83 @@ const radioStationsByCity: Record<string, string[]> = {
   "Hyderabad": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio City", "Red FM", "Big FM", "Air FM"],
   "Kolkata": ["Ishq FM", "FM Rainbow", "Vividh Bharati", "FM Gold", "Radio Mirchi", "Fever FM", "Radio One", "Radio City", "Red FM", "Big FM", "Air FM"],
   "Pune": ["Air FM", "Big FM", "Fever FM", "Radio City", "Radio Mirchi", "Radio One", "Red FM", "Vividh Bharati"],
-  "Jaipur": ["FM Tadka", "Vividh Bharati", "Radio Mirchi", "MYFM", "Radio City", "Red FM"],
+  "Jaipur": ["FM Tadka", "Vividh Bharati", "Radio Mirchi", "MY FM", "Radio City", "Red FM"],
   "Lucknow": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio City", "Red FM", "Big FM", "Air FM"],
   "Coimbatore": ["Hello FM", "Suryan FM", "FM Rainbow", "Radio Mirchi", "Radio City", "Red FM", "Air FM"],
-  "Nagpur": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Radio City", "Red FM", "Big FM", "Air FM"],
-  "Indore": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Red FM", "Big FM", "Air FM"],
-  "Bhopal": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Red FM", "Big FM", "Air FM"],
+  "Nagpur": ["Vividh Bharati", "Radio Mirchi", "MY FM", "Radio City", "Red FM", "Big FM", "Air FM"],
+  "Indore": ["Vividh Bharati", "Radio Mirchi", "MY FM", "Red FM", "Big FM", "Air FM"],
+  "Bhopal": ["Vividh Bharati", "Radio Mirchi", "MY FM", "Red FM", "Big FM", "Air FM"],
   "Visakhapatnam": ["FM Rainbow", "Radio Mirchi", "Radio City", "Air FM"],
-  "Surat": ["Vividh Bharati", "Radio Mirchi", "MYFM", "Radio City", "Red FM", "Big FM"],
+  "Surat": ["Vividh Bharati", "Radio Mirchi", "MY FM", "Radio City", "Red FM", "Big FM"],
   "Kanpur": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Fever FM", "Radio City", "Red FM", "Big FM"],
   "Patna": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "Radio City", "Red FM", "Big FM", "Air FM"],
   "Kochi": ["Club FM", "Radio Mango", "FM Rainbow", "Radio Mirchi", "Red FM", "Air FM"],
-  "Chandigarh": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "MYFM", "Red FM", "Big FM"],
-  "Amritsar": ["Radio Mirchi", "MYFM", "Red FM", "Big FM"],
-  "Ahmedabad": ["Fever FM", "Vividh Bharati", "Radio Mirchi", "Radio One", "MYFM", "Radio City", "Red FM", "Air FM"],
+  "Chandigarh": ["FM Rainbow", "Vividh Bharati", "Radio Mirchi", "MY FM", "Red FM", "Big FM"],
+  "Amritsar": ["Radio Mirchi", "MY FM", "Red FM", "Big FM"],
+  "Ahmedabad": ["Fever FM", "Vividh Bharati", "Radio Mirchi", "Radio One", "MY FM", "Radio City", "Red FM", "Air FM"],
   "Jamshedpur": ["Radio Dhoom", "Vividh Bharati", "Radio City", "Red FM", "Big FM", "Air FM"],
-  "Raipur": ["FM Tadka", "Vividh Bharati", "Radio Mirchi", "MYFM", "Air FM"]
+  "Raipur": ["FM Tadka", "Vividh Bharati", "Radio Mirchi", "MY FM", "Air FM"]
 };
 
 const audiences = [
-  "18-24 Years", "25-34 Years", "35-44 Years", "45-54 Years", "55+ Years"
+  "All Ages", "18-24 Years", "25-34 Years", "35-44 Years", "45-54 Years", "55+ Years"
 ];
+
+// Audience rate modifiers based on demographic targeting
+const audienceModifiers: Record<string, number> = {
+  "All Ages": 1.0,        // Full rate (no targeting)
+  "18-24 Years": 0.52,    // 52% of base rate
+  "25-34 Years": 0.10,    // 10% of base rate
+  "35-44 Years": 0.08,    // 8% of base rate
+  "45-54 Years": 0.05,    // 5% of base rate
+  "55+ Years": 0.03       // 3% of base rate
+};
 
 const durations = [
   "1 Week", "2 Weeks", "1 Month", "2 Months", "3 Months", "6 Months"
 ];
+
+// Duration in days for calculations
+const durationInDays: Record<string, number> = {
+  "1 Week": 7,
+  "2 Weeks": 14,
+  "1 Month": 30,
+  "2 Months": 60,
+  "3 Months": 90,
+  "6 Months": 180
+};
+
+// Calculate station rate based on city index
+const getStationRate = (city: string, station: string) => {
+  const cityIndex = cityIndices[city] || 1.0;
+  const baseRate = baseRates[station] || { min: 200, max: 500 };
+  
+  return {
+    min: Math.round(baseRate.min * cityIndex),
+    max: Math.round(baseRate.max * cityIndex)
+  };
+};
+
+// Calculate total campaign cost
+const calculateCampaignCost = (city: string, station: string, slots: number, duration: string, audience: string) => {
+  const stationRate = getStationRate(city, station);
+  const days = durationInDays[duration] || 7;
+  const totalSlots = slots * days;
+  const modifier = audienceModifiers[audience] || 1.0;
+  const isTargeted = audience !== "All Ages";
+  
+  return {
+    min: stationRate.min * totalSlots * modifier,
+    max: stationRate.max * totalSlots * modifier,
+    slotsPerDay: slots,
+    totalSlots,
+    days,
+    modifier,
+    isTargeted,
+    baseMin: stationRate.min * totalSlots,
+    baseMax: stationRate.max * totalSlots
+  };
+};
 
 // Custom hook for counting animation
 function useCountUp(end: number, duration: number = 2000, decimals: number = 0) {
@@ -125,8 +230,9 @@ export function RadioPlanner() {
     targetCity: "",
     budget: [50000],
     duration: "",
-    audience: "",
-    radioStation: ""
+    audience: "All Ages",
+    radioStation: "",
+    slots: 1
   });
 
   const [showEstimates, setShowEstimates] = useState(false);
@@ -373,6 +479,43 @@ export function RadioPlanner() {
                     </div>
                   )}
 
+                  {formData.radioStation && (
+                    <div>
+                      <Label>Number of Slots Per Day</Label>
+                      <div className="flex items-center gap-3 mt-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setFormData({ ...formData, slots: Math.max(1, formData.slots - 1) })}
+                          disabled={formData.slots <= 1}
+                        >
+                          -
+                        </Button>
+                        <Input
+                          type="number"
+                          min="1"
+                          max="20"
+                          value={formData.slots}
+                          onChange={(e) => setFormData({ ...formData, slots: Math.max(1, parseInt(e.target.value) || 1) })}
+                          className="w-20 text-center"
+                        />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setFormData({ ...formData, slots: Math.min(20, formData.slots + 1) })}
+                          disabled={formData.slots >= 20}
+                        >
+                          +
+                        </Button>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Each slot is approximately 10-30 seconds. More slots = higher frequency.
+                      </p>
+                    </div>
+                  )}
+
                   <div>
                     <Label>Campaign Budget: ₹{(formData.budget[0] / 1000).toFixed(0)}K</Label>
                     <div className="mt-2">
@@ -417,6 +560,9 @@ export function RadioPlanner() {
                         ))}
                       </SelectContent>
                     </Select>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Targeted demographics may reduce costs due to focused reach.
+                    </p>
                   </div>
                 </div>
 
@@ -438,36 +584,75 @@ export function RadioPlanner() {
             <CardContent>
               {showEstimates ? (
                 <div className="space-y-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Estimated Reach</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">
-                        {((formData.budget[0] / 1000) * 2.5).toFixed(0)}K
+                  {formData.targetCity && formData.radioStation && formData.duration ? (
+                    (() => {
+                      const costData = calculateCampaignCost(formData.targetCity, formData.radioStation, formData.slots, formData.duration, formData.audience);
+                      return (
+                        <>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                              <div className="text-sm text-muted-foreground">Estimated Cost Range</div>
+                              <div className="text-2xl font-bold text-foreground mt-1">
+                                ₹{(costData.min / 1000).toFixed(0)}K - ₹{(costData.max / 1000).toFixed(0)}K
+                              </div>
+                            </div>
+                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                              <div className="text-sm text-muted-foreground">Total Slots</div>
+                              <div className="text-2xl font-bold text-foreground mt-1">
+                                {costData.totalSlots}
+                              </div>
+                            </div>
+                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                              <div className="text-sm text-muted-foreground">Slots Per Day</div>
+                              <div className="text-2xl font-bold text-foreground mt-1">
+                                {formData.slots}
+                              </div>
+                            </div>
+                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                              <div className="text-sm text-muted-foreground">Campaign Duration</div>
+                              <div className="text-2xl font-bold text-foreground mt-1">{formData.duration}</div>
+                            </div>
+                          </div>
+                          
+                          <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
+                            <div className="text-sm text-primary font-medium mb-2">Selected Station & City</div>
+                            <div className="text-foreground">
+                              {formData.radioStation} - {formData.targetCity}
+                            </div>
+                            <div className="text-sm text-muted-foreground mt-1">
+                              Base cost: ₹{(costData.baseMin / 1000).toFixed(0)}K - ₹{(costData.baseMax / 1000).toFixed(0)}K
+                            </div>
+                          </div>
+                        </>
+                      );
+                    })()
+                  ) : (
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                        <div className="text-sm text-muted-foreground">Estimated Reach</div>
+                        <div className="text-2xl font-bold text-foreground mt-1">
+                          {((formData.budget[0] / 1000) * 2.5).toFixed(0)}K
+                        </div>
+                      </div>
+                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                        <div className="text-sm text-muted-foreground">Radio Stations</div>
+                        <div className="text-2xl font-bold text-foreground mt-1">
+                          {Math.max(3, Math.floor(formData.budget[0] / 50000))}
+                        </div>
+                      </div>
+                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                        <div className="text-sm text-muted-foreground">Total Spots</div>
+                        <div className="text-2xl font-bold text-foreground mt-1">
+                          {Math.floor(formData.budget[0] / 2000)}
+                        </div>
+                      </div>
+                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                        <div className="text-sm text-muted-foreground">Campaign Duration</div>
+                        <div className="text-2xl font-bold text-foreground mt-1">{formData.duration || "1 Week"}</div>
                       </div>
                     </div>
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Radio Stations</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">
-                        {Math.max(3, Math.floor(formData.budget[0] / 50000))}
-                      </div>
-                    </div>
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Total Spots</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">
-                        {Math.floor(formData.budget[0] / 2000)}
-                      </div>
-                    </div>
-                    <div className="p-4 rounded-sm border border-border bg-card/40">
-                      <div className="text-sm text-muted-foreground">Campaign Duration</div>
-                      <div className="text-2xl font-bold text-foreground mt-1">{formData.duration || "1 Week"}</div>
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
-                    <div className="text-sm text-primary font-medium mb-2">Target City</div>
-                    <div className="text-foreground">
-                      {formData.targetCity || "Select a city"}
-                    </div>
-                  </div>
+                  )}
+                  
                   <div className="p-4 rounded-sm border border-border bg-muted/30">
                     <p className="text-xs text-muted-foreground">
                       <span className="font-medium text-foreground">Important Rate Information:</span> These rates are approximate estimates and may vary based on specific factors including location, time slots, seasonality, and current market conditions. For accurate rate quotations and exclusive offers, please contact our media experts directly.
