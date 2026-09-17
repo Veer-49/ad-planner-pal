@@ -276,7 +276,7 @@ export function NewspaperPlanner() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
+      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="relative px-4 py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -286,7 +286,7 @@ export function NewspaperPlanner() {
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
               SmartAds Newspaper Advertising Planner lets you compare options, understand formats, and get rate estimates—no guesswork.
             </p>
-            <Button size="lg" className="gap-2" onClick={() => document.getElementById('planner-form')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Button size="lg" className="gap-2 bg-red-600 hover:bg-red-700 text-white" onClick={() => document.getElementById('planner-form')?.scrollIntoView({ behavior: 'smooth' })}>
               Start Planning My Newspaper Ad <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
@@ -295,7 +295,7 @@ export function NewspaperPlanner() {
 
       {/* Stats Section */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card>
+        <Card className="bg-white">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
@@ -308,7 +308,7 @@ export function NewspaperPlanner() {
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-white">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
@@ -321,7 +321,7 @@ export function NewspaperPlanner() {
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-white">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
@@ -343,7 +343,7 @@ export function NewspaperPlanner() {
           <p className="text-muted-foreground">Plan your newspaper campaign in minutes with AI-powered recommendations</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
                 <span className="font-bold">1</span>
@@ -354,7 +354,7 @@ export function NewspaperPlanner() {
               <p className="text-sm text-muted-foreground">Choose from 500+ newspapers across India</p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
                 <span className="font-bold">2</span>
@@ -365,7 +365,7 @@ export function NewspaperPlanner() {
               <p className="text-sm text-muted-foreground">Set your ad format, size, and placement preferences</p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
                 <span className="font-bold">3</span>
@@ -380,7 +380,7 @@ export function NewspaperPlanner() {
       </section>
 
       {/* Main Planner Section */}
-      <section id="planner-form" className="bg-card/40 rounded-sm border border-border p-8">
+      <section id="planner-form" className="bg-blue-50 rounded-sm border border-border p-8">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
             <h3 className="text-2xl font-bold mb-2">Newspaper Ad Planner & Rate Calculator</h3>
@@ -472,7 +472,7 @@ export function NewspaperPlanner() {
               </div>
 
               <div className="flex justify-end">
-                <Button onClick={handleNext} disabled={!formData.city || !formData.publisher}>
+                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={!formData.city || !formData.publisher}>
                   Next <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
@@ -594,7 +594,7 @@ export function NewspaperPlanner() {
 
               <div className="flex justify-between">
                 <Button variant="outline" onClick={handlePrevious}>Previous</Button>
-                <Button onClick={handleNext} disabled={!formData.adType || !formData.adFormat}>
+                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={!formData.adType || !formData.adFormat}>
                   Next <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
@@ -741,7 +741,7 @@ export function NewspaperPlanner() {
 
               <div className="flex justify-between">
                 <Button variant="outline" onClick={handlePrevious}>Previous</Button>
-                <Button onClick={() => { 
+                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => {
                   calculateAdCost();
                   // Scroll to form start after calculation
                   setTimeout(() => {
@@ -765,7 +765,7 @@ export function NewspaperPlanner() {
                 <p className="text-muted-foreground mb-6">Here's your newspaper ad cost estimate</p>
               </div>
 
-              <Card className="bg-primary/5 border-primary/20">
+              <Card className="bg-white">
                 <CardHeader>
                   <CardTitle className="text-2xl">Estimated Cost: {formatCurrency(calculationResult.finalCost)}</CardTitle>
                   <CardDescription>Based on your selected parameters</CardDescription>
@@ -794,7 +794,7 @@ export function NewspaperPlanner() {
 
               <div className="flex justify-between">
                 <Button variant="outline" onClick={() => setCalculationResult(null)}>Back to Form</Button>
-                <Button onClick={() => { setCalculationResult(null); setCurrentStep(1); }}>Start Over</Button>
+                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => { setCalculationResult(null); setCurrentStep(1); }}>Start Over</Button>
               </div>
             </div>
           )}
@@ -802,7 +802,7 @@ export function NewspaperPlanner() {
       </section>
 
       {/* Professional Strategy Guide */}
-      <section className="bg-card/40 rounded-sm border border-border p-8">
+      <section className="bg-blue-50 rounded-sm border border-border p-8">
         <div className="max-w-4xl mx-auto">
           <h3 className="text-2xl font-bold mb-6">Professional Strategy Guide</h3>
           <p className="text-muted-foreground mb-8">Expert insights and proven strategies to maximize your newspaper advertising ROI</p>
@@ -925,7 +925,7 @@ export function NewspaperPlanner() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Card>
+                  <Card className="bg-white">
                     <CardHeader>
                       <CardTitle className="text-base flex items-center gap-2">
                         <Phone className="h-4 w-4 text-primary" />
@@ -937,7 +937,7 @@ export function NewspaperPlanner() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="bg-white">
                     <CardHeader>
                       <CardTitle className="text-base flex items-center gap-2">
                         <Zap className="h-4 w-4 text-primary" />
@@ -949,7 +949,7 @@ export function NewspaperPlanner() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="bg-white">
                     <CardHeader>
                       <CardTitle className="text-base flex items-center gap-2">
                         <Check className="h-4 w-4 text-primary" />
@@ -961,7 +961,7 @@ export function NewspaperPlanner() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="bg-white">
                     <CardHeader>
                       <CardTitle className="text-base flex items-center gap-2">
                         <TrendingUp className="h-4 w-4 text-primary" />
@@ -983,7 +983,7 @@ export function NewspaperPlanner() {
                 </div>
 
                 <div className="space-y-4">
-                  <Card>
+                  <Card className="bg-white">
                     <CardHeader>
                       <CardTitle className="text-base">Booking Window</CardTitle>
                     </CardHeader>
@@ -992,7 +992,7 @@ export function NewspaperPlanner() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="bg-white">
                     <CardHeader>
                       <CardTitle className="text-base">Creative Specs</CardTitle>
                     </CardHeader>
@@ -1001,7 +1001,7 @@ export function NewspaperPlanner() {
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="bg-white">
                     <CardHeader>
                       <CardTitle className="text-base">Regional Translation</CardTitle>
                     </CardHeader>
@@ -1058,7 +1058,7 @@ export function NewspaperPlanner() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Newspaper className="h-5 w-5 text-primary" />
@@ -1075,7 +1075,7 @@ export function NewspaperPlanner() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Calendar className="h-5 w-5 text-primary" />
@@ -1092,7 +1092,7 @@ export function NewspaperPlanner() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-primary" />
@@ -1109,7 +1109,7 @@ export function NewspaperPlanner() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Zap className="h-5 w-5 text-primary" />
@@ -1129,7 +1129,7 @@ export function NewspaperPlanner() {
       </section>
 
       {/* Tips Section */}
-      <section className="bg-card/40 rounded-sm border border-border p-8">
+      <section className="bg-blue-50 rounded-sm border border-border p-8">
         <div className="max-w-4xl mx-auto">
           <h3 className="text-2xl font-bold mb-6">Tips for Effective Newspaper Advertising</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1179,7 +1179,7 @@ export function NewspaperPlanner() {
           <h3 className="text-3xl font-bold mb-4">Why Choose Newspaper Advertising?</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <Shield className="h-8 w-8 text-primary mb-2" />
               <CardTitle>Credible Medium</CardTitle>
@@ -1188,7 +1188,7 @@ export function NewspaperPlanner() {
               <p className="text-sm text-muted-foreground">Newspapers are trusted sources of information, lending credibility to your brand.</p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <Target className="h-8 w-8 text-primary mb-2" />
               <CardTitle>Targeted Reach</CardTitle>
@@ -1197,7 +1197,7 @@ export function NewspaperPlanner() {
               <p className="text-sm text-muted-foreground">Reach specific demographics through language, geography, and section placement.</p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <DollarSign className="h-8 w-8 text-primary mb-2" />
               <CardTitle>Cost Effective</CardTitle>

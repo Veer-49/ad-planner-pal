@@ -308,7 +308,7 @@ export function ProgrammaticPlanner() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="relative overflow-hidden border-b border-border bg-blue-50">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="absolute inset-0 pointer-events-none" style={{
           backgroundImage: "radial-gradient(600px 300px at 15% 20%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 60%)"
@@ -323,7 +323,7 @@ export function ProgrammaticPlanner() {
               Plan smarter, reach wider—Optimize your omnichannel campaigns with data-driven insights.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" onClick={() => document.getElementById('campaign-config')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white" onClick={() => document.getElementById('campaign-config')?.scrollIntoView({ behavior: 'smooth' })}>
                 Start Your Programmatic Plan
               </Button>
               <Button size="lg" variant="outline">
@@ -334,7 +334,7 @@ export function ProgrammaticPlanner() {
 
           {/* Feature Cards */}
           <div className="grid md:grid-cols-3 gap-6 mt-16">
-            <Card className="border-primary/20 bg-primary/5">
+            <Card className="border-primary/20 bg-white">
               <CardHeader>
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Target className="h-6 w-6 text-primary" />
@@ -346,7 +346,7 @@ export function ProgrammaticPlanner() {
               </CardContent>
             </Card>
 
-            <Card className="border-primary/20 bg-primary/5">
+            <Card className="border-primary/20 bg-white">
               <CardHeader>
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <BarChart3 className="h-6 w-6 text-primary" />
@@ -358,7 +358,7 @@ export function ProgrammaticPlanner() {
               </CardContent>
             </Card>
 
-            <Card className="border-primary/20 bg-primary/5">
+            <Card className="border-primary/20 bg-white">
               <CardHeader>
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Zap className="h-6 w-6 text-primary" />
@@ -384,7 +384,7 @@ export function ProgrammaticPlanner() {
           </p>
         </div>
 
-        <Card className="max-w-4xl mx-auto">
+        <Card className="max-w-4xl mx-auto bg-white">
           <CardHeader>
             <CardTitle>Campaign Configuration</CardTitle>
             <CardDescription>Set up your programmatic advertising campaign parameters</CardDescription>
@@ -592,7 +592,7 @@ export function ProgrammaticPlanner() {
             {/* Generate Button */}
             <Button
               size="lg"
-              className="w-full"
+              className="w-full bg-red-600 hover:bg-red-700 text-white"
               onClick={handleGeneratePlan}
               disabled={formData.selectedChannels.length === 0 || formData.audienceSegments.length === 0}
             >
@@ -604,7 +604,7 @@ export function ProgrammaticPlanner() {
 
         {/* Results Section */}
         {showResults && results && (
-          <Card className="max-w-4xl mx-auto mt-8">
+          <Card className="max-w-4xl mx-auto mt-8 bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5 text-primary" />
@@ -704,7 +704,7 @@ export function ProgrammaticPlanner() {
       </section>
 
       {/* Education Hub Section */}
-      <section className="bg-muted/30 border-y border-border">
+      <section className="bg-blue-50 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 py-16">
           <div className="text-center mb-12">
             <h2 className="font-display text-4xl tracking-tight text-foreground mb-4">
@@ -725,7 +725,7 @@ export function ProgrammaticPlanner() {
             <TabsContent value="articles" className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 {articles.map((article, index) => (
-                  <Card key={index} className={`hover:shadow-lg transition-shadow ${article.featured ? 'border-primary/50' : ''}`}>
+                  <Card key={index} className={`hover:shadow-lg transition-shadow bg-white ${article.featured ? 'border-primary/50' : ''}`}>
                     <CardHeader>
                       <div className="flex items-center gap-2 mb-2">
                         <Badge variant={article.featured ? "default" : "secondary"}>
@@ -753,7 +753,7 @@ export function ProgrammaticPlanner() {
 
             <TabsContent value="tips" className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
-                <Card className="hover:shadow-lg transition-shadow">
+                <Card className="hover:shadow-lg transition-shadow bg-white">
                   <CardHeader>
                     <div className="flex items-center gap-2 mb-2">
                       <Badge className="bg-purple-500 text-purple-900 border-purple-600">
@@ -765,7 +765,7 @@ export function ProgrammaticPlanner() {
                   </CardHeader>
                 </Card>
 
-                <Card className="hover:shadow-lg transition-shadow">
+                <Card className="hover:shadow-lg transition-shadow bg-white">
                   <CardHeader>
                     <div className="flex items-center gap-2 mb-2">
                       <Badge className="bg-blue-500 text-blue-900 border-blue-600">
@@ -777,7 +777,7 @@ export function ProgrammaticPlanner() {
                   </CardHeader>
                 </Card>
 
-                <Card className="hover:shadow-lg transition-shadow">
+                <Card className="hover:shadow-lg transition-shadow bg-white">
                   <CardHeader>
                     <div className="flex items-center gap-2 mb-2">
                       <Badge className="bg-green-500 text-green-900 border-green-600">
@@ -793,7 +793,7 @@ export function ProgrammaticPlanner() {
 
             <TabsContent value="faqs" className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
-                <Card>
+                <Card className="bg-white">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
                       <HelpCircle className="h-5 w-5 text-primary" />
@@ -805,7 +805,7 @@ export function ProgrammaticPlanner() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
                       <HelpCircle className="h-5 w-5 text-primary" />
@@ -817,7 +817,7 @@ export function ProgrammaticPlanner() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
                       <HelpCircle className="h-5 w-5 text-primary" />
@@ -829,7 +829,7 @@ export function ProgrammaticPlanner() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
                       <HelpCircle className="h-5 w-5 text-primary" />
@@ -841,7 +841,7 @@ export function ProgrammaticPlanner() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
                       <HelpCircle className="h-5 w-5 text-primary" />
@@ -853,7 +853,7 @@ export function ProgrammaticPlanner() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-white">
                   <CardHeader>
                     <CardTitle className="text-lg flex items-center gap-2">
                       <HelpCircle className="h-5 w-5 text-primary" />

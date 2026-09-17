@@ -1217,7 +1217,7 @@ export function BudgetEstimator() {
   return (
     <div className="space-y-16">
           {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
+      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="relative px-4 py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -1229,9 +1229,9 @@ export function BudgetEstimator() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button 
-                size="lg" 
-                className="gap-2"
+              <Button
+                size="lg"
+                className="gap-2 bg-red-600 hover:bg-red-700 text-white"
                 onClick={() => document.getElementById('campaign-form')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Start Your Estimate <ArrowRight className="h-4 w-4" />
@@ -1248,7 +1248,7 @@ export function BudgetEstimator() {
       </section>
 
       {/* Features Section */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <div className="grid md:grid-cols-3 gap-6">
             <Card className="hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
@@ -1294,7 +1294,7 @@ export function BudgetEstimator() {
         </div>
 
         <div className="grid lg:grid-cols-1 gap-8">
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <CardTitle>Contact Information</CardTitle>
               <CardDescription>Enter your details to get started</CardDescription>
@@ -1517,10 +1517,10 @@ export function BudgetEstimator() {
                   />
                 </div>
 
-                <Button 
-                  type="submit" 
-                  size="lg" 
-                  className="w-full"
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-red-600 hover:bg-red-700 text-white"
                   disabled={formData.mediaTypes.length === 0 || isCalculating}
                 >
                   {isCalculating ? "Calculating..." : "Calculate Budget Allocation"}
@@ -1533,7 +1533,7 @@ export function BudgetEstimator() {
 
       {/* Results Section */}
       {showResults && (
-        <section className="rounded-sm border border-border bg-card/40">
+        <section className="rounded-sm border border-border bg-blue-50">
           <div className="px-4 py-12">
             <div className="text-center mb-12">
               <h3 className="font-display text-3xl tracking-tight mb-4">Budget Allocation Results</h3>

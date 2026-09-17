@@ -252,7 +252,7 @@ export function RadioPlanner() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
+      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="relative px-4 py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -292,9 +292,9 @@ export function RadioPlanner() {
               </div>
             </div>
 
-            <Button 
-              size="lg" 
-              className="gap-2" 
+            <Button
+              size="lg"
+              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
               onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
               Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
@@ -304,7 +304,7 @@ export function RadioPlanner() {
       </section>
 
       {/* Radio Dashboard */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-8">
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -318,7 +318,7 @@ export function RadioPlanner() {
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 bg-white">
               <CardContent className="pt-6">
                 <div ref={weeklyReach.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
                   {weeklyReach.count.toFixed(1)}M
@@ -326,7 +326,7 @@ export function RadioPlanner() {
                 <div className="text-sm text-muted-foreground mt-1">Weekly Reach</div>
               </CardContent>
             </Card>
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 bg-white">
               <CardContent className="pt-6">
                 <div ref={radioStations.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
                   {Math.round(radioStations.count)}
@@ -334,7 +334,7 @@ export function RadioPlanner() {
                 <div className="text-sm text-muted-foreground mt-1">Radio Stations</div>
               </CardContent>
             </Card>
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 md:col-span-2 lg:col-span-1">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 md:col-span-2 lg:col-span-1 bg-white">
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-muted-foreground">Campaign Progress</span>
@@ -355,7 +355,7 @@ export function RadioPlanner() {
       </section>
 
       {/* How It Works */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <div className="text-center mb-12">
             <h3 className="font-display text-3xl tracking-tight mb-4">How It Works</h3>
@@ -371,7 +371,7 @@ export function RadioPlanner() {
               { step: 3, title: "Choose Stations & Slots", desc: "Select from peak hours, local programming, or national shows based on your budget and reach goals.", icon: Radio },
               { step: 4, title: "Preview & Launch", desc: "Review your optimized media plan and connect with our experts for final validation before launch.", icon: Target }
             ].map((item) => (
-              <Card key={item.step} className="text-center hover:shadow-lg transition-all duration-300">
+              <Card key={item.step} className="text-center hover:shadow-lg transition-all duration-300 bg-white">
                 <CardContent className="pt-6">
                   <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                     <item.icon className="h-8 w-8 text-primary" />
@@ -397,7 +397,7 @@ export function RadioPlanner() {
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Form */}
-          <Card>
+          <Card className="bg-white">
             <CardHeader>
               <CardTitle>Contact Information</CardTitle>
               <CardDescription>Enter your details to get started</CardDescription>
@@ -566,7 +566,7 @@ export function RadioPlanner() {
                   </div>
                 </div>
 
-                <Button type="submit" size="lg" className="w-full">
+                <Button type="submit" size="lg" className="w-full bg-red-600 hover:bg-red-700 text-white">
                   Get My Campaign Plan
                 </Button>
               </form>
@@ -574,7 +574,7 @@ export function RadioPlanner() {
           </Card>
 
           {/* Estimates */}
-          <Card ref={estimatesRef}>
+          <Card ref={estimatesRef} className="bg-white">
             <CardHeader>
               <CardTitle>Campaign Estimates</CardTitle>
               <CardDescription>
@@ -590,25 +590,25 @@ export function RadioPlanner() {
                       return (
                         <>
                           <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                            <div className="p-4 rounded-sm border border-border bg-blue-50">
                               <div className="text-sm text-muted-foreground">Estimated Cost Range</div>
                               <div className="text-2xl font-bold text-foreground mt-1">
                                 ₹{(costData.min / 1000).toFixed(0)}K - ₹{(costData.max / 1000).toFixed(0)}K
                               </div>
                             </div>
-                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                            <div className="p-4 rounded-sm border border-border bg-blue-50">
                               <div className="text-sm text-muted-foreground">Total Slots</div>
                               <div className="text-2xl font-bold text-foreground mt-1">
                                 {costData.totalSlots}
                               </div>
                             </div>
-                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                            <div className="p-4 rounded-sm border border-border bg-blue-50">
                               <div className="text-sm text-muted-foreground">Slots Per Day</div>
                               <div className="text-2xl font-bold text-foreground mt-1">
                                 {formData.slots}
                               </div>
                             </div>
-                            <div className="p-4 rounded-sm border border-border bg-card/40">
+                            <div className="p-4 rounded-sm border border-border bg-blue-50">
                               <div className="text-sm text-muted-foreground">Campaign Duration</div>
                               <div className="text-2xl font-bold text-foreground mt-1">{formData.duration}</div>
                             </div>
@@ -628,25 +628,25 @@ export function RadioPlanner() {
                     })()
                   ) : (
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="p-4 rounded-sm border border-border bg-blue-50">
                         <div className="text-sm text-muted-foreground">Estimated Reach</div>
                         <div className="text-2xl font-bold text-foreground mt-1">
                           {((formData.budget[0] / 1000) * 2.5).toFixed(0)}K
                         </div>
                       </div>
-                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="p-4 rounded-sm border border-border bg-blue-50">
                         <div className="text-sm text-muted-foreground">Radio Stations</div>
                         <div className="text-2xl font-bold text-foreground mt-1">
                           {Math.max(3, Math.floor(formData.budget[0] / 50000))}
                         </div>
                       </div>
-                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="p-4 rounded-sm border border-border bg-blue-50">
                         <div className="text-sm text-muted-foreground">Total Spots</div>
                         <div className="text-2xl font-bold text-foreground mt-1">
                           {Math.floor(formData.budget[0] / 2000)}
                         </div>
                       </div>
-                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="p-4 rounded-sm border border-border bg-blue-50">
                         <div className="text-sm text-muted-foreground">Campaign Duration</div>
                         <div className="text-2xl font-bold text-foreground mt-1">{formData.duration || "1 Week"}</div>
                       </div>
@@ -678,7 +678,7 @@ export function RadioPlanner() {
       </section>
 
       {/* Why Choose Section */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <div className="text-center mb-12">
             <h3 className="font-display text-3xl tracking-tight mb-4">Why Choose SmartAds Radio Planner?</h3>
@@ -696,7 +696,7 @@ export function RadioPlanner() {
               { title: "Certified Agency Partners", desc: "Official partnerships with Google, INS, and leading industry bodies for credible planning.", icon: Award, stat: "Industry Certified" },
               { title: "24/7 Campaign Support", desc: "Dedicated support team available round-the-clock for campaign optimization and troubleshooting.", icon: Clock, stat: "24/7 Support" }
             ].map((item, index) => (
-              <Card key={index} className="hover:shadow-lg transition-all duration-300">
+              <Card key={index} className="hover:shadow-lg transition-all duration-300 bg-white">
                 <CardContent className="pt-6">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                     <item.icon className="h-6 w-6 text-primary" />
@@ -732,7 +732,7 @@ export function RadioPlanner() {
       </section>
 
       {/* CTA Section */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12 text-center">
           <h3 className="font-display text-3xl tracking-tight mb-4">Ready to Launch Your Radio Campaign?</h3>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
@@ -740,9 +740,9 @@ export function RadioPlanner() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button 
-              size="lg" 
-              className="gap-2"
+            <Button
+              size="lg"
+              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
               onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
               Launch My Radio Plan <ArrowRight className="h-4 w-4" />

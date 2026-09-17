@@ -527,7 +527,7 @@ export function IPLPlanner() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
+      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="relative px-4 py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -537,9 +537,9 @@ export function IPLPlanner() {
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
               Plan Your IPL Media Campaign with Precision—Instantly Get Customized Budgets and Media Plans
             </p>
-            <Button 
-              size="lg" 
-              className="gap-2"
+            <Button
+              size="lg"
+              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
               onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
               Start Planning Your IPL Campaign <ArrowRight className="h-4 w-4" />
@@ -581,7 +581,7 @@ export function IPLPlanner() {
           </p>
         </div>
 
-        <Card>
+        <Card className="bg-white">
           <CardHeader>
             <CardTitle>Campaign Configuration</CardTitle>
             <CardDescription>Contact Details</CardDescription>
@@ -738,7 +738,7 @@ export function IPLPlanner() {
 
               </div>
 
-              <Button type="submit" size="lg" className="w-full">
+              <Button type="submit" size="lg" className="w-full bg-red-600 hover:bg-red-700 text-white">
                 Get My IPL Ad Plan
               </Button>
             </form>
@@ -758,13 +758,13 @@ export function IPLPlanner() {
                         <div className="text-sm text-primary font-medium mb-2">Estimated Budget</div>
                         <div className="text-3xl font-bold text-foreground">{estimate.budgetRange}</div>
                       </div>
-                      <div className="p-6 rounded-sm border border-border bg-card/40">
+                      <div className="p-6 rounded-sm border border-border bg-blue-50">
                         <div className="text-sm text-primary font-medium mb-2">Estimated Reach</div>
                         <div className="text-3xl font-bold text-foreground">{estimate.estimatedReach?.toLocaleString() || 0}</div>
                       </div>
                     </div>
                     {estimate.breakdown && estimate.breakdown.length > 0 && (
-                      <div className="p-4 rounded-sm border border-border bg-card/40">
+                      <div className="p-4 rounded-sm border border-border bg-blue-50">
                         <div className="text-sm text-primary font-medium mb-3">Budget Breakdown</div>
                         <div className="space-y-3">
                           {estimate.breakdown.map((item: any, index: number) => (
@@ -787,7 +787,7 @@ export function IPLPlanner() {
                       <div className="text-sm mt-1">For more accurate and competitive rates, call us at 9004001000 and we'll get you the latest rates with the best deals! 😊</div>
                     </div>
                     <a href="tel:9004001000" className="block">
-                      <Button className="w-full" variant="outline">
+                      <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
                         Call 9004001000 for Detailed Plan
                       </Button>
                     </a>
@@ -800,7 +800,7 @@ export function IPLPlanner() {
       </section>
 
       {/* IPL Advertising Guide */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <h3 className="font-display text-3xl tracking-tight mb-4">IPL Advertising Guide</h3>
           <p className="text-muted-foreground max-w-3xl mb-8">
@@ -911,11 +911,11 @@ export function IPLPlanner() {
       </section>
 
       {/* IPL Ad Placement Tips */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <h3 className="font-display text-3xl tracking-tight mb-4">IPL Ad Placement Tips</h3>
           <div className="grid md:grid-cols-3 gap-8">
-            <Card>
+            <Card className="bg-white">
               <CardHeader>
                 <CardTitle className="text-lg">Optimal Ad Length</CardTitle>
               </CardHeader>
@@ -927,7 +927,7 @@ export function IPLPlanner() {
                 </ul>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="bg-white">
               <CardHeader>
                 <CardTitle className="text-lg">Targeting Strategy</CardTitle>
               </CardHeader>
@@ -939,7 +939,7 @@ export function IPLPlanner() {
                 </ul>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="bg-white">
               <CardHeader>
                 <CardTitle className="text-lg">Interactive Formats</CardTitle>
               </CardHeader>
@@ -956,11 +956,11 @@ export function IPLPlanner() {
       </section>
 
       {/* IPL Seasonal Cost Trends */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <h3 className="font-display text-3xl tracking-tight mb-4">IPL Seasonal Cost Trends</h3>
           <div className="grid md:grid-cols-2 gap-8">
-            <Card>
+            <Card className="bg-white">
               <CardHeader>
                 <CardTitle className="text-lg">TV Advertising Costs</CardTitle>
               </CardHeader>
@@ -986,7 +986,7 @@ export function IPLPlanner() {
                 </div>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="bg-white">
               <CardHeader>
                 <CardTitle className="text-lg">Digital OTT Costs</CardTitle>
               </CardHeader>
@@ -1017,7 +1017,7 @@ export function IPLPlanner() {
       </section>
 
       {/* FAQ Section */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <h3 className="font-display text-3xl tracking-tight mb-4">Frequently Asked Questions</h3>
           <Accordion type="single" collapsible className="w-full">
@@ -1091,7 +1091,7 @@ export function IPLPlanner() {
       </section>
 
       {/* Expert Help Section */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
           <p className="text-muted-foreground max-w-3xl mb-8">
@@ -1163,7 +1163,7 @@ export function IPLPlanner() {
               </div>
 
               <a href="tel:9004001000" className="block">
-                <Button className="w-full mt-6" size="lg">
+                <Button className="w-full mt-6 bg-red-600 hover:bg-red-700 text-white" size="lg">
                   <Phone className="h-4 w-4 mr-2" />
                   Call 9004001000 for Expert Consultation
                 </Button>

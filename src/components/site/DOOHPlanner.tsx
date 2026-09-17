@@ -1014,7 +1014,7 @@ export function DOOHPlanner() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
+      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="relative px-4 py-16 md:py-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -1024,9 +1024,9 @@ export function DOOHPlanner() {
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
               SmartAds DOOH Planner lets you target by city, venue, screen type, and more—with expert tips at every step. Build data-driven outdoor campaigns that reach your audience where they live, work, and shop.
             </p>
-            <Button 
-              size="lg" 
-              className="gap-2"
+            <Button
+              size="lg"
+              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
               onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
             >
               Start My DOOH Campaign Plan <ArrowRight className="h-4 w-4" />
@@ -1036,7 +1036,7 @@ export function DOOHPlanner() {
       </section>
 
       {/* Feature Cards */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -1045,7 +1045,7 @@ export function DOOHPlanner() {
               { title: "Transit Media", desc: "Metro, bus, and airport screens", icon: Train },
               { title: "Smart Analytics", desc: "Real-time campaign insights", icon: BarChart3 }
             ].map((item, index) => (
-              <Card key={index} className="hover:shadow-lg transition-all duration-300">
+              <Card key={index} className="bg-white hover:shadow-lg transition-all duration-300">
                 <CardContent className="pt-6">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                     <item.icon className="h-6 w-6 text-primary" />
@@ -1071,7 +1071,7 @@ export function DOOHPlanner() {
         {/* Single Form Container */}
         <form onSubmit={handleSubmit}>
           {/* Progress Indicator and Step Title */}
-          <Card className="mb-4">
+          <Card className="mb-4 bg-white">
             <CardContent className="pt-4 pb-4">
               <div className="mb-4">
                 <h4 className="font-display text-2xl tracking-tight mb-2">
@@ -1106,7 +1106,7 @@ export function DOOHPlanner() {
           {currentStep === 3 && (
             <div className="space-y-6 mb-8">
               {/* Campaign Summary */}
-              <Card className="bg-muted/30">
+              <Card className="bg-white">
                 <CardHeader>
                   <Label className="text-lg font-semibold">Campaign Summary</Label>
                   <p className="text-sm text-muted-foreground">Review your campaign details before submission</p>
@@ -1157,7 +1157,7 @@ export function DOOHPlanner() {
               </Card>
 
               {/* Contact Form */}
-              <Card className="bg-muted/30">
+              <Card className="bg-white">
                 <CardHeader>
                   <Label className="text-lg font-semibold">Get Your DOOH Campaign Estimate</Label>
                   <p className="text-sm text-muted-foreground">Enter your details to view your tailored DOOH campaign estimate and screen recommendations.</p>
@@ -1207,7 +1207,7 @@ export function DOOHPlanner() {
           )}
 
           {/* Step Content */}
-          <Card>
+          <Card className="bg-white">
           <CardContent className="p-8">
             {currentStep === 1 && (
               <div className="space-y-8">
@@ -1427,11 +1427,11 @@ export function DOOHPlanner() {
                 Previous
               </Button>
               {currentStep === 3 ? (
-                <Button type="submit" className="px-6">
+                <Button type="submit" className="px-6 bg-red-600 hover:bg-red-700 text-white">
                   Submit & Show Estimate <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
               ) : (
-                <Button type="button" onClick={handleNextStep} className="px-6">
+                <Button type="button" onClick={handleNextStep} className="px-6 bg-red-600 hover:bg-red-700 text-white">
                   Next Step <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
               )}
@@ -1443,7 +1443,7 @@ export function DOOHPlanner() {
 
       {/* Estimate Results */}
       {showEstimate && estimate && (
-        <section ref={estimateRef} className="rounded-sm border border-border bg-card/40">
+        <section ref={estimateRef} className="rounded-sm border border-border bg-blue-50">
           <div className="px-4 py-12">
             <div className="text-center mb-12">
               <h3 className="font-display text-3xl tracking-tight mb-4">Your DOOH Campaign Estimate</h3>
@@ -1453,7 +1453,7 @@ export function DOOHPlanner() {
             </div>
 
             {/* Campaign Summary */}
-            <Card className="mb-8">
+            <Card className="mb-8 bg-white">
               <CardHeader>
                 <CardTitle>Campaign Summary</CardTitle>
               </CardHeader>
@@ -1496,7 +1496,7 @@ export function DOOHPlanner() {
             </Card>
 
             {/* Final Cost Display */}
-            <Card className="mb-8 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
+            <Card className="mb-8 bg-white bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
               <CardContent className="pt-8 pb-8 text-center">
                 <div className="text-sm text-muted-foreground mb-2 uppercase tracking-wider">Final Campaign Cost</div>
                 <div className="text-5xl font-bold text-primary mb-2">₹{estimate.estimatedCost.toLocaleString()}</div>
@@ -1506,14 +1506,14 @@ export function DOOHPlanner() {
 
             {/* Key Metrics */}
             <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <Card className="bg-primary/5 border-primary/20">
+              <Card className="bg-white bg-primary/5 border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <div className="text-sm text-muted-foreground mb-2">Estimated Reach</div>
                   <div className="text-3xl font-bold text-primary">{(estimate.estimatedReach / 1000).toFixed(0)}K</div>
                   <div className="text-xs text-muted-foreground mt-2">Total impressions</div>
                 </CardContent>
               </Card>
-              <Card className="bg-primary/5 border-primary/20">
+              <Card className="bg-white bg-primary/5 border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <div className="text-sm text-muted-foreground mb-2">Cost per Thousand</div>
                   <div className="text-3xl font-bold text-primary">₹{estimate.costPerThousand}</div>
@@ -1548,7 +1548,7 @@ export function DOOHPlanner() {
       )}
 
       {/* DOOH Formats Explained */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <div className="text-center mb-12">
             <h3 className="font-display text-3xl tracking-tight mb-4">DOOH Formats Explained</h3>
@@ -1564,7 +1564,7 @@ export function DOOHPlanner() {
               { title: "Transit Displays", desc: "Screens in metro stations, bus stops, airports. Captive audience, repetitive exposure, ideal for local campaigns.", icon: Train },
               { title: "Interactive Screens", desc: "Touch-enabled kiosks and displays. High engagement, data collection, perfect for interactive campaigns.", icon: Smartphone }
             ].map((item, index) => (
-              <Card key={index} className="hover:shadow-lg transition-all duration-300">
+              <Card key={index} className="bg-white hover:shadow-lg transition-all duration-300">
                 <CardContent className="pt-6">
                   <div className="flex gap-4">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
@@ -1583,7 +1583,7 @@ export function DOOHPlanner() {
       </section>
 
       {/* DOOH Success Tips */}
-      <section className="rounded-sm border border-border bg-card/40">
+      <section className="rounded-sm border border-border bg-blue-50">
         <div className="px-4 py-12">
           <div className="text-center mb-12">
             <h3 className="font-display text-3xl tracking-tight mb-4">DOOH Success Tips</h3>
@@ -1599,7 +1599,7 @@ export function DOOHPlanner() {
               { title: "Consider Dwell Time", desc: "Match your message length to venue dwell time. Quick messages for transit, detailed for waiting areas.", icon: Clock },
               { title: "Dynamic Triggers", desc: "Use dayparting and weather-triggered content to increase relevance and engagement.", icon: TrendingUp }
             ].map((item, index) => (
-              <Card key={index} className="hover:shadow-lg transition-all duration-300">
+              <Card key={index} className="bg-white hover:shadow-lg transition-all duration-300">
                 <CardContent className="pt-6">
                   <div className="flex gap-4">
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
