@@ -1,5 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
-
 export interface ToolMetadata {
   title: string;
   description: string;
@@ -52,21 +50,3 @@ export const toolMetadata: Record<string, ToolMetadata> = {
   }
 };
 
-export function createToolRoute(routePath: string) {
-  const metadata = toolMetadata[routePath];
-  
-  if (!metadata) {
-    throw new Error(`No metadata found for route: ${routePath}`);
-  }
-
-  return createFileRoute(`/${routePath}`)({
-    head: () => ({
-      meta: [
-        { title: metadata.title },
-        { name: "description", content: metadata.description },
-        { property: "og:title", content: metadata.title },
-        { property: "og:description", content: metadata.description },
-      ],
-    }),
-  });
-}

@@ -5,10 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -34,43 +34,41 @@
   --color-smartads-blue-dark: var(--smartads-blue-dark);
   --color-smartads-blue-soft: var(--smartads-blue-soft);
   --color-smartads-gold: var(--smartads-gold);
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.75rem;
-
-  /* Aurora — cool cream canvas with indigo + mint + peach accents */
-  --background: oklch(0.985 0.008 90);         /* warm cream */
-  --foreground: oklch(0.18 0.03 260);          /* deep indigo ink */
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.39 0.035 242);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.03 260);
+  --card-foreground: oklch(0.39 0.035 242);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.03 260);
-
-  --primary: oklch(0.52 0.22 275);             /* electric indigo */
+  --popover-foreground: oklch(0.39 0.035 242);
+  --primary: oklch(0.61 0.235 25);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.94 0.03 200);           /* icy blue */
-  --secondary-foreground: oklch(0.22 0.05 260);
-  --muted: oklch(0.96 0.012 90);
-  --muted-foreground: oklch(0.48 0.03 260);
-  --accent: oklch(0.85 0.15 165);              /* fresh mint */
-  --accent-foreground: oklch(0.22 0.08 200);
+  --secondary: oklch(0.9 0.035 225);
+  --secondary-foreground: oklch(0.35 0.04 242);
+  --muted: oklch(0.98 0.006 225);
+  --muted-foreground: oklch(0.57 0.025 235);
+  --accent: oklch(0.61 0.235 25);
+  --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.60 0.24 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.90 0.015 260);
-  --input: oklch(0.90 0.015 260);
-  --ring: oklch(0.52 0.22 275);
-
-  /* Repurposed brand tokens — light-theme "cool" edition */
-  --smartads-red: oklch(0.52 0.22 275);        /* indigo primary */
-  --smartads-red-dark: oklch(0.42 0.22 275);
-  --smartads-blue: oklch(0.75 0.14 220);       /* sky */
-  --smartads-blue-dark: oklch(0.55 0.16 235);
-  --smartads-blue-soft: oklch(0.94 0.03 200);  /* icy blue surface */
-  --smartads-gold: oklch(0.82 0.15 55);        /* warm peach */
+  --border: oklch(0.9 0.018 225);
+  --input: oklch(0.9 0.018 225);
+  --ring: oklch(0.61 0.235 25);
+  --smartads-red: oklch(0.61 0.235 25);
+  --smartads-red-dark: oklch(0.55 0.22 25);
+  --smartads-blue: oklch(0.82 0.055 225);
+  --smartads-blue-dark: oklch(0.39 0.035 242);
+  --smartads-blue-soft: oklch(0.94 0.025 225);
+  --smartads-gold: oklch(0.75 0.14 75);
+  --surface: oklch(0.985 0.006 225);
+  --shadow-sm: 0 2px 10px color-mix(in oklab, var(--foreground) 8%, transparent);
+  --shadow-md: 0 12px 30px color-mix(in oklab, var(--foreground) 12%, transparent);
 }
 
 @layer base {
@@ -85,12 +83,15 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(1100px 600px at 90% -5%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 55%),
-      radial-gradient(700px 400px at 50% 110%, color-mix(in oklab, var(--smartads-gold) 18%, transparent), transparent 60%);
-    background-attachment: fixed;
+    letter-spacing: 0;
   }
+  h1, h2, h3, h4 { color: var(--foreground); font-weight: 700; letter-spacing: 0; }
+  input, select, textarea { background: var(--card); border-color: var(--border); border-radius: var(--radius-sm); }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); outline-color: var(--primary); }
+  table { overflow: hidden; border-radius: var(--radius-md); }
+  thead { background: var(--secondary); }
+  tbody tr { background: var(--card); }
+  tbody tr:hover { background: var(--smartads-blue-soft); }
   ::selection {
     background-color: var(--primary);
     color: var(--primary-foreground);
@@ -98,10 +99,7 @@
 }
 
 @utility grid-bg {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-  background-size: 42px 42px;
+  background-image: none;
 }
 
 @utility dot-bg {
@@ -110,14 +108,15 @@
 }
 
 @utility mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: 0;
 }
