@@ -42,20 +42,20 @@ const cityToConfigKey: Record<string, Location> = {
 const MEDIA_BUDGET_DATA = {
   digital: {
     campaignFocus: 'Basic Visibility / Leads',
-    weeklyBudget: { min: 2500, max: 12500 },
+    weeklyBudget: { min: 5000, max: 10000 },
     coverage: 'The actual ad spend (money paid directly to Facebook/Google/etc.) for impressions/clicks. Excludes agency fee/management charges.',
-    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective) {
-      // Base weekly rates per location (in INR)
-      const baseRates: Record<Location, { min: number; max: number }> = {
-        mumbai: { min: 3750, max: 12500 },
-        delhi: { min: 3750, max: 12500 },
-        bangalore: { min: 3750, max: 12500 },
-        hyderabad: { min: 3000, max: 10000 },
-        chennai: { min: 3000, max: 10000 },
-        kolkata: { min: 2500, max: 8750 },
-        pune: { min: 2500, max: 8750 },
-        ahmedabad: { min: 2500, max: 8750 },
-        other: { min: 2500, max: 7500 }
+    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective, ageGroup?: string) {
+      // Base weekly rates per location (in INR) - using only minimum values
+      const baseRates: Record<Location, number> = {
+        mumbai: 10000,
+        delhi: 10000,
+        bangalore: 9000,
+        hyderabad: 7500,
+        chennai: 7000,
+        kolkata: 6500,
+        pune: 6000,
+        ahmedabad: 5500,
+        other: 5000
       };
       
       // Brand stage multipliers
@@ -74,6 +74,16 @@ const MEDIA_BUDGET_DATA = {
         'Traffic': 1.1
       };
 
+      // Age group multipliers
+      const ageGroupMultipliers: Record<string, number> = {
+        '18-24': 1.1,
+        '25-34': 1.2,
+        '35-44': 1.0,
+        '45-54': 0.9,
+        '55+': 0.8,
+        'all': 1.0
+      };
+
       // Apply multipliers to a value based on brand stage and objective
       const applyMultipliers = (value: number): number => {
         const brandMultiplier = brandStageMultipliers[brandStage] || 1;
@@ -84,63 +94,83 @@ const MEDIA_BUDGET_DATA = {
       // Handle single location or multiple locations
       const locations = Array.isArray(location) ? location : [location];
       
-      // Calculate base min and max for all selected locations
-      let baseMin = 0;
-      let baseMax = 0;
+      // Calculate base rate adjustments
+      const ageMultiplier = ageGroupMultipliers[ageGroup || 'all'] || 1.0;
       
-      locations.forEach(loc => {
-        const rate = baseRates[loc] || baseRates.other;
-        baseMin += rate.min;
-        baseMax += rate.max;
+      // Calculate location details with all factors applied
+      const locationDetails = locations.map(loc => {
+        const baseRate = baseRates[loc] || baseRates.other;
+        
+        // Apply brand stage and objective multipliers
+        const brandMultiplier = brandStageMultipliers[brandStage] || 1;
+        const objectiveMultiplier = objectiveMultipliers[objective] || 1;
+        
+        // Apply base multipliers
+        const baseAdjusted = Math.round(baseRate * brandMultiplier * objectiveMultiplier);
+        
+        // Apply age group multiplier
+        const ageAdjusted = Math.round(baseAdjusted * ageMultiplier);
+        
+        return {
+          name: loc,
+          min: ageAdjusted,
+          max: ageAdjusted,
+          description: `₹${ageAdjusted.toLocaleString('en-IN')} per week` 
+        };
       });
       
-      // If no locations selected, use 'other' as default
-      const effectiveBaseMin = locations.length > 0 ? baseMin : baseRates.other.min;
-      const effectiveBaseMax = locations.length > 0 ? baseMax : baseRates.other.max;
+      // Calculate total across all locations
+      const total = locationDetails.reduce((sum, loc) => sum + loc.min, 0);
       
-      // Apply multipliers to get final weekly rates
-      const weeklyMin = Math.round(applyMultipliers(effectiveBaseMin));
-      const weeklyMax = Math.round(applyMultipliers(effectiveBaseMax));
+      // Calculate weekly rate (base rates are already per week)
+      const weeklyRate = total;
       
       // Calculate total for the campaign duration
-      const totalMinBudget = Math.round(weeklyMin * weeks);
-      const totalMaxBudget = Math.round(weeklyMax * weeks);
+      const totalBudget = Math.round(weeklyRate * weeks);
 
-      // Show total budget range for the selected duration
-      const rateDescription = `₹${totalMinBudget.toLocaleString('en-IN')} - ₹${totalMaxBudget.toLocaleString('en-IN')} for ${weeks} week${weeks > 1 ? 's' : ''}`;
+      const rateDescription = `₹${totalBudget.toLocaleString('en-IN')} for ${weeks} week${weeks > 1 ? 's' : ''}`;
         
       return {
-        weeklyMin,
-        weeklyMax,
-        totalMin: totalMinBudget,
-        totalMax: totalMaxBudget,
+        weeklyMin: weeklyRate,
+        weeklyMax: weeklyRate,
+        totalMin: totalBudget,
+        totalMax: totalBudget,
         description: rateDescription,
-        totalDescription: `₹${totalMinBudget.toLocaleString('en-IN')} - ₹${totalMaxBudget.toLocaleString('en-IN')} total`,
-        locationDetails: locations.map(loc => ({
-          name: loc,
-          min: applyMultipliers(baseRates[loc]?.min || baseRates.other.min),
-          max: applyMultipliers(baseRates[loc]?.max || baseRates.other.max),
-          description: `₹${applyMultipliers(baseRates[loc]?.min || baseRates.other.min).toLocaleString('en-IN')} - ₹${applyMultipliers(baseRates[loc]?.max || baseRates.other.max).toLocaleString('en-IN')} per week` 
-        }))
+        totalDescription: `₹${totalBudget.toLocaleString('en-IN')} total`,
+        locationDetails: locationDetails,
+        appliedFactors: {
+          ageGroup: ageGroup || 'all',
+          ageMultiplier: ageMultiplier
+        }
       };
     }
   },
   radio: {
     campaignFocus: 'Regional/Local Market Reach',
-    weeklyBudget: { min: 8000, max: 40000 },
+    weeklyBudget: { min: 100000, max: 300000 },
     coverage: 'Playing a 10-20 second jingle 2-4 times a day on a popular station in one major city for 7 days.',
-    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective) {
-      // Base rates per location (in INR)
+    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective, ageGroup?: string) {
+      // Base rates per location (in INR per week) - based on 8-10 lakh per month starting point
       const baseRates: Record<Location, { min: number; max: number }> = {
-        mumbai: { min: 15000, max: 40000 },
-        delhi: { min: 15000, max: 40000 },
-        bangalore: { min: 12000, max: 35000 },
-        hyderabad: { min: 10000, max: 30000 },
-        chennai: { min: 10000, max: 30000 },
-        kolkata: { min: 8000, max: 25000 },
-        pune: { min: 8000, max: 25000 },
-        ahmedabad: { min: 8000, max: 25000 },
-        other: { min: 8000, max: 20000 }
+        mumbai: { min: 250000, max: 300000 },   // 10-12 lakh per month
+        delhi: { min: 250000, max: 300000 },    // 10-12 lakh per month
+        bangalore: { min: 200000, max: 250000 }, // 8-10 lakh per month
+        hyderabad: { min: 200000, max: 250000 }, // 8-10 lakh per month
+        chennai: { min: 200000, max: 250000 },   // 8-10 lakh per month
+        kolkata: { min: 150000, max: 200000 },   // 6-8 lakh per month
+        pune: { min: 150000, max: 200000 },      // 6-8 lakh per month
+        ahmedabad: { min: 150000, max: 200000 }, // 6-8 lakh per month
+        other: { min: 100000, max: 150000 }      // 4-6 lakh per month
+      };
+
+      // Age group multipliers
+      const ageGroupMultipliers: Record<string, number> = {
+        '18-24': 1.1,
+        '25-34': 1.2,
+        '35-44': 1.0,
+        '45-54': 0.9,
+        '55+': 0.8,
+        'all': 1.0
       };
 
       // Brand stage factors
@@ -162,6 +192,7 @@ const MEDIA_BUDGET_DATA = {
       // Calculate base rate adjustments
       const stageFactors = brandStageFactors[brandStage] || { minFactor: 1.0, maxFactor: 1.0 };
       const objFactors = objectiveFactors[objective] || { minFactor: 1.0, maxFactor: 1.0 };
+      const ageMultiplier = ageGroupMultipliers[ageGroup || 'all'] || 1.0;
 
       // Handle single location or multiple locations
       const locations = Array.isArray(location) ? location : [location];
@@ -178,12 +209,16 @@ const MEDIA_BUDGET_DATA = {
         const objAdjustedMin = Math.round(stageAdjustedMin * objFactors.minFactor);
         const objAdjustedMax = Math.round(stageAdjustedMax * objFactors.maxFactor);
         
+        // Apply age group multiplier
+        const ageAdjustedMin = Math.round(objAdjustedMin * ageMultiplier);
+        const ageAdjustedMax = Math.round(objAdjustedMax * ageMultiplier);
+        
         return {
           name: loc,
-          min: objAdjustedMin,
-          max: objAdjustedMax,
-          factor: (objAdjustedMin + objAdjustedMax) / 2 / 10000,
-          description: `₹${objAdjustedMin.toLocaleString('en-IN')} - ₹${objAdjustedMax.toLocaleString('en-IN')} per week` 
+          min: ageAdjustedMin,
+          max: ageAdjustedMax,
+          factor: (ageAdjustedMin + ageAdjustedMax) / 2 / 10000,
+          description: `₹${ageAdjustedMin.toLocaleString('en-IN')} - ₹${ageAdjustedMax.toLocaleString('en-IN')} per week` 
         };
       });
       
@@ -208,7 +243,11 @@ const MEDIA_BUDGET_DATA = {
         totalMax: totalMaxBudget,
         description: rateDescription,
         totalDescription: `₹${totalMinBudget.toLocaleString('en-IN')} - ₹${totalMaxBudget.toLocaleString('en-IN')} total`,
-        locationDetails: locationDetails
+        locationDetails: locationDetails,
+        appliedFactors: {
+          ageGroup: ageGroup || 'all',
+          ageMultiplier: ageMultiplier
+        }
       };
     }
   },
@@ -216,7 +255,7 @@ const MEDIA_BUDGET_DATA = {
     campaignFocus: 'Regional to National Coverage',
     weeklyBudget: { min: 28000, max: 140000 },
     coverage: '',
-    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective) {
+    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective, ageGroup?: string) {
       // Base rates per location (in INR)
       const baseRates: Record<Location, { min: number; max: number }> = {
         mumbai: { min: 28000, max: 140000 },
@@ -246,6 +285,18 @@ const MEDIA_BUDGET_DATA = {
         'Traffic': 1.0
       };
 
+      // Age group multipliers
+      const ageGroupMultipliers: Record<string, number> = {
+        '18-24': 1.1,
+        '25-34': 1.2,
+        '35-44': 1.0,
+        '45-54': 0.9,
+        '55+': 0.8,
+        'all': 1.0
+      };
+
+      const ageMultiplier = ageGroupMultipliers[ageGroup || 'all'] || 1.0;
+
       // Convert single location to array for consistent processing
       const locations = Array.isArray(location) ? location : [location];
       
@@ -255,8 +306,8 @@ const MEDIA_BUDGET_DATA = {
         const brandFactor = brandStageFactors[brandStage] || 1;
         const objectiveFactor = objectiveFactors[objective] || 1;
         
-        const minRate = Math.round(locRates.min * brandFactor * objectiveFactor);
-        const maxRate = Math.round(locRates.max * brandFactor * objectiveFactor);
+        const minRate = Math.round(locRates.min * brandFactor * objectiveFactor * ageMultiplier);
+        const maxRate = Math.round(locRates.max * brandFactor * objectiveFactor * ageMultiplier);
         
         return {
           name: loc,
@@ -276,6 +327,7 @@ const MEDIA_BUDGET_DATA = {
         description: locations.length > 1 
           ? `Total for ${weeks} ${weeks === 1 ? 'week' : 'weeks'} (${locations.length} locations): ₹${(totalMin * weeks).toLocaleString('en-IN')} - ₹${(totalMax * weeks).toLocaleString('en-IN')}` 
           : `Total for ${weeks} ${weeks === 1 ? 'week' : 'weeks'}: ₹${(totalMin * weeks).toLocaleString('en-IN')} - ₹${(totalMax * weeks).toLocaleString('en-IN')}`,
+        totalDescription: `₹${(totalMin * weeks).toLocaleString('en-IN')} - ₹${(totalMax * weeks).toLocaleString('en-IN')} total`,
         factors: {
           location: locationDetails[0]?.name || 'other',
           brandStage: brandStageFactors[brandStage] || 1,
@@ -287,319 +339,440 @@ const MEDIA_BUDGET_DATA = {
   },
   print: {
     campaignFocus: 'Single City / High Impact',
-    weeklyBudget: { min: 80000, max: 300000 },
-    coverage: 'A single, modest-sized advertisement (e.g., 1/4 page or 1/8 page) in a single edition of a major national or regional daily newspaper.',
-    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective) {
-      // Base per-cm² rates by location (in INR)
-      const baseRates: Record<Location, { min: number; max: number }> = {
-        mumbai: { min: 5, max: 12 },
-        delhi: { min: 2, max: 5 },
-        bangalore: { min: 6, max: 14 },
-        hyderabad: { min: 3, max: 10 },
-        chennai: { min: 7, max: 12 },
-        kolkata: { min: 2, max: 5 },
-        pune: { min: 4, max: 10 },
-        ahmedabad: { min: 3, max: 8 },
-        other: { min: 2, max: 6 }
+    weeklyBudget: { min: 14000, max: 21000 },
+    coverage: 'A single, modest-sized advertisement (e.g., 1/4 page or 1/8 page) in a single edition of a major national or regional daily newspaper. Rates are provided as weekly rates.',
+    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective, ageGroup?: string) {
+      // Base daily rates per location (in INR) - converted to weekly rates
+      const baseDailyRates: Record<Location, number> = {
+        mumbai: 2000,
+        delhi: 2000,
+        bangalore: 2000,
+        hyderabad: 2500,
+        chennai: 2500,
+        kolkata: 2500,
+        pune: 3000,
+        ahmedabad: 3000,
+        other: 500
       };
 
-      // Brand stage factors
-      const brandStageFactors: Record<BrandStage, { minFactor: number; maxFactor: number }> = {
-        'Startup': { minFactor: 0.9, maxFactor: 1.0 },
-        'Growing': { minFactor: 1.0, maxFactor: 1.1 },
-        'Established': { minFactor: 1.1, maxFactor: 1.2 },
-        'Enterprise': { minFactor: 1.2, maxFactor: 1.3 }
-      };
-
-      // Campaign objective factors
-      const objectiveFactors: Record<CampaignObjective, { minFactor: number; maxFactor: number }> = {
-        'Brand Awareness': { minFactor: 1.0, maxFactor: 1.1 },
-        'Sales': { minFactor: 1.1, maxFactor: 1.2 },
-        'Engagement': { minFactor: 0.95, maxFactor: 1.05 },
-        'Traffic': { minFactor: 1.0, maxFactor: 1.0 }
-      };
-
-      // Standard ad size in cm²
-      const standardAdSize = 50;
-      
-      // Get the base rate for the first location
-      const primaryLocation = Array.isArray(location) ? location[0] : location;
-      let baseRate = baseRates[primaryLocation] || { min: 5, max: 10 };
-      
-      // Apply brand stage and objective factors
-      const brandFactor = brandStageFactors[brandStage] || { minFactor: 1, maxFactor: 1 };
-      const objectiveFactor = objectiveFactors[objective] || { minFactor: 1, maxFactor: 1 };
-      
-      // Calculate daily rates after applying factors and convert to actual value (INR per cm²)
-      const dailyMin = baseRate.min * brandFactor.minFactor * objectiveFactor.minFactor;
-      const dailyMax = baseRate.max * brandFactor.maxFactor * objectiveFactor.maxFactor;
-      
-      // Calculate daily rates for standard ad size
-      const dailyRateMin = dailyMin * standardAdSize;
-      const dailyRateMax = dailyMax * standardAdSize;
-      
-      // Calculate rates based on duration (assuming 7 days per week)
-      const daysInCampaign = weeks * 7;
-      const totalMin = Math.round(dailyRateMin * daysInCampaign);
-      const totalMax = Math.round(dailyRateMax * daysInCampaign);
-
-      // Generate location details
-      const locationDetails = Object.entries(baseRates).map(([loc, rates]) => {
-        const locMin = rates.min * brandFactor.minFactor * objectiveFactor.minFactor * standardAdSize;
-        const locMax = rates.max * brandFactor.maxFactor * objectiveFactor.maxFactor * standardAdSize;
-        return {
-          location: loc,
-          min: Math.round(locMin),
-          max: Math.round(locMax),
-          ratePerCm: {
-            min: rates.min * brandFactor.minFactor * objectiveFactor.minFactor,
-            max: rates.max * brandFactor.maxFactor * objectiveFactor.maxFactor
-          }
-        };
-      });
-
-      return {
-        dailyMin: Math.round(dailyRateMin),
-        dailyMax: Math.round(dailyRateMax),
-        weeklyMin: Math.round(dailyRateMin * 7),
-        weeklyMax: Math.round(dailyRateMax * 7),
-        totalMin,
-        totalMax,
-        description: `₹${totalMin.toLocaleString('en-IN')} - ₹${totalMax.toLocaleString('en-IN')} for ${weeks} week${weeks > 1 ? 's' : ''} (${standardAdSize}cm² ad)`,
-        locationDetails
-      };
-    }
-  },
-  ooh: {
-    campaignFocus: 'Fixed Location Dominance',
-    weeklyBudget: { min: 10000, max: 125000 },
-    coverage: 'Weekly rental cost for premium outdoor advertising locations including hoardings, billboards, and other OOH media. Rates vary by city, location prominence, and display size.',
-    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective) {
-      // Base weekly rates per location (in INR)
-      const baseRates: Record<Location, { min: number; max: number }> = {
-        mumbai: { min: 25000, max: 125000 },
-        delhi: { min: 20000, max: 87500 },
-        bangalore: { min: 17500, max: 62500 },
-        hyderabad: { min: 15000, max: 50000 },
-        chennai: { min: 15000, max: 55000 },
-        kolkata: { min: 14000, max: 45000 },
-        pune: { min: 14000, max: 45000 },
-        ahmedabad: { min: 10000, max: 25000 },
-        other: { min: 8000, max: 20000 }
-      };
-      
-      // Weekly audience estimates per location (in millions)
-      const audienceRates: Record<Location, { min: number; max: number }> = {
-        mumbai: { min: 15000000, max: 18000000 },
-        delhi: { min: 18000000, max: 22000000 },
-        bangalore: { min: 12000000, max: 15000000 },
-        hyderabad: { min: 8000000, max: 10000000 },
-        chennai: { min: 7000000, max: 9000000 },
-        kolkata: { min: 7000000, max: 9000000 },
-        pune: { min: 6000000, max: 8000000 },
-        ahmedabad: { min: 5000000, max: 7000000 },
-        other: { min: 1000000, max: 5000000 }
-      };
-
-      // Brand stage factors
-      const brandStageFactors: Record<BrandStage, { minFactor: number; maxFactor: number }> = {
-        'Startup': { minFactor: 0.95, maxFactor: 1.0 },
-        'Growing': { minFactor: 1.0, maxFactor: 1.05 },
-        'Established': { minFactor: 1.05, maxFactor: 1.1 },
-        'Enterprise': { minFactor: 1.1, maxFactor: 1.15 }
-      };
-
-      // Campaign objective factors
-      const objectiveFactors: Record<CampaignObjective, { minFactor: number; maxFactor: number }> = {
-        'Brand Awareness': { minFactor: 1.0, maxFactor: 1.05 },
-        'Sales': { minFactor: 1.05, maxFactor: 1.1 },
-        'Engagement': { minFactor: 0.98, maxFactor: 1.03 },
-        'Traffic': { minFactor: 0.95, maxFactor: 1.0 }
-      };
-
-      // Calculate base rate adjustments
-      const stageFactors = brandStageFactors[brandStage] || { minFactor: 1.0, maxFactor: 1.0 };
-      const objFactors = objectiveFactors[objective] || { minFactor: 1.0, maxFactor: 1.0 };
-
-      // Handle single location or multiple locations
-      const locations = Array.isArray(location) ? location : [location];
-      
-      // Calculate total min/max rates across all selected locations
-      let totalMin = 0;
-      let totalMax = 0;
-      
-      locations.forEach(loc => {
-        const rates = baseRates[loc] || baseRates.other;
-        totalMin += rates.min;
-        totalMax += rates.max;
-      });
-      
-      // If no locations selected, use 'other' as default
-      const effectiveMin = locations.length > 0 ? totalMin : baseRates.other.min;
-      const effectiveMax = locations.length > 0 ? totalMax : baseRates.other.max;
-
-      // Apply brand stage and objective factors
-      const minRate = Math.round((effectiveMin * stageFactors.minFactor * objFactors.minFactor));
-      const maxRate = Math.round((effectiveMax * stageFactors.maxFactor * objFactors.maxFactor));
-
-      // Calculate total audience across all selected locations
-      let totalAudienceMin = 0;
-      let totalAudienceMax = 0;
-      
-      locations.forEach(loc => {
-        const audience = audienceRates[loc] || audienceRates.other;
-        totalAudienceMin += audience.min;
-        totalAudienceMax += audience.max;
-      });
-      
-      // If no locations selected, use 'other' as default
-      const effectiveAudienceMin = locations.length > 0 ? totalAudienceMin : audienceRates.other.min;
-      const effectiveAudienceMax = locations.length > 0 ? totalAudienceMax : audienceRates.other.max;
-      
-      // Calculate weekly budget range
-      return {
-        min: minRate,
-        max: maxRate,
-        audience: {
-          min: effectiveAudienceMin,
-          max: effectiveAudienceMax
-        }
-      };
-    }
-  },
-  cinema: {
-    campaignFocus: 'Premium Audience Engagement',
-    weeklyBudget: { min: 1000, max: 10000 },
-    coverage: 'Running ads in multiplexes across major cities, reaching a premium audience during movie screenings.',
-    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective) {
-      // Base rates per screen per week (in INR)
-      const baseRates: Record<Location, { min: number; max: number }> = {
-        mumbai: { min: 1500, max: 12000 },
-        delhi: { min: 1400, max: 11000 },
-        bangalore: { min: 1300, max: 10500 },
-        hyderabad: { min: 1200, max: 9500 },
-        chennai: { min: 1200, max: 9500 },
-        kolkata: { min: 1100, max: 9000 },
-        pune: { min: 1000, max: 8500 },
-        ahmedabad: { min: 1000, max: 8500 },
-        other: { min: 1000, max: 8000 }
-      };
-
-      // Brand stage factors
-      const brandStageFactors: Record<BrandStage, number> = {
+      // Brand stage multipliers
+      const brandStageMultipliers: Record<BrandStage, number> = {
         'Startup': 0.9,
         'Growing': 1.0,
         'Established': 1.1,
         'Enterprise': 1.2
       };
-      
-      // Campaign objective factors
-      const objectiveFactors: Record<CampaignObjective, number> = {
+
+      // Campaign objective multipliers
+      const objectiveMultipliers: Record<CampaignObjective, number> = {
         'Brand Awareness': 1.0,
         'Sales': 1.1,
         'Engagement': 1.0,
         'Traffic': 1.0
       };
 
+      // Age group multipliers
+      const ageGroupMultipliers: Record<string, number> = {
+        '18-24': 1.1,
+        '25-34': 1.2,
+        '35-44': 1.0,
+        '45-54': 0.9,
+        '55+': 0.8,
+        'all': 1.0
+      };
+
+      const ageMultiplier = ageGroupMultipliers[ageGroup || 'all'] || 1.0;
+
       // Convert single location to array for consistent processing
       const locations = Array.isArray(location) ? location : [location];
-      
-      // Calculate rates for each location
+
+      // Calculate total rates across all selected locations
+      let totalDailyRate = 0;
+
+      locations.forEach(loc => {
+        const dailyRate = baseDailyRates[loc] || baseDailyRates.other;
+        totalDailyRate += dailyRate;
+      });
+
+      // If no locations selected, use 'other' as default
+      const effectiveDailyRate = locations.length > 0 ? totalDailyRate : baseDailyRates.other;
+
+      // Apply brand stage, objective, and age multipliers
+      const brandStageMultiplier = brandStageMultipliers[brandStage] || 1.0;
+      const objectiveMultiplier = objectiveMultipliers[objective] || 1.0;
+
+      const adjustedDailyRate = Math.round(effectiveDailyRate * brandStageMultiplier * objectiveMultiplier * ageMultiplier);
+
+      // Calculate weekly rate (7 days)
+      const weeklyRate = adjustedDailyRate * 7;
+
+      // Calculate total for the campaign duration (weeks)
+      const total = Math.round(weeklyRate * weeks);
+
+      // Calculate location details
       const locationDetails = locations.map(loc => {
-        const locRates = baseRates[loc] || baseRates.other;
-        const minRate = Math.round(locRates.min * brandStageFactors[brandStage] * objectiveFactors[objective]);
-        const maxRate = Math.round(locRates.max * brandStageFactors[brandStage] * objectiveFactors[objective]);
+        const locDailyRate = baseDailyRates[loc] || baseDailyRates.other;
+        const adjustedLocDailyRate = Math.round(locDailyRate * brandStageMultiplier * objectiveMultiplier * ageMultiplier);
+        const adjustedLocWeeklyRate = adjustedLocDailyRate * 7;
+
+        return {
+          name: loc,
+          min: adjustedLocWeeklyRate,
+          max: adjustedLocWeeklyRate,
+          description: `₹${adjustedLocWeeklyRate.toLocaleString('en-IN')} per week`
+        };
+      });
+
+      // Calculate weekly budget range
+      return {
+        min: total,
+        max: total,
+        description: `₹${total.toLocaleString('en-IN')} for ${weeks} week${weeks > 1 ? 's' : ''}`,
+        totalDescription: `₹${total.toLocaleString('en-IN')} total`,
+        locationDetails
+      };
+    }
+  },
+  ooh: {
+    campaignFocus: 'Fixed Location Dominance',
+    weeklyBudget: { min: 40000, max: 120000 },
+    coverage: 'Monthly rental cost for premium outdoor advertising locations including hoardings, billboards, and other OOH media. Rates vary by city, location prominence, and display size.',
+    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective, ageGroup?: string) {
+      // Base monthly rates per location (in INR)
+      const baseRates: Record<Location, number> = {
+        mumbai: 100000,
+        delhi: 120000,
+        bangalore: 100000,
+        hyderabad: 80000,
+        chennai: 72000,
+        kolkata: 72000,
+        pune: 60000,
+        ahmedabad: 60000,
+        other: 40000
+      };
+      
+      // Monthly impressions per location
+      const audienceRates: Record<Location, number> = {
+        mumbai: 1000000,    // 1.0M
+        delhi: 1200000,     // 1.2M
+        bangalore: 1000000, // 1.0M
+        hyderabad: 800000,  // 800K
+        chennai: 720000,    // 720K
+        kolkata: 720000,    // 720K
+        pune: 600000,       // 600K
+        ahmedabad: 600000,  // 600K
+        other: 400000       // 400K
+      };
+
+      // Brand stage multipliers
+      const brandStageMultipliers: Record<BrandStage, number> = {
+        'Startup': 1.0,
+        'Growing': 1.0,
+        'Established': 1.1,
+        'Enterprise': 1.2
+      };
+
+      // Campaign objective multipliers
+      const objectiveMultipliers: Record<CampaignObjective, number> = {
+        'Brand Awareness': 1.0,
+        'Sales': 1.2,
+        'Engagement': 1.0,
+        'Traffic': 1.0
+      };
+
+      // Age group multipliers
+      const ageGroupMultipliers: Record<string, number> = {
+        '18-24': 1.1,
+        '25-34': 1.2,
+        '35-44': 1.0,
+        '45-54': 0.9,
+        '55+': 0.8,
+        'all': 1.0
+      };
+
+      const ageMultiplier = ageGroupMultipliers[ageGroup || 'all'] || 1.0;
+
+      // Handle single location or multiple locations
+      const locations = Array.isArray(location) ? location : [location];
+      
+      // Calculate total rates across all selected locations
+      let totalRate = 0;
+      let totalAudience = 0;
+      
+      locations.forEach(loc => {
+        const rate = baseRates[loc] || baseRates.other;
+        const audience = audienceRates[loc] || audienceRates.other;
+        totalRate += rate;
+        totalAudience += audience;
+      });
+      
+      // If no locations selected, use 'other' as default
+      const effectiveRate = locations.length > 0 ? totalRate : baseRates.other;
+      const effectiveAudience = locations.length > 0 ? totalAudience : audienceRates.other;
+
+      // Apply brand stage, objective, and age multipliers
+      const brandStageMultiplier = brandStageMultipliers[brandStage] || 1.0;
+      const objectiveMultiplier = objectiveMultipliers[objective] || 1.0;
+      
+      const monthlyRate = Math.round(effectiveRate * brandStageMultiplier * objectiveMultiplier * ageMultiplier);
+      
+      // Calculate total for the campaign duration (months)
+      const total = Math.round(monthlyRate * weeks);
+
+      // Calculate CPM dynamically based on adjusted rate and audience data
+      // CPM = (Cost / Impressions) × 1,000
+      const cpm = effectiveAudience > 0 ? Math.round((monthlyRate / effectiveAudience) * 1000) : 100;
+
+      // Calculate impressions using the audience data
+      const monthlyImpressions = effectiveAudience;
+      const totalImpressions = monthlyImpressions * weeks;
+      
+      // Calculate location details
+      const locationDetails = locations.map(loc => {
+        const locRate = baseRates[loc] || baseRates.other;
+        const locAudience = audienceRates[loc] || audienceRates.other;
+        const adjustedRate = Math.round(locRate * brandStageMultiplier * objectiveMultiplier * ageMultiplier);
+        
+        // Calculate CPM for this specific location using adjusted rate
+        const locCpm = locAudience > 0 ? Math.round((adjustedRate / locAudience) * 1000) : 100;
+        const adjustedImpressions = locAudience;
         
         return {
           name: loc,
-          min: minRate,
-          max: maxRate,
-          description: `₹${minRate.toLocaleString('en-IN')} - ₹${maxRate.toLocaleString('en-IN')} per screen per week` 
+          min: adjustedRate,
+          max: adjustedRate,
+          description: `₹${adjustedRate.toLocaleString('en-IN')} per month`,
+          impressions: adjustedImpressions,
+          cpm: locCpm
         };
       });
       
-      // Calculate total min and max across all locations
-      const totalMin = locationDetails.reduce((sum, loc) => sum + loc.min, 0);
-      const totalMax = locationDetails.reduce((sum, loc) => sum + loc.max, 0);
-      
+      // Calculate monthly budget range
       return {
-        min: totalMin,
-        max: totalMax,
-        locationDetails,
-        description: `₹${totalMin.toLocaleString('en-IN')} - ₹${totalMax.toLocaleString('en-IN')} per screen per week`,
-        factors: {
-          brandStage: brandStageFactors[brandStage],
-          objective: objectiveFactors[objective]
-        }
+        min: total,
+        max: total,
+        audience: {
+          min: totalImpressions,
+          max: totalImpressions
+        },
+        cpm: cpm,
+        description: `₹${total.toLocaleString('en-IN')} for ${weeks} month${weeks > 1 ? 's' : ''}`,
+        totalDescription: `₹${total.toLocaleString('en-IN')} total`,
+        locationDetails
+      };
+    }
+  },
+  cinema: {
+    campaignFocus: 'Premium Audience Engagement',
+    weeklyBudget: { min: 12000, max: 21000 }, // Display purposes only - actual rates are monthly
+    coverage: 'Running ads in multiplexes across major cities, reaching a premium audience during movie screenings. Rates based on 72 plays per day per screen, provided as monthly rates.',
+    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective, ageGroup?: string) {
+      // Base monthly rates per screen (in INR) - 72 plays per day
+      const baseMonthlyRates: Record<Location, number> = {
+        mumbai: 21000,
+        delhi: 19000,
+        bangalore: 19500,
+        hyderabad: 19500,
+        chennai: 17000,
+        kolkata: 15000,
+        pune: 15500,
+        ahmedabad: 15700,
+        other: 12000
+      };
+
+      // Monthly impressions per location
+      const monthlyImpressions: Record<Location, number> = {
+        mumbai: 150000,
+        delhi: 150000,
+        bangalore: 130000,
+        hyderabad: 120000,
+        chennai: 110000,
+        kolkata: 100000,
+        pune: 90000,
+        ahmedabad: 90000,
+        other: 70000
+      };
+
+      // Brand stage multipliers
+      const brandStageMultipliers: Record<BrandStage, number> = {
+        'Startup': 0.9,
+        'Growing': 1.0,
+        'Established': 1.1,
+        'Enterprise': 1.2
+      };
+
+      // Campaign objective multipliers
+      const objectiveMultipliers: Record<CampaignObjective, number> = {
+        'Brand Awareness': 1.0,
+        'Sales': 1.1,
+        'Engagement': 1.0,
+        'Traffic': 1.0
+      };
+
+      // Age group multipliers
+      const ageGroupMultipliers: Record<string, number> = {
+        '18-24': 1.1,
+        '25-34': 1.2,
+        '35-44': 1.0,
+        '45-54': 0.9,
+        '55+': 0.8,
+        'all': 1.0
+      };
+
+      const ageMultiplier = ageGroupMultipliers[ageGroup || 'all'] || 1.0;
+
+      // Convert single location to array for consistent processing
+      const locations = Array.isArray(location) ? location : [location];
+
+      // Calculate total rates and impressions across all selected locations
+      let totalMonthlyRate = 0;
+      let totalMonthlyImpressions = 0;
+
+      locations.forEach(loc => {
+        const monthlyRate = baseMonthlyRates[loc] || baseMonthlyRates.other;
+        const impressions = monthlyImpressions[loc] || monthlyImpressions.other;
+        totalMonthlyRate += monthlyRate;
+        totalMonthlyImpressions += impressions;
+      });
+
+      // If no locations selected, use 'other' as default
+      const effectiveMonthlyRate = locations.length > 0 ? totalMonthlyRate : baseMonthlyRates.other;
+      const effectiveImpressions = locations.length > 0 ? totalMonthlyImpressions : monthlyImpressions.other;
+
+      // Apply brand stage, objective, and age multipliers
+      const brandStageMultiplier = brandStageMultipliers[brandStage] || 1.0;
+      const objectiveMultiplier = objectiveMultipliers[objective] || 1.0;
+
+      const adjustedMonthlyRate = Math.round(effectiveMonthlyRate * brandStageMultiplier * objectiveMultiplier * ageMultiplier);
+
+      // Calculate total for the campaign duration (months)
+      const total = Math.round(adjustedMonthlyRate * weeks);
+
+      // Calculate CPM dynamically based on adjusted rate and impressions data
+      // CPM = (Cost / Impressions) × 1,000
+      const cpm = effectiveImpressions > 0 ? Math.round((adjustedMonthlyRate / effectiveImpressions) * 1000) : 100;
+
+      // Calculate total impressions for the campaign duration
+      const totalImpressions = effectiveImpressions * weeks;
+
+      // Calculate location details
+      const locationDetails = locations.map(loc => {
+        const locMonthlyRate = baseMonthlyRates[loc] || baseMonthlyRates.other;
+        const locImpressions = monthlyImpressions[loc] || monthlyImpressions.other;
+        const adjustedLocMonthlyRate = Math.round(locMonthlyRate * brandStageMultiplier * objectiveMultiplier * ageMultiplier);
+
+        // Calculate CPM for this specific location using adjusted monthly rate
+        const locCpm = locImpressions > 0 ? Math.round((adjustedLocMonthlyRate / locImpressions) * 1000) : 100;
+
+        return {
+          name: loc,
+          min: adjustedLocMonthlyRate,
+          max: adjustedLocMonthlyRate,
+          description: `₹${adjustedLocMonthlyRate.toLocaleString('en-IN')} per month`,
+          impressions: locImpressions,
+          cpm: locCpm
+        };
+      });
+
+      // Calculate monthly budget range
+      return {
+        min: total,
+        max: total,
+        audience: {
+          min: totalImpressions,
+          max: totalImpressions
+        },
+        cpm: cpm,
+        description: `₹${total.toLocaleString('en-IN')} for ${weeks} month${weeks > 1 ? 's' : ''}`,
+        totalDescription: `₹${total.toLocaleString('en-IN')} total`,
+        locationDetails
       };
     }
   },
   airport: {
     campaignFocus: 'Affluent Travelers',
-    weeklyBudget: { min: 500000, max: 1500000 },
+    weeklyBudget: { min: 800000, max: 1000000 },
     coverage: 'Premium advertising space in airports targeting business and leisure travelers with high purchasing power.',
-    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective) {
+    getBudgetRange: function(weeks: number, location: Location | Location[], brandStage: BrandStage, objective: CampaignObjective, ageGroup?: string) {
       // Airport uses single location - take the first one if array provided
       const primaryLocation = Array.isArray(location) ? location[0] : location;
-      // Base weekly min and max (in INR) for a single location
-      const baseMin = 500000;
-      const baseMax = 800000;
-
-      // Location factors
-      const locationFactors: Record<Location, { factor: number; min: number; max: number }> = {
-        mumbai:    { factor: 1.4, min: 1.4, max: 1.4 },
-        delhi:     { factor: 1.4, min: 1.4, max: 1.4 },
-        bangalore: { factor: 1.3, min: 1.3, max: 1.3 },
-        hyderabad: { factor: 1.2, min: 1.2, max: 1.2 },
-        chennai:   { factor: 1.2, min: 1.2, max: 1.2 },
-        kolkata:   { factor: 1.2, min: 1.2, max: 1.2 },
-        pune:      { factor: 1.1, min: 1.1, max: 1.1 },
-        ahmedabad: { factor: 1.1, min: 1.1, max: 1.1 },
-        other:     { factor: 1.0, min: 1.0, max: 1.0 }
+      
+      // Location-wise monthly rates (in INR) - 8-10 lakh per month range
+      
+      const locationRates: Record<Location, { min: number }> = {
+        mumbai:    { min: 1000000 }, // 10 lakh per month
+        delhi:     { min: 1000000 }, // 10 lakh per month
+        bangalore: { min: 1000000 }, // 10 lakh per month
+        hyderabad: { min: 900000 },  // 9 lakh per month
+        chennai:   { min: 900000 },  // 9 lakh per month
+        kolkata:   { min: 800000 },  // 8 lakh per month
+        pune:      { min: 800000 },  // 8 lakh per month
+        ahmedabad: { min: 800000 },  // 8 lakh per month
+        other:     { min: 800000 }   // 8 lakh per month
       };
 
-      const locData = locationFactors[primaryLocation] || locationFactors.other;
-      const locMin = baseMin * locData.min;
-      const locMax = baseMax * locData.max;
+      // Estimated reach per location for 1 month (in number of people)
+      const locationReach: Record<Location, { reach: number }> = {
+        mumbai:    { reach: 3700000 },    // 3.7M
+        delhi:     { reach: 5200000 },    // 5.2M
+        bangalore: { reach: 3000000 },    // 3.0M
+        hyderabad: { reach: 1900000 },    // 1.9M
+        chennai:   { reach: 1400000 },    // 1.4M
+        kolkata:   { reach: 1300000 },    // 1.3M
+        pune:      { reach: 650000 },     // 0.65M
+        ahmedabad: { reach: 850000 },     // 0.85M
+        other:     { reach: 8900000 }     // 8.9M
+      };
 
-      // Brand stage factors
-      const brandStageFactors: Record<BrandStage, number> = {
+      const locRate = locationRates[primaryLocation] || locationRates.other;
+      const locMin = locRate.min;
+      const locReach = locationReach[primaryLocation] || locationReach.other;
+
+      // Brand stage multipliers
+      const brandStageMultipliers: Record<BrandStage, number> = {
         'Startup': 1.0,
         'Growing': 1.1,
         'Established': 1.2,
         'Enterprise': 1.3
       };
 
-      // Campaign objective factors
-      const objectiveFactors: Record<CampaignObjective, number> = {
+      // Campaign objective multipliers
+      const objectiveMultipliers: Record<CampaignObjective, number> = {
         'Brand Awareness': 1.2,
         'Sales': 1.3,
         'Engagement': 1.0,
         'Traffic': 1.0
       };
 
-      // Apply brand stage and objective factors
-      const brandStageFactor = brandStageFactors[brandStage] || 1.0;
-      const objectiveFactor = objectiveFactors[objective] || 1.0;
+      // Age group multipliers
+      const ageGroupMultipliers: Record<string, number> = {
+        '18-24': 1.1,
+        '25-34': 1.2,
+        '35-44': 1.0,
+        '45-54': 0.9,
+        '55+': 0.8,
+        'all': 1.0
+      };
+
+      const ageMultiplier = ageGroupMultipliers[ageGroup || 'all'] || 1.0;
+
+      // Apply brand stage, objective, and age multipliers
+      const brandStageMultiplier = brandStageMultipliers[brandStage] || 1.0;
+      const objectiveMultiplier = objectiveMultipliers[objective] || 1.0;
       
-      // Apply factors to get final min/max
-      let finalMin = locMin * brandStageFactor * objectiveFactor;
-      let finalMax = locMax * brandStageFactor * objectiveFactor;
+      // Apply multipliers to get final rate
+      let finalRate = locMin * brandStageMultiplier * objectiveMultiplier * ageMultiplier;
       
-      // For airport, duration is in months, so convert to weeks for calculation
-      const weeksForCalculation = weeks * 4.33;
-      
-      // Calculate total for the campaign duration
-      const totalMin = Math.round(finalMin * weeksForCalculation);
-      const totalMax = Math.round(finalMax * weeksForCalculation);
+      // For airport, duration is in months, so calculate total for the campaign duration
+      const total = Math.round(finalRate * weeks);
 
       return {
-        min: totalMin,
-        max: totalMax,
-        description: `₹${formatNumber(totalMin)} - ₹${formatNumber(totalMax)} for ${weeks} month${weeks > 1 ? 's' : ''}`,
-        locationFactor: locData.factor,
-        brandStageFactor,
-        objectiveFactor
+        min: total,
+        max: total,
+        description: `₹${formatNumber(total)} for ${weeks} month${weeks > 1 ? 's' : ''}`,
+        locationRate: locRate,
+        brandStageMultiplier,
+        objectiveMultiplier
       };
     }
   }
@@ -611,7 +784,7 @@ const mediaTypes = [
   { id: 'radio' as MediaType, label: 'Radio', color: 'bg-green-500', weight: 25 },
   { id: 'print' as MediaType, label: 'Print', color: 'bg-amber-500', weight: 30 },
   { id: 'ooh' as MediaType, label: 'Out of Home', color: 'bg-red-500', weight: 25 },
-  { id: 'cinema' as MediaType, label: 'Cinema', color: 'bg-pink-500', weight: 20 },
+  { id: 'cinema' as MediaType, label: 'Cinema', color: 'bg-pink-500', weight: 30 },
   { id: 'airport' as MediaType, label: 'Airport', color: 'bg-indigo-500', weight: 10 }
 ];
 
@@ -665,24 +838,11 @@ const platformNotices: Record<MediaType, { title: string; content: string | stri
     title: "Note on DOOH Rates",
     content: "The DOOH rates provided are indicative and may vary based on factors such as location, screen size, visibility, duration, and market conditions. For precise budget planning and to get the most accurate rates, please consult with our DOOH media planning experts."
   },
-  cinema: {
-    title: "Cinema Advertising Notice",
-    content: [
-      "The rates shown are indicative and may vary based on several cinema-specific factors:",
-      "Screen Time: Prime time shows (evenings, weekends) may cost more than matinee shows",
-      "Theater Category: Premium theaters (IMAX, PVR Director's Cut, INOX Insignia) command higher rates than standard theaters",
-      "Theater Capacity: Rates vary based on the number of seats in the theater",
-      "Ad Duration: 15s, 30s, or 60s spots have different pricing",
-      "Ad Type: 2D, 3D, or premium formats (IMAX, 4DX) have varying rates",
-      "Campaign Duration: Longer campaigns may qualify for volume discounts",
-      "Location: Premium locations and multiplexes may charge higher rates",
-      "For a customized cinema advertising quote, please contact our media planning team."
-    ]
-  },
+
   print: {
     title: "Important Note",
     content: [
-      "The rates shown are indicative and may vary based on:",
+      "The rates shown are weekly rates and may vary based on:",
       "Ad type & format",
       "Category & placement",
       "Publisher & circulation",
@@ -706,15 +866,27 @@ const platformNotices: Record<MediaType, { title: string; content: string | stri
       "Seasonal demand and availability",
       "For exact rates and availability, please contact our expert team."
     ]
+  },
+  cinema: {
+    title: "Cinema Advertising Notice",
+    content: [
+      "The rates shown are monthly rates based on 72 plays per day per screen and may vary based on:",
+      "Theater location and type (multiplex vs single screen)",
+      "Screen size and placement within the theater",
+      "Movie release timing and footfall",
+      "Campaign duration and frequency",
+      "Seasonal demand and blockbuster releases",
+      "For exact rates and optimal screen selection, please consult our cinema advertising experts."
+    ]
   }
 };
 
 const mediaCosts = [
   {
     name: "Digital",
-    costRange: "₹2,500 - ₹12,500/week",
+    costRange: "₹5,000 - ₹10,000/week",
     bestUse: "Precise targeting, measurable results, lead generation",
-    minBudget: "₹10,000",
+    minBudget: "₹5,000",
     icon: TrendingUp
   },
   {
@@ -726,37 +898,37 @@ const mediaCosts = [
   },
   {
     name: "Radio",
-    costRange: "₹8,000 - ₹40,000/week",
+    costRange: "₹1,00,000 - ₹3,00,000/week",
     bestUse: "Local markets, cost-effective frequency, jingle campaigns",
-    minBudget: "₹25,000",
+    minBudget: "₹1,00,000",
     icon: DollarSign
   },
   {
     name: "Print",
-    costRange: "₹80,000 - ₹3,00,000/week",
+    costRange: "₹14,000 - ₹21,000/week",
     bestUse: "Specific demographics, credibility, local markets",
-    minBudget: "₹50,000",
+    minBudget: "₹14,000",
     icon: BookOpen
   },
   {
     name: "Out of Home",
-    costRange: "₹10,000 - ₹1,25,000/week",
+    costRange: "₹40,000 - ₹1,20,000/month",
     bestUse: "High-traffic locations, 24/7 visibility, geographic targeting",
     minBudget: "₹40,000",
     icon: BarChart3
   },
   {
     name: "Cinema",
-    costRange: "₹1,000 - ₹10,000/screen/week",
+    costRange: "₹12,000 - ₹21,000/screen/month",
     bestUse: "Premium audience, immersive experience, youth targeting",
-    minBudget: "₹15,000",
+    minBudget: "₹12,000",
     icon: Sparkles
   },
   {
     name: "Airport",
-    costRange: "₹5,00,000 - ₹15,00,000/month",
+    costRange: "₹8,00,000 - ₹10,00,000/month",
     bestUse: "Affluent travelers, business professionals, long dwell time",
-    minBudget: "₹5,00,000",
+    minBudget: "₹8,00,000",
     icon: Zap
   }
 ];
@@ -828,20 +1000,37 @@ export function BudgetEstimator() {
     objective: "Brand Awareness" as CampaignObjective,
     targetReach: 5000000,
     
-    // Print-specific duration
-    printDurationType: "Single Day" as "Single Day" | "Weekly" | "Monthly",
-    printDays: 1,
-    printFrequency: 1,
-    printDayOfMonth: 1
+    // Demographics
+    ageGroup: "all" as string
   });
 
   const [showResults, setShowResults] = useState(false);
   const [errors, setErrors] = useState({
     mediaTypes: "",
-    contact: "",
-    phone: ""
+    contact: ""
   });
   const [isCalculating, setIsCalculating] = useState(false);
+
+  // Calculate budget ranges for each media type
+  const budgetRanges = useMemo(() => {
+    const locationKeys = formData.locations.map(loc => cityToConfigKey[loc] || "other") as Location[];
+    const primaryLocation = locationKeys[0] || "other";
+
+    return formData.mediaTypes.map(mediaType => {
+      const mediaData = MEDIA_BUDGET_DATA[mediaType as keyof typeof MEDIA_BUDGET_DATA];
+      if (mediaData?.getBudgetRange) {
+        // Pass ageGroup for all media types
+        return mediaData.getBudgetRange(
+          formData.duration,
+          locationKeys,
+          formData.brandStage,
+          formData.objective,
+          formData.ageGroup
+        );
+      }
+      return null;
+    });
+  }, [formData.mediaTypes, formData.locations, formData.duration, formData.brandStage, formData.objective, formData.ageGroup]);
 
   // Calculate budget allocation based on media weights
   const budgetAllocation = useMemo(() => {
@@ -851,7 +1040,7 @@ export function BudgetEstimator() {
       radio: 25,
       print: 30,
       ooh: 25,
-      cinema: 20,
+      cinema: 30,
       airport: 10
     };
 
@@ -864,30 +1053,69 @@ export function BudgetEstimator() {
     if (totalAllocation === 0) return [];
 
     // Calculate allocations based on selected media types
-    return formData.mediaTypes.map(mediaType => {
+    return formData.mediaTypes.map((mediaType, index) => {
       const allocation = (defaultAllocations[mediaType as keyof typeof defaultAllocations] || 0) / totalAllocation * 100;
       const suggestedSpend = formData.budget * (allocation / 100);
       const mediaData = MEDIA_BUDGET_DATA[mediaType as keyof typeof MEDIA_BUDGET_DATA];
+      
+      // Get the actual budget range for this media type (includes age multipliers)
+      const budgetRangeData = budgetRanges[index];
+      
+      // Use the actual budget range total if available, otherwise use suggested spend
+      const actualSpend = budgetRangeData && 'totalMin' in budgetRangeData 
+        ? budgetRangeData.totalMin 
+        : suggestedSpend;
+      
+      // Calculate estimated reach based on actual budget range or fallback to CPM calculation
+      let estimatedReach: number;
+      let cpm: number;
 
-      // Calculate estimated reach based on budget and CPM
-      const cpm = {
-        digital: 200,
-        tv: 300,
-        radio: 175,
-        print: 250,
-        ooh: 300,
-        cinema: 400,
-        airport: 500
-      }[mediaType] || 200;
+      if (mediaType === 'digital') {
+        // Digital campaigns always estimate 100,000 weekly impressions per location
+        const locationKeys = formData.locations.map(loc => cityToConfigKey[loc] || "other") as Location[];
+        estimatedReach = 100000 * Math.max(1, locationKeys.length);
 
-      const estimatedReach = Math.round((suggestedSpend / cpm) * 1000);
+        // Calculate CPM based on the actual spend and reach
+        cpm = Math.round(actualSpend / (estimatedReach / 1000));
+      } else if (budgetRangeData && 'audience' in budgetRangeData && 'cpm' in budgetRangeData) {
+        // Use pre-calculated CPM and audience data from budget range for OOH and Cinema
+        estimatedReach = (budgetRangeData.audience as { min: number; max: number }).max;
+        // Recalculate CPM based on actual spend for dynamic CPM
+        cpm = Math.round(actualSpend / (estimatedReach / 1000));
+      } else if (budgetRangeData && 'audience' in budgetRangeData) {
+        // Use audience data from budget range for OOH and Cinema (fallback for older data structure)
+        estimatedReach = (budgetRangeData.audience as { min: number; max: number }).max;
+        // Recalculate CPM based on actual spend for OOH and Cinema
+        cpm = Math.round(actualSpend / (estimatedReach / 1000));
+      } else {
+        // For other media types, use industry benchmarks but calculate reach dynamically
+        const cpmMap: Record<Exclude<MediaType, 'digital' | 'ooh' | 'cinema'>, number> = {
+          tv: 300,
+          radio: 175,
+          print: 150,
+          airport: 500
+        };
+
+        const baseCpm = cpmMap[mediaType as Exclude<MediaType, 'digital' | 'ooh' | 'cinema'>] || 200;
+
+        // Adjust CPM based on brand stage and objective for more dynamic calculation
+        const brandStageMultiplier = formData.brandStage === 'Startup' ? 1.2 :
+                                     formData.brandStage === 'Growing' ? 1.1 :
+                                     formData.brandStage === 'Established' ? 1.0 : 0.9;
+
+        const objectiveMultiplier = formData.objective === 'Sales' ? 1.2 :
+                                    formData.objective === 'Brand Awareness' ? 1.0 : 1.1;
+
+        cpm = Math.round(baseCpm * brandStageMultiplier * objectiveMultiplier);
+        estimatedReach = Math.round((actualSpend / cpm) * 1000);
+      }
       
       // Calculate ROI based on media type
       const roiMultipliers: Record<MediaType, number> = {
         digital: 2.5,
         tv: 2.0,
         radio: 1.8,
-        print: 1.5,
+        print: 1.3,
         ooh: 1.7,
         cinema: 2.2,
         airport: 2.5
@@ -899,41 +1127,34 @@ export function BudgetEstimator() {
         estimatedReach,
         costPerThousand: cpm,
         roi: roiMultipliers[mediaType as keyof typeof roiMultipliers] || 1.5,
-        suggestedSpend,
+        suggestedSpend: actualSpend,
         weeklyBudget: mediaData?.weeklyBudget,
         campaignFocus: mediaData?.campaignFocus,
         coverage: mediaData?.coverage
       };
     });
-  }, [formData.budget, formData.mediaTypes]);
-
-  // Calculate budget ranges for each media type
-  const budgetRanges = useMemo(() => {
-    const locationKeys = formData.locations.map(loc => cityToConfigKey[loc] || "other") as Location[];
-    const primaryLocation = locationKeys[0] || "other";
-
-    return formData.mediaTypes.map(mediaType => {
-      const mediaData = MEDIA_BUDGET_DATA[mediaType as keyof typeof MEDIA_BUDGET_DATA];
-      if (mediaData?.getBudgetRange) {
-        // All media types now accept Location | Location[]
-        return mediaData.getBudgetRange(
-          formData.duration,
-          locationKeys,
-          formData.brandStage,
-          formData.objective
-        );
-      }
-      return null;
-    });
-  }, [formData.mediaTypes, formData.locations, formData.duration, formData.brandStage, formData.objective]);
+  }, [formData.budget, formData.mediaTypes, formData.locations, formData.ageGroup, formData.brandStage, formData.objective, formData.duration, budgetRanges]);
 
   const handleMediaTypeChange = (media: MediaType, checked: boolean) => {
-    setFormData(prev => ({
-      ...prev,
-      mediaTypes: checked 
+    setFormData(prev => {
+      const newMediaTypes = checked 
         ? [...prev.mediaTypes, media]
-        : prev.mediaTypes.filter(type => type !== media)
-    }));
+        : prev.mediaTypes.filter(type => type !== media);
+      
+      // Auto-set duration to 1 month when airport, OOH, or cinema is selected
+      if ((media === 'airport' || media === 'ooh' || media === 'cinema') && checked) {
+        return {
+          ...prev,
+          mediaTypes: newMediaTypes,
+          duration: 1
+        };
+      }
+      
+      return {
+        ...prev,
+        mediaTypes: newMediaTypes
+      };
+    });
   };
 
   const handleLocationChange = (location: string, checked: boolean) => {
@@ -951,8 +1172,7 @@ export function BudgetEstimator() {
     // Validation
     const newErrors = {
       mediaTypes: "",
-      contact: "",
-      phone: ""
+      contact: ""
     };
     
     if (formData.mediaTypes.length === 0) {
@@ -963,13 +1183,9 @@ export function BudgetEstimator() {
       newErrors.contact = "Please fill in all required contact fields";
     }
     
-    if (formData.phone && formData.phone.length !== 10) {
-      newErrors.phone = "Please enter a valid 10-digit mobile number";
-    }
-    
     setErrors(newErrors);
     
-    if (newErrors.mediaTypes || newErrors.contact || newErrors.phone) {
+    if (newErrors.mediaTypes || newErrors.contact) {
       return;
     }
     
@@ -1138,9 +1354,6 @@ export function BudgetEstimator() {
                 {errors.contact && (
                   <p className="text-sm text-red-500">{errors.contact}</p>
                 )}
-                {errors.phone && (
-                  <p className="text-sm text-red-500">{errors.phone}</p>
-                )}
 
                 <Separator />
 
@@ -1189,99 +1402,22 @@ export function BudgetEstimator() {
                 <div>
                   <div className="flex justify-between mb-2">
                     <Label>
-                      Duration: {formData.duration} {formData.mediaTypes.includes('airport') ? 'month' + (formData.duration > 1 ? 's' : '') : 'week' + (formData.duration > 1 ? 's' : '')}
+                      Duration: {formData.duration} {formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? 'month' + (formData.duration > 1 ? 's' : '') : 'week' + (formData.duration > 1 ? 's' : '')}
                     </Label>
                   </div>
                   <Slider
                     min={1}
-                    max={formData.mediaTypes.includes('airport') ? 36 : 12}
+                    max={formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? 36 : 12}
                     step={1}
                     value={[formData.duration]}
                     onValueChange={([value]) => setFormData({ ...formData, duration: value })}
                     className="w-full"
                   />
                   <div className="flex justify-between text-sm text-muted-foreground mt-2">
-                    <span>{formData.mediaTypes.includes('airport') ? '1 month' : '1 week'}</span>
-                    <span>{formData.mediaTypes.includes('airport') ? '36 months' : '12 weeks'}</span>
+                    <span>{formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? '1 month' : '1 week'}</span>
+                    <span>{formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? '36 months' : '12 weeks'}</span>
                   </div>
                 </div>
-
-                {/* Print-specific Duration Controls */}
-                {formData.mediaTypes.includes('print') && (
-                  <div className="space-y-4 p-4 bg-muted/30 rounded-lg">
-                    <h4 className="font-semibold">Print Campaign Duration</h4>
-                    
-                    <div>
-                      <Label>Duration Type</Label>
-                      <Select
-                        value={formData.printDurationType}
-                        onValueChange={(value) => setFormData({ ...formData, printDurationType: value as "Single Day" | "Weekly" | "Monthly" })}
-                      >
-                        <SelectTrigger className="mt-2">
-                          <SelectValue placeholder="Select duration type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Single Day">Single Day</SelectItem>
-                          <SelectItem value="Weekly">Weekly</SelectItem>
-                          <SelectItem value="Monthly">Monthly</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    {formData.printDurationType === "Single Day" && (
-                      <div>
-                        <Label>Number of Days (1-6)</Label>
-                        <Input
-                          type="number"
-                          min={1}
-                          max={6}
-                          value={formData.printDays}
-                          onChange={(e) => setFormData({ ...formData, printDays: Math.min(6, Math.max(1, Number(e.target.value))) })}
-                          className="mt-2"
-                        />
-                      </div>
-                    )}
-
-                    {formData.printDurationType === "Weekly" && (
-                      <div>
-                        <Label>Frequency (in weeks)</Label>
-                        <Input
-                          type="number"
-                          min={1}
-                          value={formData.printFrequency}
-                          onChange={(e) => setFormData({ ...formData, printFrequency: Math.max(1, Number(e.target.value)) })}
-                          className="mt-2"
-                        />
-                      </div>
-                    )}
-
-                    {formData.printDurationType === "Monthly" && (
-                      <div className="space-y-4">
-                        <div>
-                          <Label>Frequency (in months)</Label>
-                          <Input
-                            type="number"
-                            min={1}
-                            value={formData.printFrequency}
-                            onChange={(e) => setFormData({ ...formData, printFrequency: Math.max(1, Number(e.target.value)) })}
-                            className="mt-2"
-                          />
-                        </div>
-                        <div>
-                          <Label>Select Days (1-30)</Label>
-                          <Input
-                            type="number"
-                            min={1}
-                            max={30}
-                            value={formData.printDayOfMonth}
-                            onChange={(e) => setFormData({ ...formData, printDayOfMonth: Math.min(30, Math.max(1, Number(e.target.value))) })}
-                            className="mt-2"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
 
                 {/* Locations */}
                 <div>
@@ -1342,6 +1478,33 @@ export function BudgetEstimator() {
                   </Select>
                 </div>
 
+                {/* Demographics */}
+                {formData.mediaTypes.length > 0 && (
+                  <div className="space-y-4 p-4 bg-muted/30 rounded-lg">
+                    <h4 className="font-semibold">Target Demographics</h4>
+                    
+                    <div>
+                      <Label>Age Group</Label>
+                      <Select
+                        value={formData.ageGroup}
+                        onValueChange={(value) => setFormData({ ...formData, ageGroup: value })}
+                      >
+                        <SelectTrigger className="mt-2">
+                          <SelectValue placeholder="Select age group" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Ages</SelectItem>
+                          <SelectItem value="18-24">18-24</SelectItem>
+                          <SelectItem value="25-34">25-34</SelectItem>
+                          <SelectItem value="35-44">35-44</SelectItem>
+                          <SelectItem value="45-54">45-54</SelectItem>
+                          <SelectItem value="55+">55+</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                )}
+
                 {/* Target Reach */}
                 <div>
                   <Label>Target Reach</Label>
@@ -1388,9 +1551,13 @@ export function BudgetEstimator() {
                       <div className="flex-1">
                         <div className="flex items-center space-x-3 mb-3">
                           <div className={`w-3 h-3 rounded-full ${
-                            item.media === 'tv' ? 'bg-blue-500' : 
-                            item.media === 'digital' ? 'bg-green-500' : 
-                            item.media === 'radio' ? 'bg-purple-500' : 'bg-gray-400'
+                            item.media === 'tv' ? 'bg-blue-500' :
+                            item.media === 'digital' ? 'bg-green-500' :
+                            item.media === 'radio' ? 'bg-purple-500' :
+                            item.media === 'ooh' ? 'bg-red-500' :
+                            item.media === 'print' ? 'bg-amber-500' :
+                            item.media === 'cinema' ? 'bg-pink-500' :
+                            item.media === 'airport' ? 'bg-indigo-500' : 'bg-gray-400'
                           }`}></div>
                           <h3 className="text-lg font-semibold text-foreground capitalize">{item.media}</h3>
                         </div>
@@ -1421,7 +1588,7 @@ export function BudgetEstimator() {
                             } else if (rangeData && 'totalDescription' in rangeData) {
                               return (
                                 <p className="text-lg font-semibold text-foreground">
-                                  {String(rangeData.totalDescription)}
+                                  {String((rangeData as { totalDescription: string }).totalDescription)}
                                 </p>
                               );
                             }
@@ -1436,11 +1603,11 @@ export function BudgetEstimator() {
                           <p className="text-xs text-blue-500 mt-1">{item.allocation}% of budget</p>
                         </div>
 
-                        {/* Estimated Reach */}
-                        <div className="bg-white border rounded-lg p-3 h-full">
-                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Estimated Reach</p>
-                          <p className="text-xl font-semibold text-foreground">{formatNumberSimple(item.estimatedReach)}</p>
-                          <p className="text-xs text-muted-foreground mt-1">Reach</p>
+                        {/* CPM */}
+                        <div className="bg-green-50 border border-green-100 rounded-lg p-3 h-full">
+                          <p className="text-xs font-medium text-green-700 uppercase tracking-wider mb-2">CPM</p>
+                          <p className="text-xl font-bold text-green-600">₹{formatNumberSimple(item.costPerThousand)}</p>
+                          <p className="text-xs text-green-500 mt-1">Cost per 1,000</p>
                         </div>
                       </div>
                     </div>

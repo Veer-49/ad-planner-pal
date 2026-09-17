@@ -36,28 +36,82 @@ const durations = [
 ];
 
 const CTV_RATE_DATA = {
-  base_cpm_rates: {
-    "YouTube": { base_cpm_inr: 400 },
-    "JioHotstar": { base_cpm_inr: 350 },
-    "Amazon Prime Video": { base_cpm_inr: 350 },
-    "MX Player": { base_cpm_inr: 300 },
-    "SonyLIV": { base_cpm_inr: 300 },
-    "Zee5": { base_cpm_inr: 350 }
+  // Specific platform rates by city (in INR)
+  platform_rates: {
+    "Mumbai": {
+      "YouTube": 150,
+      "JioHotstar": 350,
+      "Amazon Prime Video": 400,
+      "MX Player": 300,
+      "SonyLIV": 350,
+      "Zee5": 300
+    },
+    "Delhi": {
+      "YouTube": 150,
+      "JioHotstar": 350,
+      "Amazon Prime Video": 400,
+      "MX Player": 300,
+      "SonyLIV": 350,
+      "Zee5": 300
+    },
+    "Bangalore": {
+      "YouTube": 140,
+      "JioHotstar": 325,
+      "Amazon Prime Video": 375,
+      "MX Player": 275,
+      "SonyLIV": 325,
+      "Zee5": 275
+    },
+    "Kolkata": {
+      "YouTube": 120,
+      "JioHotstar": 275,
+      "Amazon Prime Video": 325,
+      "MX Player": 225,
+      "SonyLIV": 275,
+      "Zee5": 225
+    },
+    "Chennai": {
+      "YouTube": 125,
+      "JioHotstar": 300,
+      "Amazon Prime Video": 350,
+      "MX Player": 250,
+      "SonyLIV": 300,
+      "Zee5": 250
+    },
+    "Hyderabad": {
+      "YouTube": 125,
+      "JioHotstar": 300,
+      "Amazon Prime Video": 350,
+      "MX Player": 250,
+      "SonyLIV": 300,
+      "Zee5": 250
+    },
+    "Ahmedabad": {
+      "YouTube": 115,
+      "JioHotstar": 250,
+      "Amazon Prime Video": 300,
+      "MX Player": 200,
+      "SonyLIV": 250,
+      "Zee5": 200
+    },
+    "Surat": {
+      "YouTube": 110,
+      "JioHotstar": 225,
+      "Amazon Prime Video": 275,
+      "MX Player": 180,
+      "SonyLIV": 225,
+      "Zee5": 180
+    },
+    "Pune": {
+      "YouTube": 115,
+      "JioHotstar": 250,
+      "Amazon Prime Video": 300,
+      "MX Player": 200,
+      "SonyLIV": 250,
+      "Zee5": 200
+    }
   },
-  
-  location_multipliers: {
-    "mumbai": { cpm_factor: 1.30 },
-    "delhi": { cpm_factor: 1.28 },
-    "kolkata": { cpm_factor: 1.25 },
-    "chennai": { cpm_factor: 1.22 },
-    "bangalore": { cpm_factor: 1.22 },
-    "hyderabad": { cpm_factor: 1.20 },
-    "ahmedabad": { cpm_factor: 1.18 },
-    "pune": { cpm_factor: 1.15 },
-    "surat": { cpm_factor: 1.12 },
-    "other_locations": { cpm_factor: 1.0 }
-  },
-  
+
   objective_multipliers: {
     "brand-awareness": { cpm_factor: 1.0 },
     "reach": { cpm_factor: 1.05 },
@@ -68,7 +122,7 @@ const CTV_RATE_DATA = {
     "video-views": { cpm_factor: 1.1 },
     "engagement": { cpm_factor: 1.15 }
   },
-  
+
   audience_age_multipliers: {
     "18-24": { cpm_factor: 0.85 },
     "25-34": { cpm_factor: 1.10 },
@@ -76,7 +130,7 @@ const CTV_RATE_DATA = {
     "45-54": { cpm_factor: 0.95 },
     "55+": { cpm_factor: 0.90 }
   },
-  
+
   audience_gender_multipliers: {
     "male": { cpm_factor: 1.10 },
     "female": { cpm_factor: 0.95 },
@@ -93,19 +147,20 @@ function calculateCTVEstimate(formData: any) {
       estimatedReach: 0,
       estimatedCPM: 0,
       platformBreakdown: [],
+      cityPlatformBreakdown: [],
       warning: "Please select at least one platform"
     };
   }
 
-  // Calculate location multiplier (average of selected cities)
-  let locationMultiplier = 1.0;
-  if (targetCities && targetCities.length > 0) {
-    const cityFactors = targetCities.map((city: string) => {
-      const cityKey = city.toLowerCase() as keyof typeof CTV_RATE_DATA.location_multipliers;
-      return CTV_RATE_DATA.location_multipliers[cityKey]?.cpm_factor || 
-             CTV_RATE_DATA.location_multipliers.other_locations.cpm_factor;
-    });
-    locationMultiplier = cityFactors.reduce((sum: number, factor: number) => sum + factor, 0) / cityFactors.length;
+  if (!targetCities || targetCities.length === 0) {
+    return {
+      estimatedImpressions: 0,
+      estimatedReach: 0,
+      estimatedCPM: 0,
+      platformBreakdown: [],
+      cityPlatformBreakdown: [],
+      warning: "Please select at least one city"
+    };
   }
 
   // Get objective multiplier
@@ -118,18 +173,69 @@ function calculateCTVEstimate(formData: any) {
   // Get gender multiplier
   const genderMultiplier = CTV_RATE_DATA.audience_gender_multipliers[gender.toLowerCase() as keyof typeof CTV_RATE_DATA.audience_gender_multipliers]?.cpm_factor || 1.0;
 
-  // Calculate for each platform
+  // Calculate detailed breakdown for each city-platform combination
+  const cityPlatformBreakdown: any[] = [];
+  
+  targetCities.forEach((city: string) => {
+    platforms.forEach((platform: string) => {
+      const cityRates = CTV_RATE_DATA.platform_rates[city as keyof typeof CTV_RATE_DATA.platform_rates];
+      if (cityRates && cityRates[platform as keyof typeof cityRates]) {
+        const baseRate = cityRates[platform as keyof typeof cityRates];
+        const finalCPM = Math.round(baseRate * objectiveMultiplier * ageMultiplier * genderMultiplier);
+        
+        // Budget distribution: equal share across all city-platform combinations
+        const totalCombinations = targetCities.length * platforms.length;
+        const combinationBudget = budget[0] / totalCombinations;
+        
+        // Calculate impressions for this specific city-platform combination
+        const combinationImpressions = Math.floor((combinationBudget / finalCPM) * 1000);
+        const combinationReach = Math.floor(combinationImpressions * 0.6);
+        
+        cityPlatformBreakdown.push({
+          city,
+          platform,
+          baseRate,
+          finalCPM,
+          combinationBudget,
+          combinationImpressions,
+          combinationReach,
+          multipliers: {
+            objective: objectiveMultiplier,
+            age: ageMultiplier,
+            gender: genderMultiplier
+          }
+        });
+      }
+    });
+  });
+
+  // Calculate for each platform across all selected cities
   const platformBreakdown = platforms.map((platform: string) => {
-    // Get base CPM
-    const baseCPM = CTV_RATE_DATA.base_cpm_rates[platform as keyof typeof CTV_RATE_DATA.base_cpm_rates]?.base_cpm_inr || 400;
+    let totalPlatformRate = 0;
+    let cityCount = 0;
+    const cityDetails: any[] = [];
 
-    // Calculate final CPM
-    const finalCPM = Math.round(baseCPM * locationMultiplier * objectiveMultiplier * ageMultiplier * genderMultiplier);
+    // Calculate average rate for this platform across all selected cities
+    targetCities.forEach((city: string) => {
+      const cityRates = CTV_RATE_DATA.platform_rates[city as keyof typeof CTV_RATE_DATA.platform_rates];
+      if (cityRates && cityRates[platform as keyof typeof cityRates]) {
+        const cityRate = cityRates[platform as keyof typeof cityRates];
+        totalPlatformRate += cityRate;
+        cityCount++;
+        cityDetails.push({ city, rate: cityRate });
+      }
+    });
 
-    // Calculate platform budget
+    // Use average rate across cities for reasonable CPM
+    const averageRate = cityCount > 0 ? totalPlatformRate / cityCount : 150;
+
+    // Calculate final CPM with multipliers
+    const finalCPM = Math.round(averageRate * objectiveMultiplier * ageMultiplier * genderMultiplier);
+
+    // Calculate platform budget (distributed equally across platforms)
     const platformBudget = budget[0] / platforms.length;
 
-    // Calculate platform impressions
+    // Calculate platform impressions based on budget and CPM
     const platformImpressions = Math.floor((platformBudget / finalCPM) * 1000);
 
     // Calculate platform reach (60% of impressions)
@@ -137,24 +243,29 @@ function calculateCTVEstimate(formData: any) {
 
     return {
       platform,
-      baseCPM,
+      baseRate: Math.round(averageRate),
       finalCPM,
       platformBudget,
       platformImpressions,
-      platformReach
+      platformReach,
+      cityDetails,
+      cityCount
     };
   });
 
-  // Aggregate results
-  const estimatedImpressions = platformBreakdown.reduce((sum: number, p: any) => sum + p.platformImpressions, 0);
-  const estimatedReach = platformBreakdown.reduce((sum: number, p: any) => sum + p.platformReach, 0);
-  const estimatedCPM = Math.round(platformBreakdown.reduce((sum: number, p: any) => sum + p.finalCPM, 0) / platformBreakdown.length);
+  // Aggregate results by summing all city-platform combinations
+  const estimatedImpressions = cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.combinationImpressions, 0);
+  const estimatedReach = cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.combinationReach, 0);
+  const estimatedCPM = Math.round(cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.finalCPM, 0) / cityPlatformBreakdown.length);
 
   return {
     estimatedImpressions,
     estimatedReach,
     estimatedCPM,
     platformBreakdown,
+    cityPlatformBreakdown,
+    totalCityMultiplier: targetCities.length,
+    totalPlatformMultiplier: platforms.length,
     warning: null
   };
 }
@@ -449,7 +560,7 @@ export function CTVPlanner() {
                       ))}
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
-                      Select one or more platforms for your campaign estimate. You can change this selection anytime.
+                      Select one or more platforms for your campaign estimate. Rates vary by city and platform.
                     </p>
                   </div>
 
@@ -580,25 +691,67 @@ export function CTVPlanner() {
                           <div className="text-2xl font-bold text-foreground mt-1">85-95%</div>
                         </div>
                       </div>
+
+                      <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
+                        <div className="text-sm font-medium text-primary mb-2">Campaign Scope Multipliers</div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted-foreground">Cities: {formData.targetCities.length} × Platforms: {formData.platforms.length}</span>
+                          <span className="text-foreground font-medium">Total Combinations: {formData.targetCities.length * formData.platforms.length}</span>
+                        </div>
+                      </div>
+
                       {estimate?.platformBreakdown && estimate.platformBreakdown.length > 0 && (
                         <div className="p-4 rounded-sm border border-border bg-card/40">
-                          <div className="text-sm text-primary font-medium mb-3">Platform Breakdown</div>
+                          <div className="text-sm text-primary font-medium mb-3">Platform Breakdown (Across {formData.targetCities.length} Cities)</div>
                           <div className="space-y-3">
                             {estimate.platformBreakdown.map((pb: any) => (
                               <div key={pb.platform} className="flex justify-between items-center text-sm">
                                 <span className="text-foreground font-medium">{pb.platform}</span>
                                 <div className="text-right">
-                                  <div className="text-muted-foreground">CPM: ₹{pb.finalCPM}</div>
-                                  <div className="text-muted-foreground">Impressions: {pb.platformImpressions.toLocaleString()}</div>
+                                  <div className="text-muted-foreground">Avg Rate: ₹{pb.baseRate} → Final CPM: ₹{pb.finalCPM}</div>
+                                  <div className="text-muted-foreground">Platform Budget: ₹{pb.platformBudget.toLocaleString()}</div>
+                                  <div className="text-muted-foreground">Platform Impressions: {pb.platformImpressions.toLocaleString()}</div>
+                                  <div className="text-xs text-primary">Reach: {pb.platformReach.toLocaleString()} (60% of impressions)</div>
                                 </div>
                               </div>
                             ))}
                           </div>
                         </div>
                       )}
-                      <div className="p-4 rounded-sm border border-border bg-muted/30">
-                        <p className="text-xs text-muted-foreground">
-                          <span className="font-medium text-foreground">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.
+
+                      {estimate?.cityPlatformBreakdown && estimate.cityPlatformBreakdown.length > 0 && (
+                        <div className="p-4 rounded-sm border border-border bg-card/40">
+                          <div className="text-sm text-primary font-medium mb-3">
+                            Detailed Estimates
+                          </div>
+                          <div className="space-y-4">
+                            {formData.targetCities.map((city: string) => (
+                              <div key={city} className="border-l-2 border-primary/20 pl-3">
+                                <div className="text-sm font-semibold text-foreground mb-2">{city}</div>
+                                <div className="space-y-2">
+                                  {estimate.cityPlatformBreakdown
+                                    .filter((cp: any) => cp.city === city)
+                                    .map((cp: any) => (
+                                      <div key={`${cp.city}-${cp.platform}`} className="flex justify-between items-center text-xs bg-muted/30 p-2 rounded">
+                                        <div>
+                                          <span className="text-foreground font-medium">{cp.platform}</span>
+                                          <span className="text-muted-foreground ml-2">Base: ₹{cp.baseRate} → Final: ₹{cp.finalCPM}</span>
+                                        </div>
+                                        <div className="text-right">
+                                          <div className="text-muted-foreground">Budget: ₹{cp.combinationBudget.toLocaleString()}</div>
+                                          <div className="text-foreground">{cp.combinationImpressions.toLocaleString()} impressions / {cp.combinationReach.toLocaleString()} reach</div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      <div className="p-4 rounded-sm border border-red-200 bg-red-50">
+                        <p className="text-xs text-red-800">
+                          <span className="font-medium text-red-900">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.
                         </p>
                       </div>
                       <a href="tel:9004001000" className="block">
