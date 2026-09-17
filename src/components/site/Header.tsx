@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Phone, Menu, X, Terminal, ArrowUpRight } from "lucide-react";
+import { Phone, Menu, X, ArrowUpRight, UserRound } from "lucide-react";
 import { useState } from "react";
 import { TOOLS } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
@@ -20,37 +20,37 @@ export function Header() {
   const currentTool = TOOLS.find(tool => tool.route === location.pathname || tool.route === location.pathname.replace(/\/$/, ""));
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-5">
-        <div className="flex flex-col shrink-0 group">
-          <a href="https://smartads.in/" className="mb-1">
-            <img src="/smartadslogo.webp" alt="SmartAds Logo" className="h-12 w-50" />
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 shadow-sm backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-3">
+        <div className="flex shrink-0 items-center gap-3">
+          <a href="https://smartads.in/">
+            <img src="/smartadslogo.webp" alt="SmartAds" className="h-12 w-auto" />
           </a>
-          <div className="mono-label text-muted-foreground">
+          <div className="hidden border-l border-border pl-3 text-xs font-semibold uppercase text-muted-foreground sm:block">
             {currentTool ? (
               <>
                 <a href="https://smartads.in/" className="hover:text-primary">SmartAds</a>
-                <span> · </span>
+                <span> / </span>
                 <Link to="/" className="hover:text-primary">Tools</Link>
-                <span> · </span>
+                <span> / </span>
                 <span className="text-foreground">{currentTool.name}</span>
               </>
             ) : (
               <>
                 <a href="https://smartads.in/" className="hover:text-primary">SmartAds</a>
-                <span> · </span>
+                <span> / </span>
                 <span className="text-foreground">Tools</span>
               </>
             )}
           </div>
         </div>
 
-        <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-foreground/85">
+        <nav className="hidden lg:flex items-center gap-1 text-xs font-semibold uppercase text-foreground/85">
           {PRIMARY_NAV.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="px-3 py-2 rounded-sm hover:bg-muted hover:text-primary transition-colors"
+              className="rounded-full px-3 py-2 hover:bg-secondary/60 hover:text-primary transition-colors"
             >
               {item.label}
             </a>
@@ -60,18 +60,18 @@ export function Header() {
             onMouseEnter={() => setToolsOpen(true)}
             onMouseLeave={() => setToolsOpen(false)}
           >
-            <button className="px-3 py-2 rounded-sm hover:bg-muted hover:text-primary transition-colors flex items-center gap-1.5">
+            <button className="flex items-center gap-1.5 rounded-full px-3 py-2 hover:bg-secondary/60 hover:text-primary transition-colors">
               Tools
               <span className="mono-label text-primary">{TOOLS.length.toString().padStart(2, "0")}</span>
             </button>
             {toolsOpen && (
               <div className="absolute left-0 top-full pt-3 w-[640px]">
-                <div className="rounded-sm border border-border bg-card/95 backdrop-blur p-2 shadow-2xl grid grid-cols-2 gap-1">
+                <div className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-card p-3 shadow-md">
                   {TOOLS.map((t, i) => (
                     <Link
                       key={t.slug}
                       to={t.route}
-                      className="flex items-start gap-3 rounded-sm p-2.5 hover:bg-muted group/item"
+                       className="group/item flex items-start gap-3 rounded-md p-2.5 hover:bg-secondary/50"
                     >
                       <span className="mono-label text-muted-foreground mt-1 w-6 shrink-0">
                         {(i + 1).toString().padStart(2, "0")}
@@ -95,19 +95,22 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2">
           <a
             href="tel:+919004001000"
-            className="hidden md:flex items-center gap-2 px-3 py-2 rounded-sm border border-border hover:border-primary hover:text-primary transition-colors text-sm"
+            className="hidden md:flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-primary hover:text-primary transition-colors"
           >
             <Phone className="h-3.5 w-3.5" />
-            <span className="font-mono text-xs tracking-tight">9004001000</span>
+            <span className="text-xs font-semibold">9004001000</span>
+          </a>
+          <a href="https://smartads.in/login" className="hidden items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary md:flex">
+            <UserRound className="h-3.5 w-3.5" /> Login
           </a>
           <ContactModal>
-            <button className="hidden sm:inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
+            <button className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-smartads-red-dark transition-colors">
               Get Quote
               <ArrowUpRight className="h-4 w-4" />
             </button>
           </ContactModal>
           <button
-            className="lg:hidden p-2 rounded-sm border border-border"
+            className="rounded-full border border-border p-2 lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Menu"
           >

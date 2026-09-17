@@ -41,8 +41,8 @@ export function ContactForm({ onSubmit, showTitle = true }: ContactFormProps) {
     <form className="space-y-6" onSubmit={handleSubmit}>
       {showTitle && (
         <>
-          <div className="mono-label text-primary mb-3">// custom_plan()</div>
-          <h2 className="font-display text-4xl md:text-6xl tracking-tight mb-4">
+          <div className="mb-3 text-xs font-bold uppercase text-primary">Plan with SmartAds</div>
+          <h2 className="mb-4 text-4xl font-bold md:text-5xl">
             Need a bespoke campaign plan?
           </h2>
           <p className="text-muted-foreground text-lg mb-8">
@@ -121,7 +121,7 @@ export function ContactForm({ onSubmit, showTitle = true }: ContactFormProps) {
       <div className="flex justify-center">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-smartads-red-dark hover:shadow-md transition-all"
         >
           Book consultation <ArrowUpRight className="h-4 w-4" />
         </button>

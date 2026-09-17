@@ -5,9 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 const BADGE_STYLES: Record<ToolBadge, string> = {
   New: "border-primary/60 text-primary",
   Popular: "border-foreground/40 text-foreground",
-  Featured: "border-accent/60 text-accent",
+  Featured: "border-primary/40 text-primary",
   Seasonal: "border-smartads-gold/60 text-smartads-gold",
-  Exclusive: "border-fuchsia-400/60 text-fuchsia-300",
+  Exclusive: "border-smartads-blue-dark/40 text-smartads-blue-dark",
 };
 
 export function ToolCard({ tool, index }: { tool: Tool; index?: number }) {
@@ -15,15 +15,15 @@ export function ToolCard({ tool, index }: { tool: Tool; index?: number }) {
   return (
     <Link
       to={tool.route}
-      className="group relative flex flex-col rounded-sm border border-border bg-card/60 p-6 transition-all hover:border-primary/60 hover:bg-card hover:-translate-y-0.5"
+      className="group relative flex flex-col rounded-lg border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+        className="pointer-events-none absolute inset-x-6 top-0 h-1 rounded-b-full bg-primary opacity-0 transition-opacity group-hover:opacity-100"
       />
       <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="grid place-items-center h-11 w-11 rounded-sm border border-border bg-background text-primary">
+          <div className="grid h-12 w-12 place-items-center rounded-lg bg-secondary text-smartads-blue-dark transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
             <Icon className="h-5 w-5" strokeWidth={1.75} />
           </div>
           {typeof index === "number" && (
@@ -49,7 +49,7 @@ export function ToolCard({ tool, index }: { tool: Tool; index?: number }) {
       </div>
       <p className="text-sm text-muted-foreground mt-4 flex-1 leading-relaxed">{tool.description}</p>
       <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-        <span className="mono-label text-primary group-hover:tracking-[0.28em] transition-all">Launch →</span>
+        <span className="text-sm font-semibold text-primary">Explore tool</span>
         <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
       </div>
     </Link>

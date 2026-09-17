@@ -14,30 +14,22 @@ interface Props {
 export function ToolPageShell({ name, category, description, icon: Icon, children }: Props) {
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="absolute inset-0 pointer-events-none" style={{
-          backgroundImage: "radial-gradient(600px 300px at 15% 20%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 60%)"
-        }} />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-24">
-          <div className="flex items-center gap-3 mb-5">
-            <span className="mono-label text-primary">{category}</span>
-            <span className="h-px w-10 bg-border" />
-            <span className="mono-label text-muted-foreground">planner · v1.0</span>
-          </div>
-          <div className="flex items-start gap-5">
-            <div className="grid place-items-center h-14 w-14 rounded-sm border border-primary/40 bg-primary/10 text-primary shrink-0">
+      <section className="border-b border-border bg-smartads-blue">
+        <div className="mx-auto max-w-7xl px-4 py-16 text-center md:py-20">
+          <div className="mb-5 text-xs font-bold uppercase text-smartads-blue-dark">{category} planning tool</div>
+          <div className="flex flex-col items-center gap-4">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-background text-primary shadow-sm">
               <Icon className="h-7 w-7" strokeWidth={1.75} />
             </div>
-            <h1 className="font-display text-5xl md:text-7xl tracking-tight text-foreground">{name}</h1>
+            <h1 className="text-4xl font-bold text-foreground md:text-6xl">{name}</h1>
           </div>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{description}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground/75">{description}</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16">
+      <section className="mx-auto max-w-7xl px-4 py-14 md:py-16">
         {children ?? (
-          <div className="rounded-sm border border-dashed border-border p-12 text-center bg-card/40">
+          <div className="rounded-lg border border-border bg-card p-12 text-center shadow-sm">
             <div className="mono-label text-primary mb-3">// status: in_development</div>
             <h2 className="text-xl font-semibold">Tool coming online</h2>
             <p className="mt-2 text-muted-foreground max-w-lg mx-auto">
@@ -45,7 +37,7 @@ export function ToolPageShell({ name, category, description, icon: Icon, childre
             </p>
             <a
               href="#contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-smartads-red-dark transition-colors"
             >
               Talk to an expert →
             </a>
