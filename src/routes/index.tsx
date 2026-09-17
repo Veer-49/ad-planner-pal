@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { ToolCard } from "@/components/site/ToolCard";
 import { ContactForm } from "@/components/site/ContactForm";
 import { ContactModal } from "@/components/site/ContactModal";
-import { TOOLS, MEDIA_TYPES, TOOL_TYPES } from "@/lib/tools";
+import { TOOLS } from "@/lib/tools";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/smartads-hero.jpg";
 
@@ -30,14 +30,12 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const [query, setQuery] = useState("");
-  const [media, setMedia] = useState("");
-  const [type, setType] = useState("");
+  const [selectedTool, setSelectedTool] = useState("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return TOOLS.filter((t) => {
-      if (media && t.category !== media) return false;
-      if (type && t.type !== type) return false;
+      if (selectedTool && t.name !== selectedTool) return false;
       if (!q) return true;
       return (
         t.name.toLowerCase().includes(q) ||
@@ -45,7 +43,7 @@ function HomePage() {
         t.category.toLowerCase().includes(q)
       );
     });
-  }, [query, media, type]);
+  }, [query, selectedTool]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -102,7 +100,7 @@ function HomePage() {
           </div>
 
           {/* Filters */}
-          <div className="grid gap-3 md:grid-cols-[1fr_auto_auto] mb-10">
+          <div className="grid gap-3 md:grid-cols-[1fr_auto] mb-10">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
@@ -114,20 +112,12 @@ function HomePage() {
               />
             </div>
             <select
-              value={media}
-              onChange={(e) => setMedia(e.target.value)}
+              value={selectedTool}
+              onChange={(e) => setSelectedTool(e.target.value)}
               className="rounded-md border border-border bg-card px-4 py-3 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
             >
-              <option value="">All channels</option>
-              {MEDIA_TYPES.map((m) => <option key={m}>{m}</option>)}
-            </select>
-            <select
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              className="rounded-md border border-border bg-card px-4 py-3 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-            >
-              <option value="">All types</option>
-              {TOOL_TYPES.map((t) => <option key={t}>{t}</option>)}
+              <option value="">All tools</option>
+              {TOOLS.map((t) => <option key={t.slug}>{t.name}</option>)}
             </select>
           </div>
 

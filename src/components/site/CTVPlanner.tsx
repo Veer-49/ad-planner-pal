@@ -16,7 +16,9 @@ const cities = [
 ];
 
 const platforms = [
-  "YouTube", "JioHotstar", "Amazon Prime Video", "MX Player", "SonyLIV", "Zee5"
+  "YouTube", "JioHotstar", "Amazon Prime Video", "MX Player", "SonyLIV", "Zee5",
+  "Samsung TV Plus", "LG Channels", "Roku Channel", "Mi TV", "Fire TV", "OnePlus TV",
+  "Jio TV", "Airtel Xstream", "Tata Play", "Vi Movies & TV", "BSNL Cinema Plus"
 ];
 
 const objectives = [
@@ -44,7 +46,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 400,
       "MX Player": 300,
       "SonyLIV": 350,
-      "Zee5": 300
+      "Zee5": 300,
+      "Samsung TV Plus": 250,
+      "LG Channels": 250,
+      "Roku Channel": 225,
+      "Mi TV": 200,
+      "Fire TV": 225,
+      "OnePlus TV": 200,
+      "Jio TV": 200,
+      "Airtel Xstream": 200,
+      "Tata Play": 220,
+      "Vi Movies & TV": 180,
+      "BSNL Cinema Plus": 150
     },
     "Delhi": {
       "YouTube": 150,
@@ -52,7 +65,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 400,
       "MX Player": 300,
       "SonyLIV": 350,
-      "Zee5": 300
+      "Zee5": 300,
+      "Samsung TV Plus": 250,
+      "LG Channels": 250,
+      "Roku Channel": 225,
+      "Mi TV": 200,
+      "Fire TV": 225,
+      "OnePlus TV": 200,
+      "Jio TV": 200,
+      "Airtel Xstream": 200,
+      "Tata Play": 220,
+      "Vi Movies & TV": 180,
+      "BSNL Cinema Plus": 150
     },
     "Bangalore": {
       "YouTube": 140,
@@ -60,7 +84,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 375,
       "MX Player": 275,
       "SonyLIV": 325,
-      "Zee5": 275
+      "Zee5": 275,
+      "Samsung TV Plus": 225,
+      "LG Channels": 225,
+      "Roku Channel": 200,
+      "Mi TV": 175,
+      "Fire TV": 200,
+      "OnePlus TV": 175,
+      "Jio TV": 175,
+      "Airtel Xstream": 175,
+      "Tata Play": 195,
+      "Vi Movies & TV": 155,
+      "BSNL Cinema Plus": 125
     },
     "Kolkata": {
       "YouTube": 120,
@@ -68,7 +103,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 325,
       "MX Player": 225,
       "SonyLIV": 275,
-      "Zee5": 225
+      "Zee5": 225,
+      "Samsung TV Plus": 200,
+      "LG Channels": 200,
+      "Roku Channel": 175,
+      "Mi TV": 150,
+      "Fire TV": 175,
+      "OnePlus TV": 150,
+      "Jio TV": 150,
+      "Airtel Xstream": 150,
+      "Tata Play": 170,
+      "Vi Movies & TV": 130,
+      "BSNL Cinema Plus": 100
     },
     "Chennai": {
       "YouTube": 125,
@@ -76,7 +122,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 350,
       "MX Player": 250,
       "SonyLIV": 300,
-      "Zee5": 250
+      "Zee5": 250,
+      "Samsung TV Plus": 210,
+      "LG Channels": 210,
+      "Roku Channel": 185,
+      "Mi TV": 160,
+      "Fire TV": 185,
+      "OnePlus TV": 160,
+      "Jio TV": 160,
+      "Airtel Xstream": 160,
+      "Tata Play": 180,
+      "Vi Movies & TV": 140,
+      "BSNL Cinema Plus": 110
     },
     "Hyderabad": {
       "YouTube": 125,
@@ -84,7 +141,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 350,
       "MX Player": 250,
       "SonyLIV": 300,
-      "Zee5": 250
+      "Zee5": 250,
+      "Samsung TV Plus": 210,
+      "LG Channels": 210,
+      "Roku Channel": 185,
+      "Mi TV": 160,
+      "Fire TV": 185,
+      "OnePlus TV": 160,
+      "Jio TV": 160,
+      "Airtel Xstream": 160,
+      "Tata Play": 180,
+      "Vi Movies & TV": 140,
+      "BSNL Cinema Plus": 110
     },
     "Ahmedabad": {
       "YouTube": 115,
@@ -92,7 +160,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 300,
       "MX Player": 200,
       "SonyLIV": 250,
-      "Zee5": 200
+      "Zee5": 200,
+      "Samsung TV Plus": 180,
+      "LG Channels": 180,
+      "Roku Channel": 155,
+      "Mi TV": 130,
+      "Fire TV": 155,
+      "OnePlus TV": 130,
+      "Jio TV": 130,
+      "Airtel Xstream": 130,
+      "Tata Play": 150,
+      "Vi Movies & TV": 110,
+      "BSNL Cinema Plus": 80
     },
     "Surat": {
       "YouTube": 110,
@@ -100,7 +179,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 275,
       "MX Player": 180,
       "SonyLIV": 225,
-      "Zee5": 180
+      "Zee5": 180,
+      "Samsung TV Plus": 165,
+      "LG Channels": 165,
+      "Roku Channel": 140,
+      "Mi TV": 115,
+      "Fire TV": 140,
+      "OnePlus TV": 115,
+      "Jio TV": 115,
+      "Airtel Xstream": 115,
+      "Tata Play": 135,
+      "Vi Movies & TV": 95,
+      "BSNL Cinema Plus": 65
     },
     "Pune": {
       "YouTube": 115,
@@ -108,7 +198,18 @@ const CTV_RATE_DATA = {
       "Amazon Prime Video": 300,
       "MX Player": 200,
       "SonyLIV": 250,
-      "Zee5": 200
+      "Zee5": 200,
+      "Samsung TV Plus": 180,
+      "LG Channels": 180,
+      "Roku Channel": 155,
+      "Mi TV": 130,
+      "Fire TV": 155,
+      "OnePlus TV": 130,
+      "Jio TV": 130,
+      "Airtel Xstream": 130,
+      "Tata Play": 150,
+      "Vi Movies & TV": 110,
+      "BSNL Cinema Plus": 80
     }
   },
 
@@ -692,14 +793,6 @@ export function CTVPlanner() {
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
-                        <div className="text-sm font-medium text-primary mb-2">Campaign Scope Multipliers</div>
-                        <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">Cities: {formData.targetCities.length} × Platforms: {formData.platforms.length}</span>
-                          <span className="text-foreground font-medium">Total Combinations: {formData.targetCities.length * formData.platforms.length}</span>
-                        </div>
-                      </div>
-
                       {estimate?.platformBreakdown && estimate.platformBreakdown.length > 0 && (
                         <div className="p-4 rounded-sm border border-border bg-card/40">
                           <div className="text-sm text-primary font-medium mb-3">Platform Breakdown (Across {formData.targetCities.length} Cities)</div>
@@ -963,8 +1056,40 @@ export function CTVPlanner() {
               </div>
             </AccordionTrigger>
             <AccordionContent>
-              <div className="pt-4">
-                <p className="text-muted-foreground">Advertise directly on smart TV manufacturer platforms and operating systems</p>
+              <div className="pt-4 space-y-6">
+                <p className="text-muted-foreground">Target users through smart TV manufacturers and device home screens</p>
+                
+                <div>
+                  <h4 className="font-semibold mb-3">Popular Platforms</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {["Samsung TV Plus", "LG Channels", "Roku Channel", "Mi TV", "Fire TV", "OnePlus TV"].map((platform) => (
+                      <span key={platform} className="px-3 py-1 rounded-full border border-border bg-card/40 text-sm">
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <h4 className="font-semibold mb-2">Key Benefits</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> First-party TV data</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Home screen prominence</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Device-level targeting</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Premium inventory</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Market Reach</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li><span className="font-semibold text-foreground">150M+</span> smart TV households</li>
+                      <li><span className="font-semibold text-foreground">85-95%</span> Completion Rate</li>
+                      <li><span className="font-semibold text-foreground">90%+</span> Viewability</li>
+                      <li><span className="font-semibold text-foreground">Premium</span> Brand Safety</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </AccordionContent>
           </AccordionItem>
@@ -977,8 +1102,40 @@ export function CTVPlanner() {
               </div>
             </AccordionTrigger>
             <AccordionContent>
-              <div className="pt-4">
-                <p className="text-muted-foreground">Reach audiences through ISP and telecom operator platforms</p>
+              <div className="pt-4 space-y-6">
+                <p className="text-muted-foreground">Reach audiences through ISP set-top boxes and telecom streaming apps</p>
+                
+                <div>
+                  <h4 className="font-semibold mb-3">Popular Platforms</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {["Jio TV", "Airtel Xstream", "Tata Play", "Vi Movies & TV", "BSNL Cinema Plus"].map((platform) => (
+                      <span key={platform} className="px-3 py-1 rounded-full border border-border bg-card/40 text-sm">
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <h4 className="font-semibold mb-2">Key Benefits</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> ISP-level targeting</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Geographic precision</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> Bundled service reach</li>
+                      <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /> High frequency exposure</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Market Reach</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li><span className="font-semibold text-foreground">180M+</span> broadband subscribers</li>
+                      <li><span className="font-semibold text-foreground">85-95%</span> Completion Rate</li>
+                      <li><span className="font-semibold text-foreground">90%+</span> Viewability</li>
+                      <li><span className="font-semibold text-foreground">Premium</span> Brand Safety</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </AccordionContent>
           </AccordionItem>

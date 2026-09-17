@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Phone, Menu, X, ArrowUpRight, UserRound } from "lucide-react";
+import { Phone, Menu, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { TOOLS } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
@@ -22,11 +22,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-3">
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 flex-col items-start gap-1">
           <a href="https://smartads.in/">
             <img src="/smartadslogo.webp" alt="SmartAds" className="h-12 w-auto" />
           </a>
-          <div className="hidden border-l border-border pl-3 text-xs font-semibold uppercase text-muted-foreground sm:block">
+          <div className="hidden text-xs font-semibold uppercase text-muted-foreground sm:block">
             {currentTool ? (
               <>
                 <a href="https://smartads.in/" className="hover:text-primary">SmartAds</a>
@@ -99,9 +99,6 @@ export function Header() {
           >
             <Phone className="h-3.5 w-3.5" />
             <span className="text-xs font-semibold">9004001000</span>
-          </a>
-          <a href="https://smartads.in/login" className="hidden items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary md:flex">
-            <UserRound className="h-3.5 w-3.5" /> Login
           </a>
           <ContactModal>
             <button className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-smartads-red-dark transition-colors">
