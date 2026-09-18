@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
 
@@ -17,57 +17,229 @@ const cities = [
   "Chandigarh", "Amritsar", "Jamshedpur", "Raipur"
 ];
 
-// City indices for rate calculations
-const cityIndices: Record<string, number> = {
-  "Bangalore": 0.85,
-  "Delhi": 0.90,
-  "Mumbai": 0.92,
-  "Chennai": 0.80,
-  "Hyderabad": 0.78,
-  "Kolkata": 0.75,
-  "Pune": 0.80,
-  "Jaipur": 0.72,
-  "Lucknow": 0.70,
-  "Coimbatore": 0.71,
-  "Nagpur": 0.72,
-  "Indore": 0.70,
-  "Bhopal": 0.68,
-  "Visakhapatnam": 0.69,
-  "Surat": 0.72,
-  "Kanpur": 0.68,
-  "Patna": 0.65,
-  "Kochi": 0.75,
-  "Chandigarh": 0.77,
-  "Amritsar": 0.75,
-  "Ahmedabad": 0.78,
-  "Jamshedpur": 0.70,
-  "Raipur": 0.68
-};
-
-// Base rates per slot (standardized to Bangalore index 1.00)
-const baseRates: Record<string, { min: number; max: number }> = {
-  "Radio Indigo": { min: 400, max: 1050 },
-  "FM Rainbow": { min: 200, max: 500 },
-  "Vividh Bharati": { min: 200, max: 500 },
-  "Radio Mirchi": { min: 1000, max: 2700 },
-  "Fever FM": { min: 1000, max: 2700 },
-  "Radio One": { min: 400, max: 1050 },
-  "Radio City": { min: 1000, max: 2700 },
-  "Red FM": { min: 1000, max: 2700 },
-  "Big FM": { min: 1000, max: 2700 },
-  "Air FM": { min: 200, max: 500 },
-  "Ishq FM": { min: 450, max: 1150 },
-  "FM Gold": { min: 225, max: 550 },
-  "Radio Nasha": { min: 450, max: 1150 },
-  "Punjabi Fever": { min: 450, max: 1150 },
-  "Magic FM": { min: 450, max: 1200 },
-  "Hello FM": { min: 375, max: 975 },
-  "Suryan FM": { min: 375, max: 975 },
-  "MY FM": { min: 200, max: 475 },
-  "FM Tadka": { min: 200, max: 475 },
-  "Club FM": { min: 175, max: 475 },
-  "Radio Mango": { min: 175, max: 475 },
-  "Radio Dhoom": { min: 100, max: 275 }
+// City-station specific rates (10-second rates) and weekly impressions
+const cityStationRates: Record<string, Record<string, { rate: number; impressions: number }>> = {
+  "Mumbai": {
+    "Radio Mirchi": { rate: 900, impressions: 3300000 },
+    "Red FM": { rate: 1000, impressions: 2900000 },
+    "Radio City": { rate: 850, impressions: 2500000 },
+    "Big FM": { rate: 950, impressions: 2600000 },
+    "Fever FM": { rate: 800, impressions: 2300000 },
+    "Radio One": { rate: 650, impressions: 1800000 },
+    "Radio Nasha": { rate: 800, impressions: 1900000 },
+    "Ishq FM": { rate: 600, impressions: 1000000 },
+    "Vividh Bharati": { rate: 650, impressions: 544000 },
+    "FM Rainbow": { rate: 900, impressions: 443000 },
+    "FM Gold": { rate: 1000, impressions: 1000000 },
+    "Magic FM": { rate: 600, impressions: 0 },
+    "Air FM": { rate: 1000, impressions: 0 }
+  },
+  "Delhi": {
+    "Radio Mirchi": { rate: 900, impressions: 4300000 },
+    "Red FM": { rate: 900, impressions: 2700000 },
+    "Radio City": { rate: 850, impressions: 1800000 },
+    "Fever FM": { rate: 750, impressions: 1900000 },
+    "Radio One": { rate: 750, impressions: 1000000 },
+    "Radio Nasha": { rate: 750, impressions: 0 },
+    "Big FM": { rate: 750, impressions: 2200000 },
+    "Ishq FM": { rate: 600, impressions: 693000 },
+    "Vividh Bharati": { rate: 650, impressions: 0 },
+    "FM Rainbow": { rate: 900, impressions: 0 },
+    "FM Gold": { rate: 1000, impressions: 1500000 },
+    "Punjabi Fever": { rate: 650, impressions: 0 },
+    "Air FM": { rate: 1000, impressions: 0 }
+  },
+  "Bangalore": {
+    "Radio Mirchi": { rate: 600, impressions: 1800000 },
+    "Red FM": { rate: 600, impressions: 1300000 },
+    "Radio City": { rate: 600, impressions: 1700000 },
+    "Fever FM": { rate: 500, impressions: 1100000 },
+    "Radio One": { rate: 450, impressions: 1000000 },
+    "Radio Indigo": { rate: 400, impressions: 0 },
+    "Vividh Bharati": { rate: 650, impressions: 0 },
+    "FM Rainbow": { rate: 800, impressions: 481000 },
+    "Big FM": { rate: 600, impressions: 2400000 },
+    "Air FM": { rate: 800, impressions: 0 }
+  },
+  "Chennai": {
+    "Hello FM": { rate: 500, impressions: 1300000 },
+    "Suryan FM": { rate: 1000, impressions: 1200000 },
+    "Radio Mirchi": { rate: 550, impressions: 945000 },
+    "Radio City": { rate: 500, impressions: 670000 },
+    "Big FM": { rate: 500, impressions: 601000 },
+    "Radio One": { rate: 400, impressions: 357000 },
+    "Fever FM": { rate: 350, impressions: 272000 },
+    "Red FM": { rate: 650, impressions: 0 },
+    "FM Rainbow": { rate: 800, impressions: 351000 },
+    "Vividh Bharati": { rate: 650, impressions: 277000 },
+    "FM Gold": { rate: 800, impressions: 184000 },
+    "Air FM": { rate: 800, impressions: 0 }
+  },
+  "Hyderabad": {
+    "Radio Mirchi": { rate: 650, impressions: 761000 },
+    "Red FM": { rate: 700, impressions: 682000 },
+    "Radio City": { rate: 1000, impressions: 0 },
+    "Big FM": { rate: 450, impressions: 511000 },
+    "Fever FM": { rate: 500, impressions: 0 },
+    "Vividh Bharati": { rate: 650, impressions: 0 },
+    "FM Rainbow": { rate: 700, impressions: 0 },
+    "Air FM": { rate: 700, impressions: 0 }
+  },
+  "Kolkata": {
+    "Radio Mirchi": { rate: 600, impressions: 959000 },
+    "Red FM": { rate: 600, impressions: 0 },
+    "Radio City": { rate: 500, impressions: 0 },
+    "Fever FM": { rate: 300, impressions: 398000 },
+    "Radio One": { rate: 350, impressions: 330000 },
+    "Big FM": { rate: 450, impressions: 0 },
+    "Ishq FM": { rate: 550, impressions: 0 },
+    "Vividh Bharati": { rate: 600, impressions: 0 },
+    "FM Rainbow": { rate: 700, impressions: 0 },
+    "FM Gold": { rate: 800, impressions: 260000 },
+    "Air FM": { rate: 700, impressions: 0 }
+  },
+  "Pune": {
+    "Radio Mirchi": { rate: 550, impressions: 1600000 },
+    "Radio City": { rate: 400, impressions: 1100000 },
+    "Red FM": { rate: 400, impressions: 1200000 },
+    "Fever FM": { rate: 350, impressions: 647000 },
+    "Big FM": { rate: 300, impressions: 518000 },
+    "Radio One": { rate: 400, impressions: 0 },
+    "Vividh Bharati": { rate: 650, impressions: 758000 },
+    "Air FM": { rate: 650, impressions: 211000 }
+  },
+  "Jaipur": {
+    "Radio Mirchi": { rate: 350, impressions: 998000 },
+    "Radio City": { rate: 350, impressions: 769000 },
+    "Red FM": { rate: 275, impressions: 747000 },
+    "MY FM": { rate: 350, impressions: 881000 },
+    "FM Tadka": { rate: 350, impressions: 826000 },
+    "Vividh Bharati": { rate: 500, impressions: 0 }
+  },
+  "Lucknow": {
+    "Radio Mirchi": { rate: 350, impressions: 737000 },
+    "Radio City": { rate: 400, impressions: 479000 },
+    "Red FM": { rate: 350, impressions: 468000 },
+    "Big FM": { rate: 250, impressions: 233000 },
+    "FM Rainbow": { rate: 650, impressions: 438000 },
+    "Vividh Bharati": { rate: 500, impressions: 300000 },
+    "Fever FM": { rate: 300, impressions: 0 },
+    "Air FM": { rate: 650, impressions: 0 }
+  },
+  "Coimbatore": {
+    "Hello FM": { rate: 400, impressions: 0 },
+    "Suryan FM": { rate: 500, impressions: 0 },
+    "FM Rainbow": { rate: 500, impressions: 0 },
+    "Radio Mirchi": { rate: 300, impressions: 0 },
+    "Radio City": { rate: 300, impressions: 0 },
+    "Red FM": { rate: 300, impressions: 0 },
+    "Air FM": { rate: 500, impressions: 0 }
+  },
+  "Nagpur": {
+    "Radio Mirchi": { rate: 300, impressions: 0 },
+    "MY FM": { rate: 300, impressions: 565000 },
+    "Radio City": { rate: 300, impressions: 495000 },
+    "Red FM": { rate: 350, impressions: 0 },
+    "Big FM": { rate: 275, impressions: 0 },
+    "Vividh Bharati": { rate: 450, impressions: 0 },
+    "Air FM": { rate: 450, impressions: 0 }
+  },
+  "Indore": {
+    "Radio Mirchi": { rate: 350, impressions: 0 },
+    "MY FM": { rate: 350, impressions: 0 },
+    "Red FM": { rate: 325, impressions: 0 },
+    "Big FM": { rate: 250, impressions: 0 },
+    "Vividh Bharati": { rate: 400, impressions: 0 },
+    "Air FM": { rate: 400, impressions: 0 }
+  },
+  "Bhopal": {
+    "Radio Mirchi": { rate: 300, impressions: 353000 },
+    "MY FM": { rate: 325, impressions: 273000 },
+    "Red FM": { rate: 300, impressions: 0 },
+    "Big FM": { rate: 225, impressions: 207000 },
+    "Vividh Bharati": { rate: 400, impressions: 0 },
+    "Air FM": { rate: 400, impressions: 0 }
+  },
+  "Visakhapatnam": {
+    "Radio Mirchi": { rate: 300, impressions: 0 },
+    "Radio City": { rate: 300, impressions: 0 },
+    "FM Rainbow": { rate: 500, impressions: 0 },
+    "Air FM": { rate: 400, impressions: 0 }
+  },
+  "Surat": {
+    "Radio Mirchi": { rate: 350, impressions: 0 },
+    "MY FM": { rate: 325, impressions: 0 },
+    "Radio City": { rate: 325, impressions: 0 },
+    "Red FM": { rate: 325, impressions: 0 },
+    "Big FM": { rate: 325, impressions: 0 },
+    "Vividh Bharati": { rate: 550, impressions: 542000 }
+  },
+  "Kanpur": {
+    "Radio Mirchi": { rate: 250, impressions: 0 },
+    "Fever FM": { rate: 275, impressions: 0 },
+    "Radio City": { rate: 275, impressions: 0 },
+    "Red FM": { rate: 250, impressions: 0 },
+    "Big FM": { rate: 250, impressions: 0 },
+    "FM Rainbow": { rate: 450, impressions: 0 },
+    "Vividh Bharati": { rate: 400, impressions: 0 },
+    "Air FM": { rate: 450, impressions: 0 }
+  },
+  "Patna": {
+    "Radio Mirchi": { rate: 300, impressions: 0 },
+    "Radio City": { rate: 275, impressions: 0 },
+    "Red FM": { rate: 275, impressions: 0 },
+    "Big FM": { rate: 275, impressions: 0 },
+    "FM Rainbow": { rate: 450, impressions: 0 },
+    "Vividh Bharati": { rate: 400, impressions: 0 },
+    "Air FM": { rate: 400, impressions: 0 }
+  },
+  "Kochi": {
+    "Club FM": { rate: 400, impressions: 0 },
+    "Radio Mango": { rate: 400, impressions: 0 },
+    "Radio Mirchi": { rate: 350, impressions: 0 },
+    "Red FM": { rate: 500, impressions: 0 },
+    "FM Rainbow": { rate: 450, impressions: 0 },
+    "Air FM": { rate: 450, impressions: 0 }
+  },
+  "Chandigarh": {
+    "Radio Mirchi": { rate: 350, impressions: 0 },
+    "MY FM": { rate: 400, impressions: 0 },
+    "Red FM": { rate: 350, impressions: 0 },
+    "Big FM": { rate: 300, impressions: 0 },
+    "FM Rainbow": { rate: 450, impressions: 0 },
+    "Vividh Bharati": { rate: 400, impressions: 0 }
+  },
+  "Amritsar": {
+    "Radio Mirchi": { rate: 300, impressions: 0 },
+    "MY FM": { rate: 300, impressions: 0 },
+    "Red FM": { rate: 300, impressions: 0 },
+    "Big FM": { rate: 275, impressions: 0 }
+  },
+  "Ahmedabad": {
+    "Radio Mirchi": { rate: 350, impressions: 761000 },
+    "Red FM": { rate: 350, impressions: 348000 },
+    "Radio City": { rate: 350, impressions: 303000 },
+    "MY FM": { rate: 325, impressions: 459000 },
+    "Fever FM": { rate: 350, impressions: 104000 },
+    "Vividh Bharati": { rate: 600, impressions: 354000 },
+    "Radio One": { rate: 350, impressions: 0 },
+    "Air FM": { rate: 600, impressions: 0 }
+  },
+  "Jamshedpur": {
+    "Radio Dhoom": { rate: 225, impressions: 0 },
+    "Radio City": { rate: 225, impressions: 0 },
+    "Red FM": { rate: 225, impressions: 0 },
+    "Big FM": { rate: 225, impressions: 0 },
+    "Vividh Bharati": { rate: 350, impressions: 0 },
+    "Air FM": { rate: 350, impressions: 0 }
+  },
+  "Raipur": {
+    "FM Tadka": { rate: 300, impressions: 0 },
+    "Radio Mirchi": { rate: 300, impressions: 0 },
+    "MY FM": { rate: 300, impressions: 0 },
+    "Vividh Bharati": { rate: 350, impressions: 0 },
+    "Air FM": { rate: 350, impressions: 0 }
+  }
 };
 
 const radioStationsByCity: Record<string, string[]> = {
@@ -124,35 +296,37 @@ const durationInDays: Record<string, number> = {
   "6 Months": 180
 };
 
-// Calculate station rate based on city index
+// Calculate station rate and impressions based on city-station data
 const getStationRate = (city: string, station: string) => {
-  const cityIndex = cityIndices[city] || 1.0;
-  const baseRate = baseRates[station] || { min: 200, max: 500 };
-  
-  return {
-    min: Math.round(baseRate.min * cityIndex),
-    max: Math.round(baseRate.max * cityIndex)
-  };
+  const cityData = cityStationRates[city];
+  if (!cityData || !cityData[station]) {
+    return { rate: 500, impressions: 0 }; // Default fallback
+  }
+  return cityData[station];
 };
 
 // Calculate total campaign cost
 const calculateCampaignCost = (city: string, station: string, slots: number, duration: string, audience: string) => {
-  const stationRate = getStationRate(city, station);
+  const stationData = getStationRate(city, station);
   const days = durationInDays[duration] || 7;
   const totalSlots = slots * days;
   const modifier = audienceModifiers[audience] || 1.0;
   const isTargeted = audience !== "All Ages";
   
+  const baseCost = stationData.rate * totalSlots;
+  const totalCost = baseCost * modifier;
+  // Use weekly impressions directly from data, scaled by duration for total campaign
+  const totalImpressions = stationData.impressions > 0 ? stationData.impressions * (days / 7) : 0;
+  
   return {
-    min: stationRate.min * totalSlots * modifier,
-    max: stationRate.max * totalSlots * modifier,
+    cost: totalCost,
+    baseCost,
     slotsPerDay: slots,
     totalSlots,
     days,
     modifier,
     isTargeted,
-    baseMin: stationRate.min * totalSlots,
-    baseMax: stationRate.max * totalSlots
+    impressions: totalImpressions
   };
 };
 
@@ -252,55 +426,58 @@ export function RadioPlanner() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
-              SmartAds Radio Campaign Planner
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-              Plan optimized radio campaigns in minutes, powered by AI and industry experts.
-            </p>
-
-            {/* City Selection */}
-            <div className="max-w-2xl mx-auto mb-8">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  placeholder="Search for your city..."
-                  className="pl-12 h-14 rounded-2xl text-base"
-                  value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                />
-              </div>
-              
-              <div className="grid grid-cols-3 md:grid-cols-4 gap-3 mt-4">
-                {cities.slice(0, 7).map((city) => (
-                  <button
-                    key={city}
-                    onClick={() => setSelectedCity(city)}
-                    className={`p-3 rounded-xl border-2 transition-all duration-200 text-center ${
-                      selectedCity === city
-                        ? 'border-primary bg-primary/5 text-primary'
-                        : 'border-border hover:border-primary/50 hover:bg-muted/50'
-                    }`}
-                  >
-                    <span className="text-sm font-medium">{city}</span>
-                  </button>
-                ))}
-              </div>
+      <section className="border-b border-border bg-smartads-blue">
+        <div className="mx-auto max-w-7xl px-4 py-16 text-center md:py-20">
+          <div className="mb-5 text-xs font-bold uppercase text-smartads-blue-dark">Radio planning tool</div>
+          <div className="flex flex-col items-center gap-4">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-background text-primary shadow-sm">
+              <Radio className="h-7 w-7" strokeWidth={1.75} />
             </div>
+            <h1 className="text-4xl font-bold text-foreground md:text-6xl">SmartAds Radio Campaign Planner</h1>
+          </div>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground/75">
+            Plan optimized radio campaigns in minutes, powered by AI and industry experts.
+          </p>
+        </div>
+      </section>
 
-            <Button
-              size="lg"
-              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
-              onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-            >
-              Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
-            </Button>
+      {/* City Selection Section */}
+      <section className="mx-auto max-w-7xl px-4 py-14 md:py-16">
+        <div className="max-w-2xl mx-auto mb-8">
+          <div className="relative">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input
+              placeholder="Search for your city..."
+              className="pl-12 h-14 rounded-2xl text-base"
+              value={selectedCity}
+              onChange={(e) => setSelectedCity(e.target.value)}
+            />
+          </div>
+          
+          <div className="grid grid-cols-3 md:grid-cols-4 gap-3 mt-4">
+            {cities.slice(0, 7).map((city) => (
+              <button
+                key={city}
+                onClick={() => setSelectedCity(city)}
+                className={`p-3 rounded-xl border-2 transition-all duration-200 text-center ${
+                  selectedCity === city
+                    ? 'border-primary bg-primary/5 text-primary'
+                    : 'border-border hover:border-primary/50 hover:bg-muted/50'
+                }`}
+              >
+                <span className="text-sm font-medium">{city}</span>
+              </button>
+            ))}
           </div>
         </div>
+
+        <Button
+          size="lg"
+          className="gap-2 bg-red-600 hover:bg-red-700 text-white"
+          onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        >
+          Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
+        </Button>
       </section>
 
       {/* Radio Dashboard */}
@@ -318,38 +495,32 @@ export function RadioPlanner() {
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 bg-white">
-              <CardContent className="pt-6">
-                <div ref={weeklyReach.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                  {weeklyReach.count.toFixed(1)}M
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">Weekly Reach</div>
-              </CardContent>
-            </Card>
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 bg-white">
-              <CardContent className="pt-6">
-                <div ref={radioStations.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                  {Math.round(radioStations.count)}
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">Radio Stations</div>
-              </CardContent>
-            </Card>
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1 md:col-span-2 lg:col-span-1 bg-white">
-              <CardContent className="pt-6">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-muted-foreground">Campaign Progress</span>
-                  <span ref={campaignProgress.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {Math.round(campaignProgress.count)}%
-                  </span>
-                </div>
-                <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
-                  <div 
-                    className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-500"
-                    style={{ width: `${campaignProgress.count}%` }}
-                  />
-                </div>
-              </CardContent>
-            </Card>
+            <div className="p-6 rounded-sm border border-border bg-white">
+              <div ref={weeklyReach.ref} className="text-3xl font-bold text-foreground">
+                {weeklyReach.count.toFixed(1)}M
+              </div>
+              <div className="text-sm text-muted-foreground mt-1">Weekly Reach</div>
+            </div>
+            <div className="p-6 rounded-sm border border-border bg-white">
+              <div ref={radioStations.ref} className="text-3xl font-bold text-foreground">
+                {Math.round(radioStations.count)}
+              </div>
+              <div className="text-sm text-muted-foreground mt-1">Radio Stations</div>
+            </div>
+            <div className="p-6 rounded-sm border border-border bg-white md:col-span-2 lg:col-span-1">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm text-muted-foreground">Campaign Progress</span>
+                <span ref={campaignProgress.ref} className="text-3xl font-bold text-foreground">
+                  {Math.round(campaignProgress.count)}%
+                </span>
+              </div>
+              <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-500"
+                  style={{ width: `${campaignProgress.count}%` }}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -371,16 +542,14 @@ export function RadioPlanner() {
               { step: 3, title: "Choose Stations & Slots", desc: "Select from peak hours, local programming, or national shows based on your budget and reach goals.", icon: Radio },
               { step: 4, title: "Preview & Launch", desc: "Review your optimized media plan and connect with our experts for final validation before launch.", icon: Target }
             ].map((item) => (
-              <Card key={item.step} className="text-center hover:shadow-lg transition-all duration-300 bg-white">
-                <CardContent className="pt-6">
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <item.icon className="h-8 w-8 text-primary" />
-                  </div>
-                  <div className="text-sm text-muted-foreground mb-2">Step {item.step}</div>
-                  <h4 className="font-semibold mb-3">{item.title}</h4>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
-                </CardContent>
-              </Card>
+              <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="h-8 w-8 text-primary" />
+                </div>
+                <div className="text-sm text-muted-foreground mb-2">Step {item.step}</div>
+                <h4 className="font-semibold mb-3">{item.title}</h4>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -397,13 +566,10 @@ export function RadioPlanner() {
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Form */}
-          <Card className="bg-white">
-            <CardHeader>
-              <CardTitle>Contact Information</CardTitle>
-              <CardDescription>Enter your details to get started</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="p-6 rounded-sm border border-border bg-white">
+            <h3 className="font-semibold text-lg mb-2">Contact Information</h3>
+            <p className="text-sm text-muted-foreground mb-6">Enter your details to get started</p>
+            <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor="fullName">Name</Label>
@@ -570,18 +736,14 @@ export function RadioPlanner() {
                   Get My Campaign Plan
                 </Button>
               </form>
-            </CardContent>
-          </Card>
+          </div>
 
           {/* Estimates */}
-          <Card ref={estimatesRef} className="bg-white">
-            <CardHeader>
-              <CardTitle>Campaign Estimates</CardTitle>
-              <CardDescription>
-                {showEstimates ? "Based on your campaign parameters" : "Submit the form to see your campaign estimates"}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
+          <div ref={estimatesRef} className="p-6 rounded-sm border border-border bg-white">
+            <h3 className="font-semibold text-lg mb-2">Campaign Estimates</h3>
+            <p className="text-sm text-muted-foreground mb-6">
+              {showEstimates ? "Based on your campaign parameters" : "Submit the form to see your campaign estimates"}
+            </p>
               {showEstimates ? (
                 <div className="space-y-6">
                   {formData.targetCity && formData.radioStation && formData.duration ? (
@@ -591,9 +753,9 @@ export function RadioPlanner() {
                         <>
                           <div className="grid grid-cols-2 gap-4">
                             <div className="p-4 rounded-sm border border-border bg-blue-50">
-                              <div className="text-sm text-muted-foreground">Estimated Cost Range</div>
+                              <div className="text-sm text-muted-foreground">Estimated Cost</div>
                               <div className="text-2xl font-bold text-foreground mt-1">
-                                ₹{(costData.min / 1000).toFixed(0)}K - ₹{(costData.max / 1000).toFixed(0)}K
+                                ₹{(costData.cost / 1000).toFixed(0)}K
                               </div>
                             </div>
                             <div className="p-4 rounded-sm border border-border bg-blue-50">
@@ -612,6 +774,16 @@ export function RadioPlanner() {
                               <div className="text-sm text-muted-foreground">Campaign Duration</div>
                               <div className="text-2xl font-bold text-foreground mt-1">{formData.duration}</div>
                             </div>
+                            {costData.impressions > 0 && (
+                              <div className="p-4 rounded-sm border border-border bg-blue-50">
+                                <div className="text-sm text-muted-foreground">Total Campaign Impressions</div>
+                                <div className="text-2xl font-bold text-foreground mt-1">
+                                  {costData.impressions >= 1000000 
+                                    ? `${(costData.impressions / 1000000).toFixed(1)}M` 
+                                    : `${(costData.impressions / 1000).toFixed(0)}K`}
+                                </div>
+                              </div>
+                            )}
                           </div>
                           
                           <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
@@ -620,7 +792,8 @@ export function RadioPlanner() {
                               {formData.radioStation} - {formData.targetCity}
                             </div>
                             <div className="text-sm text-muted-foreground mt-1">
-                              Base cost: ₹{(costData.baseMin / 1000).toFixed(0)}K - ₹{(costData.baseMax / 1000).toFixed(0)}K
+                              Base cost: ₹{(costData.baseCost / 1000).toFixed(0)}K
+                              {costData.isTargeted && ` (Targeted: ${(costData.modifier * 100).toFixed(0)}%)`}
                             </div>
                           </div>
                         </>
@@ -672,8 +845,7 @@ export function RadioPlanner() {
                   </div>
                 </div>
               )}
-            </CardContent>
-          </Card>
+          </div>
         </div>
       </section>
 
@@ -696,16 +868,14 @@ export function RadioPlanner() {
               { title: "Certified Agency Partners", desc: "Official partnerships with Google, INS, and leading industry bodies for credible planning.", icon: Award, stat: "Industry Certified" },
               { title: "24/7 Campaign Support", desc: "Dedicated support team available round-the-clock for campaign optimization and troubleshooting.", icon: Clock, stat: "24/7 Support" }
             ].map((item, index) => (
-              <Card key={index} className="hover:shadow-lg transition-all duration-300 bg-white">
-                <CardContent className="pt-6">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                    <item.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h4 className="font-semibold mb-2">{item.title}</h4>
-                  <p className="text-sm text-muted-foreground mb-4">{item.desc}</p>
-                  <div className="text-sm font-medium text-primary">{item.stat}</div>
-                </CardContent>
-              </Card>
+              <div key={index} className="p-6 rounded-sm border border-border bg-white">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                  <item.icon className="h-6 w-6 text-primary" />
+                </div>
+                <h4 className="font-semibold mb-2">{item.title}</h4>
+                <p className="text-sm text-muted-foreground mb-4">{item.desc}</p>
+                <div className="text-sm font-medium text-primary">{item.stat}</div>
+              </div>
             ))}
           </div>
 
