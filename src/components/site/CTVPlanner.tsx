@@ -1143,8 +1143,8 @@ export function CTVPlanner() {
       </section>
 
       {/* How It Works */}
-      <section className="rounded-sm border border-border bg-card/40">
-        <div className="px-4 py-12">
+      <section className="rounded-sm border border-border bg-smartads-blue-soft">
+        <div className="mx-auto max-w-7xl px-4 py-12">
           <h3 className="font-display text-3xl tracking-tight mb-4">How SmartAds CTV Planning Tool Works</h3>
           <p className="text-muted-foreground max-w-3xl mb-12">
             Our intelligent platform simplifies CTV campaign planning with automated recommendations and expert optimization to maximize your advertising ROI.
@@ -1199,8 +1199,8 @@ export function CTVPlanner() {
       </section>
 
       {/* Live Dashboard Preview */}
-      <section className="rounded-sm border border-border bg-card/40">
-        <div className="px-4 py-12">
+      <section className="rounded-sm border border-border bg-background">
+        <div className="mx-auto max-w-7xl px-4 py-12">
           <h3 className="font-display text-3xl tracking-tight mb-4">Live Campaign Dashboard Preview</h3>
           <p className="text-muted-foreground max-w-3xl mb-8">
             Monitor your CTV campaigns in real-time with comprehensive analytics
@@ -1235,8 +1235,8 @@ export function CTVPlanner() {
       </section>
 
       {/* CTA */}
-      <section className="rounded-sm border border-border bg-primary/5">
-        <div className="px-4 py-12 text-center">
+      <section className="rounded-sm border border-border bg-smartads-blue-soft">
+        <div className="mx-auto max-w-7xl px-4 py-12 text-center">
           <h3 className="font-display text-3xl tracking-tight mb-4">Try The Campaign Planner</h3>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
             Start planning your CTV campaign today and reach millions of engaged viewers across India's connected TV ecosystem.
