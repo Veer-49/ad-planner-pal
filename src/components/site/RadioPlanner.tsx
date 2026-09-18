@@ -426,58 +426,55 @@ export function RadioPlanner() {
   return (
     <div className="space-y-16">
       {/* Hero Section */}
-      <section className="border-b border-border bg-smartads-blue">
-        <div className="mx-auto max-w-7xl px-4 py-16 text-center md:py-20">
-          <div className="mb-5 text-xs font-bold uppercase text-smartads-blue-dark">Radio planning tool</div>
-          <div className="flex flex-col items-center gap-4">
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-background text-primary shadow-sm">
-              <Radio className="h-7 w-7" strokeWidth={1.75} />
+      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
+        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+        <div className="relative px-4 py-16 md:py-24">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+              SmartAds Radio Campaign Planner
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
+              Plan optimized radio campaigns in minutes, powered by AI and industry experts.
+            </p>
+
+            {/* City Selection */}
+            <div className="max-w-2xl mx-auto mb-8">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  placeholder="Search for your city..."
+                  className="pl-12 h-14 rounded-2xl text-base"
+                  value={selectedCity}
+                  onChange={(e) => setSelectedCity(e.target.value)}
+                />
+              </div>
+              
+              <div className="grid grid-cols-3 md:grid-cols-4 gap-3 mt-4">
+                {cities.slice(0, 7).map((city) => (
+                  <button
+                    key={city}
+                    onClick={() => setSelectedCity(city)}
+                    className={`p-3 rounded-xl border-2 transition-all duration-200 text-center ${
+                      selectedCity === city
+                        ? 'border-primary bg-primary/5 text-primary'
+                        : 'border-border hover:border-primary/50 hover:bg-muted/50'
+                    }`}
+                  >
+                    <span className="text-sm font-medium">{city}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-            <h1 className="text-4xl font-bold text-foreground md:text-6xl">SmartAds Radio Campaign Planner</h1>
-          </div>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground/75">
-            Plan optimized radio campaigns in minutes, powered by AI and industry experts.
-          </p>
-        </div>
-      </section>
 
-      {/* City Selection Section */}
-      <section className="mx-auto max-w-7xl px-4 py-14 md:py-16">
-        <div className="max-w-2xl mx-auto mb-8">
-          <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input
-              placeholder="Search for your city..."
-              className="pl-12 h-14 rounded-2xl text-base"
-              value={selectedCity}
-              onChange={(e) => setSelectedCity(e.target.value)}
-            />
-          </div>
-          
-          <div className="grid grid-cols-3 md:grid-cols-4 gap-3 mt-4">
-            {cities.slice(0, 7).map((city) => (
-              <button
-                key={city}
-                onClick={() => setSelectedCity(city)}
-                className={`p-3 rounded-xl border-2 transition-all duration-200 text-center ${
-                  selectedCity === city
-                    ? 'border-primary bg-primary/5 text-primary'
-                    : 'border-border hover:border-primary/50 hover:bg-muted/50'
-                }`}
-              >
-                <span className="text-sm font-medium">{city}</span>
-              </button>
-            ))}
+            <Button
+              size="lg"
+              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
+              onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            >
+              Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
+            </Button>
           </div>
         </div>
-
-        <Button
-          size="lg"
-          className="gap-2 bg-red-600 hover:bg-red-700 text-white"
-          onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-        >
-          Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
-        </Button>
       </section>
 
       {/* Radio Dashboard */}
