@@ -1,17 +1,18 @@
-# SmartAds Light Corporate Redesign
+# Unified Tool Page Theme
 
 ## Goal
-Rebuild the current visual theme around a light sky-blue and white SmartAds identity with red actions, clear information hierarchy, and friendly rounded controls.
+Make all 11 tool pages follow one clean SmartAds page style with a light-blue header band, a relevant visual, and simple alternating white/light-blue content sections instead of large rounded page containers.
 
 ## What will change
-- Replace the cream/indigo theme with sky-blue page bands, white content sections, dark blue-gray text, and SmartAds red accents.
-- Restyle the header, homepage, tool cards, shared tool-page heading, forms, and footer so all pages feel consistent.
-- Use modern sans-serif typography throughout and remove the editorial serif and technical terminal styling.
-- Introduce full-width section bands, polished cards, pill-shaped actions, stronger shadows, and clearer content grouping.
-- Keep all existing tools, filters, links, calculations, and form behavior unchanged.
-- Correct the existing navigation type error and complete page metadata where needed.
+- Add one reusable tool-page header used by every planner and estimator.
+- Give each tool a distinct advertising-related visual matched to its channel: CTV, radio, influencer, analytics, benchmarking, IPL, budget, newspaper, DOOH, programmatic, and television.
+- Standardize every route to the same full-width light-blue header and white working area.
+- Remove large rounded borders and card-like framing from entire sections while preserving smaller cards only where they clarify repeated items, results, or controls.
+- Keep every calculator, form, filter, estimate, table, and interaction unchanged.
+- Complete the same styling for the three currently unavailable tools so their pages still look intentional and consistent.
 
 ## Technical details
-- Centralize the palette, type, radii, and shadows in the existing semantic design tokens.
-- Reuse existing shared page and control components rather than duplicating styles per tool.
-- Verify the homepage at desktop and mobile sizes, then confirm the project compiles cleanly.
+- Extend the shared tool metadata with visual references and render them through the shared page shell/header.
+- Refactor the working planner page wrappers so their existing internal headers are replaced by the shared header and their outer sections use flat full-width bands.
+- Use semantic SmartAds color tokens and existing responsive spacing.
+- Verify all 11 pages at desktop and mobile widths, then confirm the project compiles without errors.
