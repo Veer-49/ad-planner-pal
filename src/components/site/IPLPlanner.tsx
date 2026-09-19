@@ -1,5 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Monitor, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Tv, Trophy, MapPin, Clock, Award, AlertCircle, HelpCircle, Phone, Mail, Building, Star } from "lucide-react";
+import toolIplImage from "@/assets/tool-ipl.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -432,6 +433,25 @@ function calculateIPLEstimate(formData: any) {
 }
 
 export function IPLPlanner() {
+  // Hide scrollbar styles
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -525,56 +545,102 @@ export function IPLPlanner() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
-              SmartAds IPL Advertising Budget Calculator
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-              Plan Your IPL Media Campaign with Precision—Instantly Get Customized Budgets and Media Plans
-            </p>
-            <Button
-              size="lg"
-              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
-              onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-            >
-              Start Planning Your IPL Campaign <ArrowRight className="h-4 w-4" />
-            </Button>
-
-            {/* Feature Highlights */}
-            <div className="grid md:grid-cols-4 gap-6 mt-16">
-              <div className="text-center">
-                <Target className="h-8 w-8 mx-auto mb-3 text-primary" />
-                <h4 className="font-semibold mb-2">Precise Targeting</h4>
-                <p className="text-sm text-muted-foreground">Target specific teams, matches, and regions for maximum impact</p>
-              </div>
-              <div className="text-center">
-                <BarChart3 className="h-8 w-8 mx-auto mb-3 text-primary" />
-                <h4 className="font-semibold mb-2">Data-Driven Insights</h4>
-                <p className="text-sm text-muted-foreground">Get accurate budget estimates based on real IPL advertising data</p>
-              </div>
-              <div className="text-center">
-                <Monitor className="h-8 w-8 mx-auto mb-3 text-primary" />
-                <h4 className="font-semibold mb-2">Premium Formats</h4>
-                <p className="text-sm text-muted-foreground">Access TV spots, digital OTT, and interactive ad formats</p>
-              </div>
-              <div className="text-center">
-                <MapPin className="h-8 w-8 mx-auto mb-3 text-primary" />
-                <h4 className="font-semibold mb-2">On-Ground Branding</h4>
-                <p className="text-sm text-muted-foreground">Maximize visibility with strategic stadium and venue branding</p>
-              </div>
+      <div className="w-full py-8 md:py-12 bg-smartads-blue">
+        <div className="px-6 md:px-12 lg:px-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+                SmartAds IPL Advertising Budget Calculator
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mb-4">
+                Plan Your IPL Media Campaign with Precision—Instantly Get Customized Budgets and Media Plans
+              </p>
+              <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+                Start Planning Your IPL Campaign <ArrowRight className="h-4 w-4" />
+              </Button>
             </div>
+
+            {/* Right Image */}
+            <div className="flex justify-center">
+              <img 
+                src={toolIplImage} 
+                alt="IPL Planning Tool" 
+                className="rounded-lg shadow-lg max-w-full h-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* IPL Stats */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-4">
+          <h3 className="font-display text-2xl tracking-tight mb-6">SmartAds IPL Dashboard</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">₹6,700Cr</div>
+                <div className="text-sm text-muted-foreground mt-1">Total Ad Spend</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">550M+</div>
+                <div className="text-sm text-muted-foreground mt-1">Total Viewers</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">74</div>
+                <div className="text-sm text-muted-foreground mt-1">Matches</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">3.5x</div>
+                <div className="text-sm text-muted-foreground mt-1">Avg ROI</div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="text-center mb-4">
+            <h3 className="font-display text-3xl tracking-tight mb-4">How SmartAds IPL Planning Tool Works</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Plan your IPL advertising campaign in 4 simple steps with expert guidance and instant budget estimates.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { step: 1, title: "Fill the Details", desc: "Enter your contact information to get started with the IPL campaign planning process.", icon: Users },
+              { step: 2, title: "Select Format & Teams", desc: "Choose match format (TV/Digital/On-Ground), number of matches, and target teams.", icon: Tv },
+              { step: 3, title: "Choose Media Types", desc: "Select specific advertising formats like TV spots, digital ads, or stadium branding.", icon: Monitor },
+              { step: 4, title: "Submit & Get Estimates", desc: "Submit your requirements and receive instant budget estimates and media plan breakdown.", icon: Target }
+            ].map((item) => (
+              <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="h-8 w-8 text-primary" />
+                </div>
+                <div className="text-sm text-muted-foreground mb-2">Step {item.step}</div>
+                <h4 className="font-semibold mb-3">{item.title}</h4>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Interactive IPL Campaign Planner */}
       <section ref={formRef}>
-        <div className="mb-8">
+        <div className="px-6 md:px-12 lg:px-16 mb-4">
           <h3 className="font-display text-3xl tracking-tight mb-3">Interactive IPL Campaign Planner</h3>
           <p className="text-muted-foreground max-w-2xl">
             Configure your IPL advertising campaign step by step
@@ -800,10 +866,10 @@ export function IPLPlanner() {
       </section>
 
       {/* IPL Advertising Guide */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
           <h3 className="font-display text-3xl tracking-tight mb-4">IPL Advertising Guide</h3>
-          <p className="text-muted-foreground max-w-3xl mb-8">
+          <p className="text-muted-foreground max-w-3xl mb-4">
             Learn about IPL advertising options, best practices, and strategies to maximize your campaign ROI
           </p>
 
@@ -911,8 +977,8 @@ export function IPLPlanner() {
       </section>
 
       {/* IPL Ad Placement Tips */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
           <h3 className="font-display text-3xl tracking-tight mb-4">IPL Ad Placement Tips</h3>
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="bg-white">
@@ -956,8 +1022,8 @@ export function IPLPlanner() {
       </section>
 
       {/* IPL Seasonal Cost Trends */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
           <h3 className="font-display text-3xl tracking-tight mb-4">IPL Seasonal Cost Trends</h3>
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="bg-white">
@@ -1017,8 +1083,8 @@ export function IPLPlanner() {
       </section>
 
       {/* FAQ Section */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
           <h3 className="font-display text-3xl tracking-tight mb-4">Frequently Asked Questions</h3>
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="q1">
@@ -1091,85 +1157,97 @@ export function IPLPlanner() {
       </section>
 
       {/* Expert Help Section */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
-          <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
-          <p className="text-muted-foreground max-w-3xl mb-8">
-            Get personalized guidance from our IPL advertising specialists to maximize your campaign effectiveness
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            <div>
-              <h4 className="font-display text-xl tracking-tight mb-4">Why Consult Our Experts?</h4>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <Award className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h5 className="font-semibold mb-1">10+ Years IPL Experience</h5>
-                    <p className="text-sm text-muted-foreground">Our team has managed IPL campaigns since the league's inception, understanding every nuance of the ecosystem.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Target className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h5 className="font-semibold mb-1">Customized Strategy</h5>
-                    <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Globe className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h5 className="font-semibold mb-1">Direct Media Access</h5>
-                    <p className="text-sm text-muted-foreground">Leverage our direct relationships with Star Sports, JioCinema, and other IPL media partners.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <TrendingUp className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h5 className="font-semibold mb-1">Negotiated Rates</h5>
-                    <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-display text-xl tracking-tight mb-4">What You'll Get:</h4>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span>Comprehensive media plan with optimal mix</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span>Competitive rate negotiations</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span>Creative strategy recommendations</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span>Real-time campaign monitoring</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span>Performance optimization throughout IPL</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Check className="h-4 w-4 text-primary" />
-                  <span>Post-campaign analysis and insights</span>
-                </div>
-              </div>
-
-              <a href="tel:9004001000" className="block">
-                <Button className="w-full mt-6 bg-red-600 hover:bg-red-700 text-white" size="lg">
-                  <Phone className="h-4 w-4 mr-2" />
-                  Call 9004001000 for Expert Consultation
-                </Button>
-              </a>
-            </div>
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="text-center mb-6">
+            <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Get personalized guidance from our IPL advertising specialists to maximize your campaign effectiveness
+            </p>
           </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Award className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">10+ Years IPL Experience</h4>
+                <p className="text-sm text-muted-foreground">Our team has managed IPL campaigns since the league's inception, understanding every nuance of the ecosystem.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Target className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Globe className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                <p className="text-sm text-muted-foreground">Leverage our direct relationships with Star Sports, JioCinema, and other IPL media partners.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+            <CardContent className="pt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="font-display text-xl tracking-tight mb-4">What You'll Get:</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Comprehensive media plan with optimal mix</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Competitive rate negotiations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Creative strategy recommendations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Real-time campaign monitoring</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Performance optimization throughout IPL</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Post-campaign analysis and insights</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-lg">
+                  <Phone className="h-12 w-12 text-primary mb-4" />
+                  <h4 className="font-display text-lg tracking-tight mb-2">Need Expert Guidance?</h4>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Get personalized consultation from our IPL advertising specialists
+                  </p>
+                  <a href="tel:9004001000" className="block w-full">
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white" size="lg">
+                      Call 9004001000
+                    </Button>
+                  </a>
+                  <p className="text-xs text-muted-foreground mt-3">
+                    Available 24/7 for immediate assistance
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
     </div>

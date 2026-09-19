@@ -20,9 +20,7 @@ function Page() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <div className="mx-auto max-w-7xl px-4 py-8">
-          <CTVPlanner />
-        </div>
+        <CTVPlanner />
       </main>
       <Footer />
     </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Monitor, Play, Users, TrendingUp, ArrowRight, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Search, Clock, Award, MapPin, ArrowLeft, Building, Plane, Train, Building2, Dumbbell, Hospital, Utensils, Fuel, GraduationCap, AlertCircle } from "lucide-react";
+import { Monitor, Play, Users, TrendingUp, ArrowRight, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Search, Clock, Award, MapPin, ArrowLeft, Building, Plane, Train, Building2, Dumbbell, Hospital, Utensils, Fuel, GraduationCap, AlertCircle, User, Phone, Check } from "lucide-react";
+import toolDoohImage from "@/assets/tool-dooh.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -953,6 +954,25 @@ function calculateDOOHEstimate(formData: any) {
 }
 
 export function DOOHPlanner() {
+  // Hide scrollbar styles
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     fullName: "",
@@ -980,8 +1000,6 @@ export function DOOHPlanner() {
   const handleNextStep = () => {
     if (currentStep < 3) {
       setCurrentStep(currentStep + 1);
-      // Scroll to top of form on next step
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -1012,32 +1030,40 @@ export function DOOHPlanner() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
-              Plan & Estimate Your DOOH Campaign in Minutes
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-              SmartAds DOOH Planner lets you target by city, venue, screen type, and more—with expert tips at every step. Build data-driven outdoor campaigns that reach your audience where they live, work, and shop.
-            </p>
-            <Button
-              size="lg"
-              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
-              onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-            >
-              Start My DOOH Campaign Plan <ArrowRight className="h-4 w-4" />
-            </Button>
+      <div className="w-full py-8 md:py-12 bg-smartads-blue">
+        <div className="px-6 md:px-12 lg:px-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-4">
+                Plan & Estimate Your DOOH Campaign in Minutes
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mb-4">
+                SmartAds DOOH Planner lets you target by city, venue, screen type, and more—with expert tips at every step. Build data-driven outdoor campaigns that reach your audience where they live, work, and shop.
+              </p>
+              <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+                Start My DOOH Campaign Plan <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+
+            {/* Right Image */}
+            <div className="flex justify-center">
+              <img 
+                src={toolDoohImage} 
+                alt="DOOH Planning Tool" 
+                className="rounded-lg shadow-lg max-w-full h-auto"
+              />
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Feature Cards */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { title: "Digital Billboards", desc: "High-impact outdoor LED displays", icon: Monitor },
@@ -1056,12 +1082,45 @@ export function DOOHPlanner() {
               </Card>
             ))}
           </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-4">
+              <h3 className="font-display text-3xl tracking-tight mb-4">How DOOH Planning Works</h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Plan your digital out-of-home campaign in minutes with AI-powered recommendations</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { step: 1, title: "Fill Details", desc: "Enter your contact information to get started with the DOOH campaign planning process.", icon: User },
+                { step: 2, title: "Location & Venue", desc: "Select target cities, venue type, screen type, and screen size for your campaign.", icon: MapPin },
+                { step: 3, title: "Duration & Budget", desc: "Set campaign duration, budget range, objectives, and target audience demographics.", icon: Clock },
+                { step: 4, title: "Submit & Get Estimates", desc: "Submit your requirements and receive instant cost estimates and campaign projections.", icon: BarChart3 }
+              ].map((item) => (
+                <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
+                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                    <item.icon className="h-8 w-8 text-primary" />
+                  </div>
+                  <div className="text-sm font-semibold text-primary mb-2">Step {item.step}</div>
+                  <h4 className="font-semibold mb-2">{item.title}</h4>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Multi-step Form */}
       <section ref={formRef}>
-        <div className="mb-8">
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="max-w-6xl mx-auto">
+          <div className="mb-4">
           <h3 className="font-display text-3xl tracking-tight mb-3">DOOH Campaign Planner</h3>
           <p className="text-muted-foreground max-w-2xl">
             Build your digital out-of-home campaign step by step
@@ -1070,48 +1129,42 @@ export function DOOHPlanner() {
 
         {/* Single Form Container */}
         <form onSubmit={handleSubmit}>
-          {/* Progress Indicator and Step Title */}
-          <Card className="mb-4 bg-white">
-            <CardContent className="pt-4 pb-4">
-              <div className="mb-4">
-                <h4 className="font-display text-2xl tracking-tight mb-2">
-                  {currentStep === 1 && "Campaign Basics & Location"}
-                  {currentStep === 2 && "Campaign Duration & Budget"}
-                  {currentStep === 3 && "Contact Information"}
-                </h4>
-                <p className="text-muted-foreground">
-                  {currentStep === 1 && "Set up your campaign foundation"}
-                  {currentStep === 2 && "Define your campaign timeline and budget"}
-                  {currentStep === 3 && "Enter your contact details to get your estimate"}
-                </p>
-              </div>
-              <div className="flex justify-between items-center">
-                {[1, 2, 3].map((step) => (
+          <div className="p-6 rounded-sm border border-border bg-white">
+            {/* Progress Indicator and Step Title */}
+            <div className="mb-6">
+              <h4 className="font-display text-2xl tracking-tight mb-2">
+                {currentStep === 1 && "Campaign Basics & Location"}
+                {currentStep === 2 && "Campaign Duration & Budget"}
+                {currentStep === 3 && "Contact Information"}
+              </h4>
+              <p className="text-muted-foreground mb-6">
+                {currentStep === 1 && "Set up your campaign foundation"}
+                {currentStep === 2 && "Define your campaign timeline and budget"}
+                {currentStep === 3 && "Enter your contact details to get your estimate"}
+              </p>
+              <div className="flex items-center justify-between">
+                {[1, 2, 3].map((step, index) => (
                   <div key={step} className="flex flex-col items-center">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all ${
                       step <= currentStep ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
                     }`}>
                       {step}
                     </div>
-                    <div className="text-xs text-muted-foreground mt-2">
+                    <div className="text-xs text-muted-foreground mt-2 font-medium">
                       {step === 1 ? 'Basics' : step === 2 ? 'Details' : 'Contact'}
                     </div>
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
 
-          {/* Campaign Summary & Contact - Show on Step 3 */}
-          {currentStep === 3 && (
-            <div className="space-y-6 mb-8">
-              {/* Campaign Summary */}
-              <Card className="bg-white">
-                <CardHeader>
-                  <Label className="text-lg font-semibold">Campaign Summary</Label>
-                  <p className="text-sm text-muted-foreground">Review your campaign details before submission</p>
-                </CardHeader>
-                <CardContent>
+            {/* Campaign Summary & Contact - Show on Step 3 */}
+            {currentStep === 3 && (
+              <div className="space-y-6 mb-6">
+                {/* Campaign Summary */}
+                <div className="p-4 rounded-sm border border-border bg-muted/30">
+                  <h4 className="font-semibold text-lg mb-2">Campaign Summary</h4>
+                  <p className="text-sm text-muted-foreground mb-4">Review your campaign details before submission</p>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-muted-foreground">City:</span>
@@ -1153,20 +1206,17 @@ export function DOOHPlanner() {
                   <p className="text-xs text-muted-foreground mt-4">
                     You can go back to any step to make changes
                   </p>
-                </CardContent>
-              </Card>
+                </div>
 
-              {/* Contact Form */}
-              <Card className="bg-white">
-                <CardHeader>
-                  <Label className="text-lg font-semibold">Get Your DOOH Campaign Estimate</Label>
-                  <p className="text-sm text-muted-foreground">Enter your details to view your tailored DOOH campaign estimate and screen recommendations.</p>
-                </CardHeader>
-                <CardContent>
+                {/* Contact Form */}
+                <div className="p-4 rounded-sm border border-border bg-muted/30">
+                  <h4 className="font-semibold text-lg mb-2">Get Your DOOH Campaign Estimate</h4>
+                  <p className="text-sm text-muted-foreground mb-4">Enter your details to view your tailored DOOH campaign estimate and screen recommendations.</p>
                   <div className="space-y-4">
                     <div>
-                      <Label className="text-base font-semibold mb-2 block">Full Name *</Label>
+                      <Label htmlFor="fullName">Full Name *</Label>
                       <Input
+                        id="fullName"
                         placeholder="Your full name"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
@@ -1174,8 +1224,9 @@ export function DOOHPlanner() {
                       />
                     </div>
                     <div>
-                      <Label className="text-base font-semibold mb-2 block">Email Address *</Label>
+                      <Label htmlFor="email">Email Address *</Label>
                       <Input
+                        id="email"
                         type="email"
                         placeholder="Your work email"
                         value={formData.email}
@@ -1184,8 +1235,9 @@ export function DOOHPlanner() {
                       />
                     </div>
                     <div>
-                      <Label className="text-base font-semibold mb-2 block">Phone Number *</Label>
+                      <Label htmlFor="phone">Phone Number *</Label>
                       <Input
+                        id="phone"
                         placeholder="Enter your phone number"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -1193,95 +1245,70 @@ export function DOOHPlanner() {
                       />
                     </div>
                     <div>
-                      <Label className="text-base font-semibold mb-2 block">Company Name (Optional)</Label>
+                      <Label htmlFor="company">Company Name (Optional)</Label>
                       <Input
+                        id="company"
                         placeholder="Enter company name (optional)"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       />
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-          )}
-
-          {/* Step Content */}
-          <Card className="bg-white">
-          <CardContent className="p-8">
-            {currentStep === 1 && (
-              <div className="space-y-8">
-                {/* Target Cities */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Target Cities</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Choose your target cities</p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                    {cities.slice(0, 12).map((city) => (
-                      <button
-                        key={city}
-                        onClick={() => toggleCity(city)}
-                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-center ${
-                          formData.targetCities.includes(city)
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-border hover:border-primary/50 hover:bg-muted/50'
-                        }`}
-                      >
-                        <span className="text-sm font-medium">{city}</span>
-                      </button>
-                    ))}
-                  </div>
                 </div>
+              </div>
+            )}
 
-                {/* Venue Type */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Venue Type</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Select the type of venue for your DOOH campaign</p>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {[
-                      { name: "Shopping Mall", icon: Building2 },
-                      { name: "Airport", icon: Plane },
-                      { name: "Metro Station", icon: Train },
-                      { name: "Corporate Park", icon: Building },
-                      { name: "Hospital", icon: Hospital },
-                      { name: "Gym/Fitness Center", icon: Dumbbell },
-                      { name: "Restaurant/Cafe", icon: Utensils },
-                      { name: "Gas Station", icon: Fuel },
-                      { name: "Highway Billboard", icon: Monitor },
-                      { name: "University Campus", icon: GraduationCap }
-                    ].map((venue) => (
-                      <button
-                        key={venue.name}
-                        onClick={() => {
-                          const newVenueScreenTypes = venueScreenTypes[venue.name] || [];
-                          const currentScreenTypeValid = newVenueScreenTypes.includes(formData.screenType);
-                          setFormData({ 
-                            ...formData, 
-                            venueType: venue.name,
-                            screenType: currentScreenTypeValid ? formData.screenType : ""
-                          });
-                        }}
-                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-left ${
-                          formData.venueType === venue.name
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-border hover:border-primary/50 hover:bg-muted/50'
-                        }`}
-                      >
-                        <div className="flex flex-col items-center gap-2 text-center">
-                          <venue.icon className="h-6 w-6" />
-                          <span className="text-sm font-medium">{venue.name}</span>
-                        </div>
-                      </button>
-                    ))}
+            {/* Step Content */}
+            {currentStep === 1 && (
+              <div className="space-y-6">
+                {/* Target Cities & Venue Type */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <Label>Target City</Label>
+                    <Select value={formData.targetCities[0] || ""} onValueChange={(value) => setFormData({ ...formData, targetCities: [value] })}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select your target city" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {cities.map((city) => (
+                          <SelectItem key={city} value={city}>{city}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label>Venue Type</Label>
+                    <Select value={formData.venueType} onValueChange={(value) => {
+                      const newVenueScreenTypes = venueScreenTypes[value] || [];
+                      const currentScreenTypeValid = newVenueScreenTypes.includes(formData.screenType);
+                      setFormData({ 
+                        ...formData, 
+                        venueType: value,
+                        screenType: currentScreenTypeValid ? formData.screenType : ""
+                      });
+                    }}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select venue type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {[
+                          "Shopping Mall", "Airport", "Metro Station", "Corporate Park", "Hospital",
+                          "Gym/Fitness Center", "Restaurant/Cafe", "Gas Station", "Highway Billboard", "University Campus"
+                        ].map((venue) => (
+                          <SelectItem key={venue} value={venue}>{venue}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
 
                 {/* Screen Type & Size */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Screen Configuration</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Configure your screen type and size preferences</p>
+                <div>
+                  <Label>Screen Configuration</Label>
+                  <p className="text-sm text-muted-foreground mb-4">Configure your screen type and size preferences</p>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <Label className="text-base font-semibold mb-3 block">Screen Type</Label>
+                      <Label>Screen Type</Label>
                       <Select
                         value={formData.screenType}
                         onValueChange={(value) => setFormData({ ...formData, screenType: value })}
@@ -1298,7 +1325,7 @@ export function DOOHPlanner() {
                       </Select>
                     </div>
                     <div>
-                      <Label className="text-base font-semibold mb-3 block">Screen Size</Label>
+                      <Label>Screen Size</Label>
                       <Select value={formData.screenSize} onValueChange={(value) => setFormData({ ...formData, screenSize: value })}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select size" />
@@ -1321,12 +1348,12 @@ export function DOOHPlanner() {
             {currentStep === 2 && (
               <div className="space-y-8">
                 {/* Campaign Duration & Start Date */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Campaign Timeline</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Set your campaign start date and duration</p>
+                <div>
+                  <Label>Campaign Timeline</Label>
+                  <p className="text-sm text-muted-foreground mb-4">Set your campaign start date and duration</p>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <Label className="text-base font-semibold mb-3 block">Start Date</Label>
+                      <Label>Start Date</Label>
                       <Input
                         type="date"
                         value={formData.startDate}
@@ -1334,7 +1361,7 @@ export function DOOHPlanner() {
                       />
                     </div>
                     <div>
-                      <Label className="text-base font-semibold mb-3 block">Duration</Label>
+                      <Label>Duration</Label>
                       <Select value={formData.duration} onValueChange={(value) => setFormData({ ...formData, duration: value })}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select duration" />
@@ -1350,54 +1377,41 @@ export function DOOHPlanner() {
                 </div>
 
                 {/* Budget Range */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Budget Range</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Select your campaign budget range</p>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-                    {budgetRanges.map((range) => (
-                      <button
-                        key={range}
-                        onClick={() => setFormData({ ...formData, budgetRange: range })}
-                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-center ${
-                          formData.budgetRange === range
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-border hover:border-primary/50 hover:bg-muted/50'
-                        }`}
-                      >
-                        <span className="text-sm font-medium">{range}</span>
-                      </button>
-                    ))}
-                  </div>
+                <div>
+                  <Label>Budget Range</Label>
+                  <Select value={formData.budgetRange} onValueChange={(value) => setFormData({ ...formData, budgetRange: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select your campaign budget range" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {budgetRanges.map((range) => (
+                        <SelectItem key={range} value={range}>{range}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {/* Campaign Objective */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Campaign Objective</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Define the primary goal of your campaign</p>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    {campaignObjectives.map((objective) => (
-                      <button
-                        key={objective}
-                        onClick={() => setFormData({ ...formData, objective: objective })}
-                        className={`p-4 rounded-lg border-2 transition-all duration-200 text-center ${
-                          formData.objective === objective
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-border hover:border-primary/50 hover:bg-muted/50'
-                        }`}
-                      >
-                        <span className="text-sm font-medium">{objective}</span>
-                      </button>
-                    ))}
-                  </div>
+                <div>
+                  <Label>Campaign Objective</Label>
+                  <Select value={formData.objective} onValueChange={(value) => setFormData({ ...formData, objective: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Define the primary goal of your campaign" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {campaignObjectives.map((objective) => (
+                        <SelectItem key={objective} value={objective}>{objective}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {/* Target Audience */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Target Audience (Optional)</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Specify your target audience for better targeting</p>
+                <div>
+                  <Label>Target Audience (Optional)</Label>
                   <Select value={formData.targetAudience} onValueChange={(value) => setFormData({ ...formData, targetAudience: value })}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select target audience" />
+                      <SelectValue placeholder="Specify your target audience for better targeting" />
                     </SelectTrigger>
                     <SelectContent>
                       {targetAudiences.map((audience) => (
@@ -1408,9 +1422,9 @@ export function DOOHPlanner() {
                 </div>
 
                 {/* Special Preferences */}
-                <div className="bg-muted/30 rounded-xl p-6">
-                  <Label className="text-lg font-semibold mb-2 block">Special Preferences (Optional)</Label>
-                  <p className="text-sm text-muted-foreground mb-6">Any specific preferences? e.g., proximity to competitors, preferred neighborhoods, specific POIs, etc.</p>
+                <div>
+                  <Label>Special Preferences (Optional)</Label>
+                  <p className="text-sm text-muted-foreground mb-4">Any specific preferences? e.g., proximity to competitors, preferred neighborhoods, specific POIs, etc.</p>
                   <Input
                     placeholder="Enter your special preferences"
                     value={formData.specialPreferences}
@@ -1419,8 +1433,6 @@ export function DOOHPlanner() {
                 </div>
               </div>
             )}
-
-
 
             <div className="flex justify-between pt-8">
               <Button variant="outline" disabled={currentStep === 1} onClick={handlePrevStep} className="px-6">
@@ -1436,16 +1448,18 @@ export function DOOHPlanner() {
                 </Button>
               )}
             </div>
-          </CardContent>
-        </Card>
+          </div>
       </form>
+      </div>
+      </div>
       </section>
 
       {/* Estimate Results */}
-      {showEstimate && estimate && (
-        <section ref={estimateRef} className="rounded-sm border border-border bg-blue-50">
-          <div className="px-4 py-12">
-            <div className="text-center mb-12">
+      {showEstimate && (
+        <section ref={estimateRef}>
+          <div className="px-6 md:px-12 lg:px-16 py-6">
+            <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-4">
               <h3 className="font-display text-3xl tracking-tight mb-4">Your DOOH Campaign Estimate</h3>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 Based on your campaign parameters, here's your estimated cost and reach.
@@ -1453,7 +1467,7 @@ export function DOOHPlanner() {
             </div>
 
             {/* Campaign Summary */}
-            <Card className="mb-8 bg-white">
+            <Card className="mb-4 bg-white">
               <CardHeader>
                 <CardTitle>Campaign Summary</CardTitle>
               </CardHeader>
@@ -1496,7 +1510,7 @@ export function DOOHPlanner() {
             </Card>
 
             {/* Final Cost Display */}
-            <Card className="mb-8 bg-white bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
+            <Card className="mb-4 bg-white bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
               <CardContent className="pt-8 pb-8 text-center">
                 <div className="text-sm text-muted-foreground mb-2 uppercase tracking-wider">Final Campaign Cost</div>
                 <div className="text-5xl font-bold text-primary mb-2">₹{estimate.estimatedCost.toLocaleString()}</div>
@@ -1505,7 +1519,7 @@ export function DOOHPlanner() {
             </Card>
 
             {/* Key Metrics */}
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <div className="grid md:grid-cols-2 gap-6 mb-4">
               <Card className="bg-white bg-primary/5 border-primary/20">
                 <CardContent className="pt-6 text-center">
                   <div className="text-sm text-muted-foreground mb-2">Estimated Reach</div>
@@ -1544,13 +1558,15 @@ export function DOOHPlanner() {
               </Button>
             </div>
           </div>
+          </div>
         </section>
       )}
 
       {/* DOOH Formats Explained */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
-          <div className="text-center mb-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-4">
             <h3 className="font-display text-3xl tracking-tight mb-4">DOOH Formats Explained</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Understand the different digital out-of-home advertising formats and their best use cases.
@@ -1579,51 +1595,99 @@ export function DOOHPlanner() {
               </Card>
             ))}
           </div>
+          </div>
         </div>
       </section>
 
-      {/* DOOH Success Tips */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
-          <div className="text-center mb-12">
-            <h3 className="font-display text-3xl tracking-tight mb-4">DOOH Success Tips</h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Best practices to maximize the impact of your digital out-of-home campaigns.
-            </p>
-          </div>
+      {/* Want Expert Help */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6">
+              <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Get personalized guidance from our DOOH advertising specialists to maximize your campaign effectiveness</p>
+            </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              { title: "Location Matters", desc: "Choose venues that align with your target audience's lifestyle and daily routines.", icon: MapPin },
-              { title: "Bold Creatives", desc: "Use high-contrast visuals, large fonts, and minimal text for maximum impact from a distance.", icon: Zap },
-              { title: "Consider Dwell Time", desc: "Match your message length to venue dwell time. Quick messages for transit, detailed for waiting areas.", icon: Clock },
-              { title: "Dynamic Triggers", desc: "Use dayparting and weather-triggered content to increase relevance and engagement.", icon: TrendingUp }
-            ].map((item, index) => (
-              <Card key={index} className="bg-white hover:shadow-lg transition-all duration-300">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
                 <CardContent className="pt-6">
-                  <div className="flex gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                      <item.icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-2">{item.title}</h4>
-                      <p className="text-sm text-muted-foreground">{item.desc}</p>
-                    </div>
-                  </div>
+                  <Award className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">10+ Years Experience</h4>
+                  <p className="text-sm text-muted-foreground">Our team has managed DOOH campaigns since the inception, understanding every nuance of the ecosystem.</p>
                 </CardContent>
               </Card>
-            ))}
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                  <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Globe className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                  <p className="text-sm text-muted-foreground">Leverage our direct relationships with DOOH media owners and venue partners across India.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                  <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+              <CardContent className="p-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold mb-4">What You'll Get:</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Comprehensive media plan with optimal mix</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Competitive rate negotiations</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Creative strategy recommendations</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Real-time campaign monitoring</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Performance optimization throughout campaign</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Post-campaign analysis and insights</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-sm">
+                    <Phone className="h-12 w-12 text-primary mb-4" />
+                    <h4 className="font-semibold mb-2">Expert Consultation</h4>
+                    <p className="text-sm text-muted-foreground mb-4">Get personalized guidance from our specialists</p>
+                    <Button asChild size="lg" className="w-full">
+                      <a href="tel:9004001000">
+                        <Phone className="h-4 w-4 mr-2" />
+                        Call 9004001000
+                      </a>
+                    </Button>
+                    <p className="text-xs text-muted-foreground mt-3">Available 24/7 for immediate assistance</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
-      </section>
-
-      {/* Back to All Tools */}
-      <section className="text-center py-8">
-        <Link to="/">
-          <Button variant="outline" className="gap-2">
-            Back to All Tools <ArrowLeft className="h-4 w-4" />
-          </Button>
-        </Link>
       </section>
     </div>
   );

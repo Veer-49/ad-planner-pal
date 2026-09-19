@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
-import { Calculator, Sparkles, Zap, BookOpen, HelpCircle, ArrowRight, Check, TrendingUp, Target, BarChart3, DollarSign } from "lucide-react";
+import { Calculator, Sparkles, Zap, BookOpen, HelpCircle, ArrowRight, Check, TrendingUp, Target, BarChart3, DollarSign, Users, Clock, Phone, Award, Globe } from "lucide-react";
+import toolBudgetImage from "@/assets/tool-budget.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -1215,41 +1216,52 @@ export function BudgetEstimator() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8">
           {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
-              SmartAds Advertising Budget Estimator
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-              Plan your campaign budget instantly across all media channels—get expert recommendations, cost breakdowns, and download-ready reports in seconds.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button
-                size="lg"
-                className="gap-2 bg-red-600 hover:bg-red-700 text-white"
-                onClick={() => document.getElementById('campaign-form')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Start Your Estimate <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline"
-              >
-                View Sample Report
-              </Button>
+      <div className="w-full py-8 md:py-12 bg-smartads-blue">
+        <div className="px-6 md:px-12 lg:px-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+                SmartAds Advertising Budget Estimator
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mb-8">
+                Plan your campaign budget instantly across all media channels—get expert recommendations, cost breakdowns, and download-ready reports in seconds.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button
+                  size="lg"
+                  className="gap-2 bg-red-600 hover:bg-red-700 text-white"
+                  onClick={() => document.getElementById('campaign-form')?.scrollIntoView({ behavior: 'smooth' })}
+                >
+                  Start Your Estimate <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                >
+                  View Sample Report
+                </Button>
+              </div>
+            </div>
+
+            {/* Right Image */}
+            <div className="flex justify-center">
+              <img 
+                src={toolBudgetImage} 
+                alt="Budget Estimator Tool" 
+                className="rounded-lg shadow-lg max-w-full h-auto"
+              />
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Features Section */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-4">
+          <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
             <Card className="hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
               <CardContent className="pt-6">
@@ -1281,12 +1293,45 @@ export function BudgetEstimator() {
               </CardContent>
             </Card>
           </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="text-center mb-4">
+            <h3 className="font-display text-3xl tracking-tight mb-4">How Budget Estimator Works</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Plan your advertising budget in 4 simple steps with AI-powered allocation and expert insights.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { step: 1, title: "Fill Details", desc: "Enter your contact information to get started with the budget planning process.", icon: Users },
+              { step: 2, title: "Media Type Location & Duration", desc: "Choose media types, campaign duration, and target locations for your budget.", icon: Calculator },
+              { step: 3, title: "Goals", desc: "Define campaign objectives and budget range for optimal allocation.", icon: Target },
+              { step: 4, title: "Submit & Get Rates", desc: "Receive instant budget breakdown and media allocation recommendations.", icon: BarChart3 }
+            ].map((item) => (
+              <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="h-8 w-8 text-primary" />
+                </div>
+                <div className="text-sm text-muted-foreground mb-2">Step {item.step}</div>
+                <h4 className="font-semibold mb-3">{item.title}</h4>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Main Form Section */}
       <section id="campaign-form">
-        <div className="mb-8">
+        <div className="px-6 md:px-12 lg:px-16 py-4">
+          <div className="max-w-6xl mx-auto">
+          <div className="mb-4">
           <h3 className="font-display text-3xl tracking-tight mb-3">Budget Estimator</h3>
           <p className="text-muted-foreground max-w-2xl">
             Campaign Details
@@ -1438,44 +1483,56 @@ export function BudgetEstimator() {
                   </div>
                 </div>
 
-                {/* Brand Stage */}
-                <div>
-                  <Label>Brand Stage</Label>
-                  <Select
-                    value={formData.brandStage}
-                    onValueChange={(value) => setFormData({ ...formData, brandStage: value as BrandStage })}
-                  >
-                    <SelectTrigger className="mt-2">
-                      <SelectValue placeholder="Select brand stage" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {brandStages.map((stage) => (
-                        <SelectItem key={stage} value={stage}>
-                          {stage}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+                {/* Brand Stage, Campaign Objective, Target Reach */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <Label>Brand Stage</Label>
+                    <Select
+                      value={formData.brandStage}
+                      onValueChange={(value) => setFormData({ ...formData, brandStage: value as BrandStage })}
+                    >
+                      <SelectTrigger className="mt-2">
+                        <SelectValue placeholder="Select brand stage" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {brandStages.map((stage) => (
+                          <SelectItem key={stage} value={stage}>
+                            {stage}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-                {/* Campaign Objective */}
-                <div>
-                  <Label>Campaign Objective</Label>
-                  <Select
-                    value={formData.objective}
-                    onValueChange={(value) => setFormData({ ...formData, objective: value as CampaignObjective })}
-                  >
-                    <SelectTrigger className="mt-2">
-                      <SelectValue placeholder="Select objective" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {objectives.map((obj) => (
-                        <SelectItem key={obj} value={obj}>
-                          {obj}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <div>
+                    <Label>Campaign Objective</Label>
+                    <Select
+                      value={formData.objective}
+                      onValueChange={(value) => setFormData({ ...formData, objective: value as CampaignObjective })}
+                    >
+                      <SelectTrigger className="mt-2">
+                        <SelectValue placeholder="Select objective" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {objectives.map((obj) => (
+                          <SelectItem key={obj} value={obj}>
+                            {obj}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label>Target Reach</Label>
+                    <Input
+                      type="number"
+                      value={formData.targetReach}
+                      onChange={(e) => setFormData({ ...formData, targetReach: Number(e.target.value) })}
+                      placeholder="Enter target reach"
+                      className="mt-2"
+                    />
+                  </div>
                 </div>
 
                 {/* Demographics */}
@@ -1505,18 +1562,6 @@ export function BudgetEstimator() {
                   </div>
                 )}
 
-                {/* Target Reach */}
-                <div>
-                  <Label>Target Reach</Label>
-                  <Input
-                    type="number"
-                    value={formData.targetReach}
-                    onChange={(e) => setFormData({ ...formData, targetReach: Number(e.target.value) })}
-                    placeholder="Enter target reach"
-                    className="mt-2"
-                  />
-                </div>
-
                 <Button
                   type="submit"
                   size="lg"
@@ -1529,13 +1574,16 @@ export function BudgetEstimator() {
             </CardContent>
           </Card>
         </div>
+        </div>
+        </div>
       </section>
 
       {/* Results Section */}
       {showResults && (
-        <section className="rounded-sm border border-border bg-blue-50">
-          <div className="px-4 py-12">
-            <div className="text-center mb-12">
+        <section>
+          <div className="px-6 md:px-12 lg:px-16 py-4">
+            <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6">
               <h3 className="font-display text-3xl tracking-tight mb-4">Budget Allocation Results</h3>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 Optimized media plan based on your requirements
@@ -1651,13 +1699,15 @@ export function BudgetEstimator() {
               )}
             </div>
           </div>
+          </div>
         </section>
       )}
 
       {/* Education Center */}
-      <section className="rounded-sm border border-border bg-card/40">
-        <div className="px-4 py-12">
-          <div className="text-center mb-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-6">
             <h3 className="font-display text-3xl tracking-tight mb-4">Budget Planning Education Center</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Master the art of advertising budget allocation with expert insights and industry best practices
@@ -1665,7 +1715,7 @@ export function BudgetEstimator() {
           </div>
 
           <Tabs defaultValue="tips" className="w-full">
-            <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto">
+            <TabsList className="grid w-full grid-cols-4 max-w-4xl mx-auto">
               <TabsTrigger value="tips">Tips</TabsTrigger>
               <TabsTrigger value="media-costs">Media Costs</TabsTrigger>
               <TabsTrigger value="glossary">Glossary</TabsTrigger>
@@ -1673,7 +1723,7 @@ export function BudgetEstimator() {
             </TabsList>
 
             {/* Tips Tab */}
-            <TabsContent value="tips" className="mt-8">
+            <TabsContent value="tips" className="mt-6">
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {educationTips.map((tip, index) => (
                   <Card key={index} className="hover:shadow-lg transition-all duration-300">
@@ -1761,8 +1811,104 @@ export function BudgetEstimator() {
               </div>
             </TabsContent>
           </Tabs>
+          </div>
+          </div>
+      </section>
+
+      {/* Expert Help Section */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="text-center mb-6">
+            <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Get personalized guidance from our advertising specialists to maximize your campaign effectiveness
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Award className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">10+ Years Experience</h4>
+                <p className="text-sm text-muted-foreground">Our team has managed advertising campaigns across India, understanding every nuance of the media landscape.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Target className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Globe className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                <p className="text-sm text-muted-foreground">Leverage our direct relationships with media partners for better rates and placements.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+            <CardContent className="pt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="font-display text-xl tracking-tight mb-4">What You'll Get:</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Comprehensive media plan with optimal mix</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Competitive rate negotiations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Creative strategy recommendations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Real-time campaign monitoring</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Performance optimization throughout campaign</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Post-campaign analysis and insights</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-lg">
+                  <Phone className="h-12 w-12 text-primary mb-4" />
+                  <h4 className="font-display text-lg tracking-tight mb-2">Need Expert Guidance?</h4>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Get personalized consultation from our advertising specialists
+                  </p>
+                  <a href="tel:9004001000" className="block w-full">
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white" size="lg">
+                      Call 9004001000
+                    </Button>
+                  </a>
+                  <p className="text-xs text-muted-foreground mt-3">
+                    Available 24/7 for immediate assistance
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
-        </div>
+    </div>
   );
 }

@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Radio, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Monitor, Search, Clock, Award, Headphones, Download, MapPin, ArrowLeft } from "lucide-react";
+import { Radio, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Monitor, Search, Clock, Award, Headphones, Download, MapPin, ArrowLeft, Phone } from "lucide-react";
+import toolRadioImage from "@/assets/tool-radio.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent } from "@/components/ui/card";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
@@ -391,6 +393,25 @@ function useCountUp(end: number, duration: number = 2000, decimals: number = 0) 
 }
 
 export function RadioPlanner() {
+  // Hide scrollbar styles
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
   // Animated counters for dashboard stats
   const weeklyReach = useCountUp(2.5, 2000, 1);
   const radioStations = useCountUp(15, 2000);
@@ -412,6 +433,7 @@ export function RadioPlanner() {
   const [showEstimates, setShowEstimates] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const estimatesRef = useRef<HTMLDivElement>(null);
+  const howItWorksRef = useRef<HTMLDivElement>(null);
   const [selectedCity, setSelectedCity] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -424,68 +446,45 @@ export function RadioPlanner() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
-              SmartAds Radio Campaign Planner
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-              Plan optimized radio campaigns in minutes, powered by AI and industry experts.
-            </p>
-
-            {/* City Selection */}
-            <div className="max-w-2xl mx-auto mb-8">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  placeholder="Search for your city..."
-                  className="pl-12 h-14 rounded-2xl text-base"
-                  value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                />
-              </div>
-              
-              <div className="grid grid-cols-3 md:grid-cols-4 gap-3 mt-4">
-                {cities.slice(0, 7).map((city) => (
-                  <button
-                    key={city}
-                    onClick={() => setSelectedCity(city)}
-                    className={`p-3 rounded-xl border-2 transition-all duration-200 text-center ${
-                      selectedCity === city
-                        ? 'border-primary bg-primary/5 text-primary'
-                        : 'border-border hover:border-primary/50 hover:bg-muted/50'
-                    }`}
-                  >
-                    <span className="text-sm font-medium">{city}</span>
-                  </button>
-                ))}
-              </div>
+      <div className="w-full py-8 md:py-12 bg-smartads-blue">
+        <div className="px-6 md:px-12 lg:px-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+                SmartAds Radio Campaign Planner
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mb-8">
+                Plan optimized radio campaigns in minutes, powered by AI and industry experts.
+              </p>
+              <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+                Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
+              </Button>
             </div>
 
-            <Button
-              size="lg"
-              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
-              onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-            >
-              Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
-            </Button>
+            {/* Right Image */}
+            <div className="flex justify-center">
+              <img 
+                src={toolRadioImage} 
+                alt="Radio Planning Tool" 
+                className="rounded-lg shadow-lg max-w-full h-auto"
+              />
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Radio Dashboard */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-8">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-4">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="font-display text-2xl tracking-tight mb-1">Radio Dashboard</h3>
               <p className="text-sm text-muted-foreground">Live campaign overview</p>
             </div>
-            <Button variant="outline" size="sm" className="gap-2">
+            <Button variant="outline" size="sm" className="gap-2" onClick={() => howItWorksRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
               <Play className="h-4 w-4" />
               See how it works
             </Button>
@@ -523,9 +522,9 @@ export function RadioPlanner() {
       </section>
 
       {/* How It Works */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
-          <div className="text-center mb-12">
+      <section ref={howItWorksRef}>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="text-center mb-6">
             <h3 className="font-display text-3xl tracking-tight mb-4">How It Works</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Plan your radio campaign in 4 simple steps with AI-powered recommendations and expert validation.
@@ -534,10 +533,10 @@ export function RadioPlanner() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { step: 1, title: "Select City & Set Goals", desc: "Choose your target city and define campaign objectives like brand awareness, reach, or conversions.", icon: MapPin },
-              { step: 2, title: "Define Your Audience", desc: "Specify demographics including age groups, gender, income levels, and lifestyle preferences.", icon: Users },
-              { step: 3, title: "Choose Stations & Slots", desc: "Select from peak hours, local programming, or national shows based on your budget and reach goals.", icon: Radio },
-              { step: 4, title: "Preview & Launch", desc: "Review your optimized media plan and connect with our experts for final validation before launch.", icon: Target }
+              { step: 1, title: "Fill the Details", desc: "Enter your contact information to get started with the campaign planning process.", icon: Users },
+              { step: 2, title: "Select Location & Stations", desc: "Choose your target city, radio station, and number of slots for your campaign.", icon: MapPin },
+              { step: 3, title: "Duration & Audience", desc: "Set campaign duration and target audience demographics for optimized reach.", icon: Clock },
+              { step: 4, title: "Submit & Get Estimates", desc: "Submit your requirements and receive instant cost estimates and campaign projections.", icon: Target }
             ].map((item) => (
               <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
@@ -554,14 +553,15 @@ export function RadioPlanner() {
 
       {/* Campaign Calculator */}
       <section ref={formRef}>
-        <div className="mb-8">
-          <h3 className="font-display text-3xl tracking-tight mb-3">Campaign Calculator</h3>
-          <p className="text-muted-foreground max-w-2xl">
-            Get instant campaign estimates. See projected reach, impressions, and station recommendations for your radio campaign.
-          </p>
-        </div>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="mb-8">
+            <h3 className="font-display text-3xl tracking-tight mb-3">Campaign Calculator</h3>
+            <p className="text-muted-foreground max-w-2xl">
+              Get instant campaign estimates. See projected reach, impressions, and station recommendations for your radio campaign.
+            </p>
+          </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-2 gap-8">
           {/* Form */}
           <div className="p-6 rounded-sm border border-border bg-white">
             <h3 className="font-semibold text-lg mb-2">Contact Information</h3>
@@ -844,12 +844,13 @@ export function RadioPlanner() {
               )}
           </div>
         </div>
+        </div>
       </section>
 
       {/* Why Choose Section */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12">
-          <div className="text-center mb-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="text-center mb-6">
             <h3 className="font-display text-3xl tracking-tight mb-4">Why Choose SmartAds Radio Planner?</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Leverage cutting-edge technology and industry expertise to create radio campaigns that deliver exceptional results.
@@ -898,47 +899,103 @@ export function RadioPlanner() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="rounded-sm border border-border bg-blue-50">
-        <div className="px-4 py-12 text-center">
-          <h3 className="font-display text-3xl tracking-tight mb-4">Ready to Launch Your Radio Campaign?</h3>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Get started with our AI-powered planner or connect with a radio advertising expert for personalized guidance.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button
-              size="lg"
-              className="gap-2 bg-red-600 hover:bg-red-700 text-white"
-              onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-            >
-              Launch My Radio Plan <ArrowRight className="h-4 w-4" />
-            </Button>
+      {/* Expert Help Section */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="text-center mb-6">
+            <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Get personalized guidance from our radio advertising specialists to maximize your campaign effectiveness
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
-            <div className="text-center">
-              <div className="font-display text-2xl font-bold text-primary mb-1">40%</div>
-              <div className="text-sm text-muted-foreground">Cost Savings</div>
-            </div>
-            <div className="text-center">
-              <div className="font-display text-2xl font-bold text-primary mb-1">48hr</div>
-              <div className="text-sm text-muted-foreground">Quick Launch</div>
-            </div>
-            <div className="text-center">
-              <div className="font-display text-2xl font-bold text-primary mb-1">24/7</div>
-              <div className="text-sm text-muted-foreground">Support</div>
-            </div>
-            <div className="text-center">
-              <div className="font-display text-2xl font-bold text-primary mb-1">95%</div>
-              <div className="text-sm text-muted-foreground">Success Rate</div>
-            </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Award className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">10+ Years Radio Experience</h4>
+                <p className="text-sm text-muted-foreground">Our team has managed radio campaigns across India, understanding every nuance of the medium.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Target className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Globe className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                <p className="text-sm text-muted-foreground">Leverage our direct relationships with radio stations across India for better rates.</p>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
+              </CardContent>
+            </Card>
           </div>
+
+          <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+            <CardContent className="pt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="font-display text-xl tracking-tight mb-4">What You'll Get:</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Comprehensive media plan with optimal mix</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Competitive rate negotiations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Creative strategy recommendations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Real-time campaign monitoring</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Performance optimization throughout campaign</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Post-campaign analysis and insights</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-lg">
+                  <Phone className="h-12 w-12 text-primary mb-4" />
+                  <h4 className="font-display text-lg tracking-tight mb-2">Need Expert Guidance?</h4>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Get personalized consultation from our radio advertising specialists
+                  </p>
+                  <a href="tel:9004001000" className="block w-full">
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white" size="lg">
+                      Call 9004001000
+                    </Button>
+                  </a>
+                  <p className="text-xs text-muted-foreground mt-3">
+                    Available 24/7 for immediate assistance
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
       {/* Back to All Tools */}
-      <section className="text-center py-8">
+      <section className="text-center py-4">
         <Link to="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />

@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tv, Play, Clock, Eye, TrendingUp, Zap } from "lucide-react";
+import { Tv, Play, Clock, Eye, TrendingUp, Zap, ArrowRight, Users, Target, Award, Globe, Phone, Check } from "lucide-react";
+import toolTvImage from "@/assets/tool-tv.jpg";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/tv-planner")({
   head: () => ({
@@ -315,36 +317,75 @@ function Page() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <ToolPageShell
-          name="TV Advertising Tool"
-          category="TV"
-          description={"Master Indian TV advertising formats with interactive visualizer and comprehensive format guide."}
-          icon={Tv}
-        >
-          <div className="container-custom py-8">
-            <div className="text-center mb-8">
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-                Mastering Indian TV Advertising Types
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-4xl mx-auto mb-6">
-                Television in India, especially news genres like Aaj Tak or Republic, offers a complex ecosystem of advertising formats beyond the standard commercial. From aggressive "L-Bands" to subtle "Laptop Branding," use this interactive guide to visualize and understand every format available.
-              </p>
-            </div>
+        {/* Hero Section */}
+        <div className="w-full py-16 md:py-24 bg-smartads-blue">
+          <div className="px-4 md:px-6 lg:px-8">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              {/* Left Content */}
+              <div>
+                <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+                  Master Indian TV Advertising Formats
+                </h2>
+                <p className="text-lg text-muted-foreground max-w-3xl mb-8">
+                  Television in India offers a complex ecosystem of advertising formats beyond the standard commercial. From aggressive "L-Bands" to subtle "Laptop Branding," use this interactive guide to visualize and understand every format available.
+                </p>
+                <Button size="lg" className="gap-2 bg-red-600 hover:bg-red-700 text-white" onClick={() => document.getElementById('tv-form')?.scrollIntoView({ behavior: 'smooth' })}>
+                  Explore TV Formats <ArrowRight className="h-4 w-4" />
+                </Button>
+              </div>
 
+              {/* Right Image */}
+              <div className="flex justify-center">
+                <img 
+                  src={toolTvImage} 
+                  alt="TV Advertising Tool" 
+                  className="rounded-lg shadow-lg max-w-full h-auto"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Feature Cards */}
+        <section>
+          <div className="px-4 md:px-6 lg:px-8 py-6">
+            <div className="max-w-7xl mx-auto">
+              <div className="text-center mb-6">
+                <h3 className="font-display text-2xl tracking-tight">Why Choose TV Advertising?</h3>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  { title: "Mass Audience Reach", desc: "Reach millions of viewers across cities, regions, and diverse audience groups.", icon: Users },
+                  { title: "High Brand Visibility", desc: "Build strong brand awareness through impactful video, sound, and visual storytelling.", icon: Eye },
+                  { title: "Targeted Advertising", desc: "Choose specific channels, programs, time slots, and audience segments to reach relevant viewers.", icon: Target },
+                  { title: "High Impact & Recall", desc: "Combine audio and visuals to create memorable advertisements that strengthen brand recall.", icon: TrendingUp }
+                ].map((item, index) => (
+                  <Card key={index} className="bg-white hover:shadow-lg transition-all duration-300">
+                    <CardContent className="pt-6">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                        <item.icon className="h-6 w-6 text-primary" />
+                      </div>
+                      <h4 className="font-semibold mb-2">{item.title}</h4>
+                      <p className="text-sm text-muted-foreground">{item.desc}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="px-4 md:px-6 lg:px-8 py-8 bg-smartads-blue" id="tv-form">
+            <div className="max-w-7xl mx-auto">
+              <div className="text-center mb-6">
+                <h3 className="font-display text-2xl tracking-tight">Ad Format Visualizer</h3>
+                <p className="text-muted-foreground">Select an ad type from the list to preview how it appears on a typical Indian News Channel layout</p>
+              </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Ad Format Selector */}
               <div className="lg:col-span-1">
                 <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Tv className="h-5 w-5" />
-                      Ad Format Visualizer
-                    </CardTitle>
-                    <p className="text-sm text-muted-foreground">
-                      Select an ad type from the list to preview how it appears on a typical Indian News Channel layout.
-                    </p>
-                  </CardHeader>
-                  <CardContent>
+                  <CardContent className="pt-6">
                     <div className="space-y-2">
                       {adFormats.map((format) => (
                         <Button
@@ -440,61 +481,189 @@ For precise pricing, please get in touch with us — we'd love to assist you!
                     </div>
                   </CardContent>
                 </Card>
-
-                {/* Strategic Comparison */}
-                <Card className="mt-6">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5" />
-                      Strategic Comparison
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="prose prose-sm max-w-none">
-                      <p className="text-muted-foreground">
-                        Choosing the right format depends on the campaign objective. High Impact formats like L-Bands demand attention but can annoy viewers. Low Intrusiveness formats like Scrollers build recall through frequency without disrupting content.
-                      </p>
-                      <div className="mt-4 p-4 bg-muted/50 rounded-lg">
-                        <h4 className="font-medium mb-2">Key Trade-off</h4>
-                        <p className="text-sm text-muted-foreground">
-                          Video Ads (FCT) offer the best storytelling but have high channel switching rates. On-screen overlays (L-Band, Aston) guarantee visibility as content continues.
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Comprehensive Glossary */}
-            <Card className="mt-8">
-              <CardHeader>
-                <CardTitle>Comprehensive Ad Type Glossary</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {adFormats.map((format) => (
-                    <div key={format.id} className="space-y-2 p-4 border rounded-lg">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-medium">{format.name}</h3>
+        {/* Strategic Comparison */}
+        <section>
+          <div className="px-4 md:px-6 lg:px-8 py-6">
+            <div className="max-w-7xl mx-auto">
+              <div className="text-center mb-6">
+                <h3 className="font-display text-2xl tracking-tight flex items-center justify-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Choosing the Right TV Advertising Format
+                </h3>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse border border-primary/20">
+                  <thead>
+                    <tr className="border-b bg-primary/5">
+                      <th className="text-left p-4 font-semibold">Objective</th>
+                      <th className="text-left p-4 font-semibold">Recommended Format</th>
+                      <th className="text-left p-4 font-semibold">Why</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b">
+                      <td className="p-4 font-medium">Maximum Reach</td>
+                      <td className="p-4">Video Ad (FCT)</td>
+                      <td className="p-4">Reaches a broad TV audience with strong audio-visual impact</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-4 font-medium">Brand Awareness</td>
+                      <td className="p-4">L-Band / Aston</td>
+                      <td className="p-4">Keeps the brand visible while the program continues</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-4 font-medium">Product Promotion</td>
+                      <td className="p-4">FCT + L-Band</td>
+                      <td className="p-4">Combines storytelling with additional on-screen visibility</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-4 font-medium">Offers & Announcements</td>
+                      <td className="p-4">Scroller / Ticker</td>
+                      <td className="p-4">Communicates short promotional messages repeatedly</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="p-4 font-medium">Premium Branding</td>
+                      <td className="p-4">Logo Bug / Channel Identity</td>
+                      <td className="p-4">Maintains continuous brand presence during selected programming</td>
+                    </tr>
+                    <tr>
+                      <td className="p-4 font-medium">Detailed Product Demo</td>
+                      <td className="p-4">Teleshopping / Long Form</td>
+                      <td className="p-4">Provides more time to explain the product and its benefits</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Comprehensive Glossary */}
+        <section>
+          <div className="px-4 md:px-6 lg:px-8 py-6 bg-smartads-blue">
+            <div className="max-w-7xl mx-auto">
+              <div className="text-center mb-6">
+                <h3 className="font-display text-2xl tracking-tight">Comprehensive Ad Type Glossary</h3>
+                <p className="text-muted-foreground">Master all TV advertising formats with detailed specifications and best practices</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {adFormats.map((format) => (
+                  <Card key={format.id} className="hover:shadow-lg transition-all duration-300">
+                    <CardContent className="pt-6">
+                      <div className="flex items-center justify-between mb-3">
+                        <h3 className="font-semibold">{format.name}</h3>
                         <Badge variant="outline" className="text-xs">
                           {format.category}
                         </Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">{format.description}</p>
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
-                          <span>{format.duration}</span>
+                      <p className="text-sm text-muted-foreground mb-4">{format.description}</p>
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <Clock className="h-3 w-3" />
+                        <span>{format.duration}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Want Expert Help */}
+        <section>
+          <div className="px-4 md:px-6 lg:px-8 py-6">
+            <div className="max-w-7xl mx-auto">
+              <div className="text-center mb-6">
+                <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+                <p className="text-muted-foreground max-w-2xl mx-auto">Get personalized guidance from our TV advertising specialists to maximize your campaign effectiveness</p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                  <CardContent className="pt-6">
+                    <Award className="h-8 w-8 text-primary mb-4" />
+                    <h4 className="font-semibold mb-2">10+ Years Experience</h4>
+                    <p className="text-sm text-muted-foreground">Our team has managed TV campaigns since the inception, understanding every nuance of the ecosystem.</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                  <CardContent className="pt-6">
+                    <Target className="h-8 w-8 text-primary mb-4" />
+                    <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                    <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                  <CardContent className="pt-6">
+                    <Globe className="h-8 w-8 text-primary mb-4" />
+                    <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                    <p className="text-sm text-muted-foreground">Leverage our direct relationships with TV channels and networks across India.</p>
+                  </CardContent>
+                </Card>
+                  <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                    <CardContent className="pt-6">
+                      <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                      <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                      <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
+                    </CardContent>
+                  </Card>
+              </div>
+
+              <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+                <CardContent className="p-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold mb-4">What You'll Get:</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                          <Check className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-sm">Comprehensive media plan with optimal mix</span>
+                        </div>
+                        <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                          <Check className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-sm">Competitive rate negotiations</span>
+                        </div>
+                        <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                          <Check className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-sm">Creative strategy recommendations</span>
+                        </div>
+                        <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                          <Check className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-sm">Real-time campaign monitoring</span>
+                        </div>
+                        <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                          <Check className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-sm">Performance optimization throughout campaign</span>
+                        </div>
+                        <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                          <Check className="h-4 w-4 text-primary shrink-0" />
+                          <span className="text-sm">Post-campaign analysis and insights</span>
                         </div>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                    <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-sm">
+                      <Phone className="h-12 w-12 text-primary mb-4" />
+                      <h4 className="font-semibold mb-2">Expert Consultation</h4>
+                      <p className="text-sm text-muted-foreground mb-4">Get personalized guidance from our specialists</p>
+                      <Button asChild size="lg" className="w-full">
+                        <a href="tel:9004001000">
+                          <Phone className="h-4 w-4 mr-2" />
+                          Call 9004001000
+                        </a>
+                      </Button>
+                      <p className="text-xs text-muted-foreground mt-3">Available 24/7 for immediate assistance</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
-        </ToolPageShell>
+        </section>
       </main>
       <Footer />
     </div>

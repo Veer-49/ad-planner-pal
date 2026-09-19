@@ -1,42 +1,62 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { Target, BarChart3, Zap, Check, HelpCircle, Calendar, Brain, Clock, Monitor, Volume2, FileText, ArrowLeft, Play } from "lucide-react";
+import { Target, BarChart3, Zap, Check, HelpCircle, Calendar, Brain, Clock, Monitor, Volume2, FileText, ArrowLeft, Play, User, Award, Globe, TrendingUp, Phone } from "lucide-react";
+import toolProgrammaticImage from "@/assets/tool-programmatic.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  PROGRAMMATIC_RATE_CARD,
-  MediaType,
-  AudienceSegment,
-  Gender,
-  AgeGroup,
-  getBaseRate,
-  getGenderModifier,
-  getAgeModifier,
-  getSeasonalModifier
-} from "@/lib/programmaticRates";
+import { Checkbox } from "@/components/ui/checkbox";
 
-const channels = Object.entries(PROGRAMMATIC_RATE_CARD.base_rates).map(([key, value]) => ({
-  id: key as MediaType,
-  name: key.charAt(0).toUpperCase() + key.slice(1),
-  icon: key === 'display' ? Monitor : key === 'video' ? Play : key === 'native' ? FileText : Volume2,
-  description: key === 'display' ? "Banner and rich media ads" : 
-              key === 'video' ? "Video advertising across platforms" :
-              key === 'native' ? "Seamlessly integrated content" :
-              "Digital audio and podcast ads"
-}));
+const channels = [
+  { id: 'display' as const, name: 'Display', icon: Monitor, description: "Banner and rich media ads" },
+  { id: 'video' as const, name: 'Video', icon: Play, description: "Video advertising across platforms" },
+  { id: 'native' as const, name: 'Native', icon: FileText, description: "Seamlessly integrated content" },
+  { id: 'audio' as const, name: 'Audio', icon: Volume2, description: "Digital audio and podcast ads" }
+];
 
-const interests = PROGRAMMATIC_RATE_CARD.performance_benchmarks.interest_categories;
+// Weekly CPM rates by location and channel
+const cpmRates: Record<string, Record<string, number>> = {
+  'Mumbai': { display: 180, video: 500, native: 250, audio: 350 },
+  'Delhi': { display: 180, video: 500, native: 250, audio: 350 },
+  'Bangalore': { display: 170, video: 475, native: 240, audio: 325 },
+  'Chennai': { display: 150, video: 400, native: 220, audio: 300 },
+  'Kolkata': { display: 140, video: 350, native: 200, audio: 275 },
+  'Hyderabad': { display: 150, video: 400, native: 220, audio: 300 },
+  'Pune': { display: 140, video: 350, native: 200, audio: 275 },
+  'Ahmedabad': { display: 130, video: 325, native: 180, audio: 250 },
+  'Jaipur': { display: 120, video: 300, native: 170, audio: 225 },
+  'Lucknow': { display: 120, video: 300, native: 170, audio: 225 }
+};
 
-const audienceSegments = Object.keys(PROGRAMMATIC_RATE_CARD.base_rates.display) as AudienceSegment[];
+type MediaType = 'display' | 'video' | 'native' | 'audio';
+
+interface ChannelBreakdown {
+  channel: MediaType;
+  cpm: number;
+  impressions: number;
+  reach: number;
+  percentage: number;
+  ctr: number;
+  conversionRate: number;
+  estimatedClicks: number;
+  estimatedConversions: number;
+}
+
+interface CampaignEstimates {
+  totalImpressions: number;
+  totalReach: number;
+  avgCPM: number;
+  channelBreakdown: ChannelBreakdown[];
+  estimatedCTR: number;
+  totalClicks: number;
+  totalConversions: number;
+}
 
 const articles = [
   {
@@ -89,34 +109,46 @@ interface CampaignEstimates {
   estimatedCTR: number;
   totalClicks: number;
   totalConversions: number;
-  seasonalModifier: ReturnType<typeof getSeasonalModifier>;
 }
 
 export function ProgrammaticPlanner() {
+  // Hide scrollbar styles
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
   const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    company: "",
     selectedChannels: [] as MediaType[],
-    startDate: "",
-    endDate: "",
+    location: "",
+    duration: "",
     budget: [500000],
-    ageGroup: "" as AgeGroup | '',
-    gender: "" as Gender | '',
+    ageGroup: "",
+    gender: "",
     interests: [] as string[],
     contextualKeywords: "",
-    audienceSegments: [] as AudienceSegment[],
-    frequencyCapping: false
+    audienceSegments: [] as string[]
   });
 
   const [showResults, setShowResults] = useState(false);
   const [results, setResults] = useState<CampaignEstimates | null>(null);
-
-  const handleChannelToggle = (channelId: MediaType) => {
-    setFormData(prev => ({
-      ...prev,
-      selectedChannels: prev.selectedChannels.includes(channelId)
-        ? prev.selectedChannels.filter(c => c !== channelId)
-        : [...prev.selectedChannels, channelId]
-    }));
-  };
 
   const handleInterestToggle = (interest: string) => {
     setFormData(prev => ({
@@ -127,7 +159,7 @@ export function ProgrammaticPlanner() {
     }));
   };
 
-  const handleSegmentToggle = (segment: AudienceSegment) => {
+  const handleSegmentToggle = (segment: string) => {
     setFormData(prev => ({
       ...prev,
       audienceSegments: prev.audienceSegments.includes(segment)
@@ -136,158 +168,138 @@ export function ProgrammaticPlanner() {
     }));
   };
 
-  // Calculate campaign estimates using the rate card logic
+  // Calculate campaign estimates using the new CPM table
   const calculateEstimates = useMemo(() => {
-    if (formData.selectedChannels.length === 0 || formData.audienceSegments.length === 0) {
+    if (!formData.selectedChannels[0] || !formData.location || formData.audienceSegments.length === 0) {
       return null;
     }
 
     const totalBudget = formData.budget[0];
-    const seasonalModifier = getSeasonalModifier();
-    
-    const estimates: CampaignEstimates = {
-      totalImpressions: 0,
-      totalReach: 0,
-      avgCPM: 0,
-      channelBreakdown: [],
-      estimatedCTR: 0.5,
-      totalClicks: 0,
-      totalConversions: 0,
-      seasonalModifier
-    };
+    const channel = formData.selectedChannels[0];
+    const location = formData.location;
 
-    // Channel weights for budget distribution (only used when multiple channels selected)
-    const channelWeights: Record<MediaType, number> = {
-      display: 0.4,
-      video: 0.3,
-      native: 0.2,
-      audio: 0.1
-    };
-    
-    // If only one channel is selected, use full budget
-    const useFullBudget = formData.selectedChannels.length === 1;
+    // Get CPM rate from the table
+    const weeklyCPM = cpmRates[location]?.[channel] || 0;
 
-    let totalWeightedCPM = 0;
-    let totalWeightedReach = 0;
-    let totalCTR = 0;
-    let totalConversionRate = 0;
-    let totalWeight = 0;
+    if (weeklyCPM === 0) {
+      return null;
+    }
 
-    formData.selectedChannels.forEach((channel) => {
-      // Use only the first selected audience segment for calculation
-      const segment = formData.audienceSegments[0];
-      if (segment) {
-        const baseRate = getBaseRate(channel, segment);
-        if (baseRate) {
-          // Apply targeting modifiers
-          const genderModifier = formData.gender && formData.gender !== 'all' 
-            ? getGenderModifier(formData.gender as Gender) 
-            : 1;
-            
-          const ageModifier = formData.ageGroup
-            ? getAgeModifier(formData.ageGroup)
-            : 1;
+    // Calculate duration in weeks
+    let durationWeeks = 1;
+    if (formData.duration.includes('week')) {
+      durationWeeks = parseInt(formData.duration) || 1;
+    } else if (formData.duration.includes('month')) {
+      const months = parseInt(formData.duration) || 1;
+      durationWeeks = months * 4;
+    }
 
-          // Apply seasonal modifier
-          const adjustedCPM = baseRate.cpm * genderModifier * ageModifier * seasonalModifier.cpm;
-          const adjustedReach = baseRate.reach * genderModifier * ageModifier * seasonalModifier.reach;
-          const adjustedCVR = (baseRate.conversion_rate || 2.5) * seasonalModifier.cvr;
-          const weight = useFullBudget ? 1.0 : (channelWeights[channel] || 0.1);
-          
-          // Calculate channel-specific metrics
-          const channelCPM = adjustedCPM;
-          const channelReach = adjustedReach;
-          const channelCTR = baseRate.ctr || PROGRAMMATIC_RATE_CARD.performance_benchmarks.average_ctr[channel] || 0.1;
-          const channelConversionRate = adjustedCVR;
-          
-          // Update totals
-          totalWeightedCPM += channelCPM * weight;
-          totalWeightedReach += channelReach * weight;
-          totalCTR += channelCTR * weight;
-          totalConversionRate += channelConversionRate * weight;
-          totalWeight += weight;
-          
-          // Calculate channel budget allocation
-          const channelBudget = totalBudget * weight;
-          const channelImpressions = (channelBudget * 1000) / channelCPM;
-          const channelClicks = channelImpressions * (channelCTR / 100);
-          const channelConversions = channelClicks * (channelConversionRate / 100);
-          
-          // Add to channel breakdown
-          estimates.channelBreakdown.push({
-            channel,
-            cpm: parseFloat(channelCPM.toFixed(2)),
-            impressions: Math.round(channelImpressions),
-            reach: Math.round(Math.min(channelReach, channelImpressions)),
-            percentage: Math.round(weight * 100),
-            ctr: parseFloat(channelCTR.toFixed(2)),
-            conversionRate: parseFloat(channelConversionRate.toFixed(2)),
-            estimatedClicks: Math.round(channelClicks),
-            estimatedConversions: Math.round(channelConversions)
-          });
-        }
-      }
-    });
+    // Apply age group multiplier
+    let ageMultiplier = 1;
+    if (formData.ageGroup === '18-24') ageMultiplier = 0.9;
+    else if (formData.ageGroup === '25-34') ageMultiplier = 1.1;
+    else if (formData.ageGroup === '35-44') ageMultiplier = 1.0;
+    else if (formData.ageGroup === '45-54') ageMultiplier = 0.95;
+    else if (formData.ageGroup === '55+') ageMultiplier = 0.85;
 
-    // Calculate final metrics
-    const avgCPM = totalWeight > 0 ? totalWeightedCPM / totalWeight : 0;
-    const avgReach = totalWeight > 0 ? totalWeightedReach / totalWeight : 0;
-    const avgCTR = totalWeight > 0 ? totalCTR / totalWeight : 0;
-    const avgConversionRate = totalWeight > 0 ? totalConversionRate / totalWeight : 0;
-    
-    // FORCE budget-derived impressions - this is the key metric
-    const totalImpressions = avgCPM > 0 ? (totalBudget * 1000) / avgCPM : 0;
-    
-    // Calculate estimated reach (unique users) - should be capped by budget-derived impressions
-    const estimatedReach = Math.min(avgReach, totalImpressions);
-    
-    // Calculate total clicks and conversions based on actual impressions
-    const totalClicks = totalImpressions * (avgCTR / 100);
-    const totalConversions = totalClicks * (avgConversionRate / 100);
-    
-    // Update estimates
-    estimates.totalImpressions = Math.round(totalImpressions);
-    estimates.totalReach = Math.round(estimatedReach);
-    estimates.avgCPM = parseFloat(avgCPM.toFixed(2));
-    estimates.estimatedCTR = parseFloat(avgCTR.toFixed(2));
-    estimates.totalClicks = Math.round(totalClicks);
-    estimates.totalConversions = Math.round(totalConversions);
+    // Apply gender multiplier
+    let genderMultiplier = 1;
+    if (formData.gender === 'female') genderMultiplier = 1.05;
+    else if (formData.gender === 'male') genderMultiplier = 0.95;
 
-    // Adjust CTR based on targeting parameters
-    if (formData.gender === 'female') {
-      estimates.estimatedCTR += 0.2;
+    // Apply interests multiplier
+    let interestsMultiplier = 1;
+    if (formData.interests.includes('Finance')) interestsMultiplier += 0.15;
+    if (formData.interests.includes('Technology')) interestsMultiplier += 0.1;
+    if (formData.interests.includes('Health')) interestsMultiplier += 0.05;
+    if (formData.interests.includes('Education')) interestsMultiplier += 0.08;
+    if (formData.interests.includes('Travel')) interestsMultiplier += 0.12;
+    if (formData.interests.includes('Sports')) interestsMultiplier += 0.07;
+    if (formData.interests.includes('Entertainment')) interestsMultiplier += 0.06;
+    if (formData.interests.includes('Food')) interestsMultiplier += 0.04;
+
+    // Apply contextual keywords multiplier
+    let keywordsMultiplier = 1;
+    if (formData.contextualKeywords.toLowerCase().includes('finance') || 
+        formData.contextualKeywords.toLowerCase().includes('investment') ||
+        formData.contextualKeywords.toLowerCase().includes('banking')) {
+      keywordsMultiplier += 0.15;
+    }
+    if (formData.contextualKeywords.toLowerCase().includes('technology') || 
+        formData.contextualKeywords.toLowerCase().includes('tech')) {
+      keywordsMultiplier += 0.1;
+    }
+    if (formData.contextualKeywords.toLowerCase().includes('health') || 
+        formData.contextualKeywords.toLowerCase().includes('medical')) {
+      keywordsMultiplier += 0.08;
+    }
+
+    // Calculate total CPM for the campaign duration with multipliers
+    const totalCPM = weeklyCPM * durationWeeks * ageMultiplier * genderMultiplier * interestsMultiplier * keywordsMultiplier;
+
+    // Calculate impressions
+    const totalImpressions = (totalBudget * 1000) / totalCPM;
+
+    // Estimate reach (assuming 3 impressions per person on average)
+    const totalReach = Math.floor(totalImpressions / 3);
+
+    // Estimate CTR (average 0.5%)
+    let estimatedCTR = 0.5;
+    
+    // Adjust CTR based on audience segments
+    if (formData.audienceSegments.includes('Young adults (18-34)')) {
+      estimatedCTR += 0.3;
+    }
+    if (formData.audienceSegments.includes('Tech enthusiasts')) {
+      estimatedCTR += 0.2;
     }
     if (formData.audienceSegments.includes('Business decision makers')) {
-      estimates.estimatedCTR -= 0.1;
+      estimatedCTR -= 0.1;
     }
-    if (formData.audienceSegments.includes('Young adults (18-34)')) {
-      estimates.estimatedCTR += 0.3;
-    }
-
+    
+    // Adjust CTR based on interests
+    if (formData.interests.includes('Technology')) estimatedCTR += 0.15;
+    if (formData.interests.includes('Finance')) estimatedCTR += 0.1;
+    if (formData.interests.includes('Sports')) estimatedCTR += 0.05;
+    
     // Ensure CTR is within reasonable bounds
-    estimates.estimatedCTR = Math.max(0.3, Math.min(3.0, estimates.estimatedCTR));
+    estimatedCTR = Math.max(0.3, Math.min(3.0, estimatedCTR));
+
+    const totalClicks = Math.floor(totalImpressions * (estimatedCTR / 100));
+
+    // Estimate conversion rate (average 2%)
+    const conversionRate = 2;
+    const totalConversions = Math.floor(totalClicks * (conversionRate / 100));
+
+    const estimates: CampaignEstimates = {
+      totalImpressions,
+      totalReach,
+      avgCPM: totalCPM,
+      channelBreakdown: [{
+        channel,
+        cpm: totalCPM,
+        impressions: totalImpressions,
+        reach: totalReach,
+        percentage: 100,
+        ctr: estimatedCTR,
+        conversionRate,
+        estimatedClicks: totalClicks,
+        estimatedConversions: totalConversions
+      }],
+      estimatedCTR,
+      totalClicks,
+      totalConversions
+    };
 
     return estimates;
-  }, [
-    formData.selectedChannels, 
-    formData.audienceSegments, 
-    formData.budget, 
-    formData.gender, 
-    formData.ageGroup
-  ]);
+  }, [formData, formData.selectedChannels, formData.location, formData.duration, formData.budget, formData.audienceSegments, formData.ageGroup, formData.gender, formData.interests, formData.contextualKeywords]);
 
   const handleGeneratePlan = () => {
-    // Clear previous results to ensure fresh calculation
-    setResults(null);
-    setShowResults(false);
-    
-    // Force re-calculation by updating the calculation
-    setTimeout(() => {
-      if (calculateEstimates) {
-        setResults(calculateEstimates);
-        setShowResults(true);
-      }
-    }, 100);
+    const estimates = calculateEstimates;
+    if (estimates) {
+      setResults(estimates);
+      setShowResults(true);
+    }
   };
 
   const formatBudget = (value: number) => {
@@ -308,159 +320,233 @@ export function ProgrammaticPlanner() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-blue-50">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="absolute inset-0 pointer-events-none" style={{
-          backgroundImage: "radial-gradient(600px 300px at 15% 20%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 60%)"
-        }} />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-24">
-          <div className="text-center">
-            <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">AI-Powered</Badge>
-            <h1 className="font-display text-5xl md:text-7xl tracking-tight text-foreground mb-6">
-              Programmatic Media Planning
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-              Plan smarter, reach wider—Optimize your omnichannel campaigns with data-driven insights.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white" onClick={() => document.getElementById('campaign-config')?.scrollIntoView({ behavior: 'smooth' })}>
-                Start Your Programmatic Plan
-              </Button>
-              <Button size="lg" variant="outline">
-                View Sample Report
-              </Button>
+      <div className="w-full py-8 md:py-12 bg-smartads-blue">
+        <div className="px-6 md:px-12 lg:px-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">AI-Powered</Badge>
+              <h1 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+                Programmatic Media Planning
+              </h1>
+              <p className="text-lg text-muted-foreground max-w-3xl mb-6">
+                Plan smarter, reach wider—Optimize your omnichannel campaigns with data-driven insights.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" onClick={() => document.getElementById('campaign-config')?.scrollIntoView({ behavior: 'smooth' })}>
+                  Start Your Programmatic Plan
+                </Button>
+                <Button size="lg" variant="outline">
+                  View Sample Report
+                </Button>
+              </div>
+            </div>
+
+            {/* Right Image */}
+            <div className="flex justify-center">
+              <img 
+                src={toolProgrammaticImage} 
+                alt="Programmatic Planning Tool" 
+                className="rounded-lg shadow-lg max-w-full h-auto"
+              />
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Feature Cards */}
-          <div className="grid md:grid-cols-3 gap-6 mt-16">
-            <Card className="border-primary/20 bg-white">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Target className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Smart Targeting</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">AI-driven audience optimization</p>
-              </CardContent>
-            </Card>
+      {/* Feature Cards */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { title: "AI-Powered Optimization", desc: "Automated bid optimization for maximum ROI", icon: Brain },
+              { title: "Real-Time Analytics", desc: "Track performance with live dashboards", icon: BarChart3 },
+              { title: "Multi-Channel Reach", desc: "Display, video, native, and audio ads", icon: Target },
+              { title: "Smart Targeting", desc: "Precise audience segmentation", icon: Zap }
+            ].map((item, index) => (
+              <Card key={index} className="bg-white hover:shadow-lg transition-all duration-300">
+                <CardContent className="pt-6">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                    <item.icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <h4 className="font-semibold mb-2">{item.title}</h4>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          </div>
+        </div>
+      </section>
 
-            <Card className="border-primary/20 bg-white">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <BarChart3 className="h-6 w-6 text-primary" />
-                </div>
-                <CardTitle>Real-time Analytics</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Live performance insights</p>
-              </CardContent>
-            </Card>
+      {/* How It Works */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6">
+              <h3 className="font-display text-3xl tracking-tight mb-4">How Programmatic Planning Works</h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Plan your programmatic campaign in minutes with AI-powered recommendations</p>
+            </div>
 
-            <Card className="border-primary/20 bg-white">
-              <CardHeader>
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <Zap className="h-6 w-6 text-primary" />
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { step: 1, title: "Fill Details", desc: "Enter your contact information to get started with the programmatic campaign planning process.", icon: User },
+                { step: 2, title: "Select Channels", desc: "Choose programmatic channels like display, video, native, and audio for your campaign.", icon: Target },
+                { step: 3, title: "Audience & Budget", desc: "Set campaign budget, target audience demographics, and campaign objectives.", icon: Clock },
+                { step: 4, title: "Submit & Get Estimates", desc: "Submit your requirements and receive instant cost estimates and campaign projections.", icon: BarChart3 }
+              ].map((item) => (
+                <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
+                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                    <item.icon className="h-8 w-8 text-primary" />
+                  </div>
+                  <div className="text-sm font-semibold text-primary mb-2">Step {item.step}</div>
+                  <h4 className="font-semibold mb-2">{item.title}</h4>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
                 </div>
-                <CardTitle>Instant Planning</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Get plans in minutes</p>
-              </CardContent>
-            </Card>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Campaign Configuration Section */}
-      <section id="campaign-config" className="mx-auto max-w-7xl px-4 py-16">
-        <div className="text-center mb-12">
-          <h2 className="font-display text-4xl tracking-tight text-foreground mb-4">
-            Design Your Programmatic Campaign
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Configure your campaign parameters for AI-powered optimization and forecasting.
-          </p>
-        </div>
+      <section id="campaign-config">
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="text-center mb-6">
+            <h2 className="font-display text-4xl tracking-tight text-foreground mb-4">
+              Design Your Programmatic Campaign
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Configure your campaign parameters for AI-powered optimization and forecasting.
+            </p>
+          </div>
 
-        <Card className="max-w-4xl mx-auto bg-white">
+        <Card className="max-w-6xl mx-auto bg-white">
           <CardHeader>
             <CardTitle>Campaign Configuration</CardTitle>
             <CardDescription>Set up your programmatic advertising campaign parameters</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-8">
-            {/* Channel Selection */}
+          <CardContent className="space-y-4 p-6">
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              handleGeneratePlan();
+            }}>
+            {/* Contact Information */}
             <div>
-              <Label className="text-base font-semibold mb-4 block">Select Channels *</Label>
+              <Label className="text-base font-semibold mb-2 block">Contact Information</Label>
+              <p className="text-sm text-muted-foreground mb-3">Enter your details to get started</p>
               <div className="grid md:grid-cols-2 gap-4">
-                {channels.map((channel) => {
-                  const Icon = channel.icon;
-                  const isSelected = formData.selectedChannels.includes(channel.id);
-                  return (
-                    <div
-                      key={channel.id}
-                      onClick={() => handleChannelToggle(channel.id)}
-                      className={`p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                        isSelected
-                          ? "border-primary bg-primary/5"
-                          : "border-border hover:border-primary/50"
-                      }`}
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                          isSelected ? "bg-primary text-primary-foreground" : "bg-muted"
-                        }`}>
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="font-semibold">{channel.name}</h3>
-                          <p className="text-sm text-muted-foreground">{channel.description}</p>
-                        </div>
-                        {isSelected && (
-                          <Check className="h-5 w-5 text-primary" />
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
+                <div>
+                  <Label htmlFor="fullName">Full Name *</Label>
+                  <Input
+                    id="fullName"
+                    placeholder="Your full name"
+                    value={formData.fullName}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="email">Email Address *</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="Your work email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="phone">Phone Number *</Label>
+                  <Input
+                    id="phone"
+                    placeholder="Enter your phone number"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="company">Company Name (Optional)</Label>
+                  <Input
+                    id="company"
+                    placeholder="Enter company name (optional)"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  />
+                </div>
               </div>
             </div>
 
-            <Separator />
+            <Separator className="my-4" />
 
-            {/* Date Selection */}
+            {/* Channel and Location Selection */}
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <Label htmlFor="startDate" className="text-base font-semibold mb-2 block">
-                  Campaign Start Date *
-                </Label>
-                <div className="relative">
-                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="startDate"
-                    type="date"
-                    className="pl-10"
-                    value={formData.startDate}
-                    onChange={(e) => setFormData(prev => ({ ...prev, startDate: e.target.value }))}
-                  />
-                </div>
+                <Label>Select Channel *</Label>
+                <Select 
+                  value={formData.selectedChannels[0] || ""} 
+                  onValueChange={(value) => setFormData(prev => ({ ...prev, selectedChannels: [value as MediaType] }))}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select programmatic channel" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {channels.map((channel) => (
+                      <SelectItem key={channel.id} value={channel.id}>{channel.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {formData.selectedChannels[0] && (
+                  <p className="text-sm text-muted-foreground mt-2">
+                    {channels.find(c => c.id === formData.selectedChannels[0])?.description}
+                  </p>
+                )}
               </div>
               <div>
-                <Label htmlFor="endDate" className="text-base font-semibold mb-2 block">
-                  Campaign End Date *
-                </Label>
-                <div className="relative">
-                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="endDate"
-                    type="date"
-                    className="pl-10"
-                    value={formData.endDate}
-                    onChange={(e) => setFormData(prev => ({ ...prev, endDate: e.target.value }))}
-                  />
-                </div>
+                <Label>Location *</Label>
+                <Select 
+                  value={formData.location} 
+                  onValueChange={(value) => setFormData(prev => ({ ...prev, location: value }))}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select target location" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Mumbai">Mumbai</SelectItem>
+                    <SelectItem value="Delhi">Delhi</SelectItem>
+                    <SelectItem value="Bangalore">Bangalore</SelectItem>
+                    <SelectItem value="Chennai">Chennai</SelectItem>
+                    <SelectItem value="Kolkata">Kolkata</SelectItem>
+                    <SelectItem value="Hyderabad">Hyderabad</SelectItem>
+                    <SelectItem value="Pune">Pune</SelectItem>
+                    <SelectItem value="Ahmedabad">Ahmedabad</SelectItem>
+                    <SelectItem value="Jaipur">Jaipur</SelectItem>
+                    <SelectItem value="Lucknow">Lucknow</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
+            </div>
+
+            <Separator className="my-4" />
+
+            {/* Duration Selection */}
+            <div>
+              <Label>Campaign Duration *</Label>
+              <Select value={formData.duration} onValueChange={(value) => setFormData(prev => ({ ...prev, duration: value }))}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select campaign duration" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="1 week">1 Week</SelectItem>
+                  <SelectItem value="2 weeks">2 Weeks</SelectItem>
+                  <SelectItem value="1 month">1 Month</SelectItem>
+                  <SelectItem value="3 months">3 Months</SelectItem>
+                  <SelectItem value="6 months">6 Months</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
             {/* Budget Slider */}
@@ -484,15 +570,15 @@ export function ProgrammaticPlanner() {
               </div>
             </div>
 
-            <Separator />
+            <Separator className="my-4" />
 
             {/* Audience Targeting */}
             <div>
-              <Label className="text-base font-semibold mb-4 block">Audience Targeting</Label>
-              <div className="grid md:grid-cols-2 gap-6">
+              <Label className="text-base font-semibold mb-2 block">Audience Targeting</Label>
+              <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="ageGroup" className="mb-2 block">Age Group</Label>
-                  <Select value={formData.ageGroup} onValueChange={(value: AgeGroup) => setFormData(prev => ({ ...prev, ageGroup: value }))}>
+                  <Label>Age Group</Label>
+                  <Select value={formData.ageGroup} onValueChange={(value) => setFormData(prev => ({ ...prev, ageGroup: value }))}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select age group" />
                     </SelectTrigger>
@@ -506,8 +592,8 @@ export function ProgrammaticPlanner() {
                   </Select>
                 </div>
                 <div>
-                  <Label htmlFor="gender" className="mb-2 block">Gender</Label>
-                  <Select value={formData.gender} onValueChange={(value: Gender) => setFormData(prev => ({ ...prev, gender: value }))}>
+                  <Label>Gender</Label>
+                  <Select value={formData.gender} onValueChange={(value) => setFormData(prev => ({ ...prev, gender: value }))}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select gender" />
                     </SelectTrigger>
@@ -523,9 +609,9 @@ export function ProgrammaticPlanner() {
 
             {/* Interests & Behaviors */}
             <div>
-              <Label className="text-base font-semibold mb-4 block">Interests & Behaviors</Label>
+              <Label className="text-base font-semibold mb-2 block">Interests & Behaviors</Label>
               <div className="flex flex-wrap gap-2">
-                {interests.map((interest) => {
+                {['Technology', 'Finance', 'Sports', 'Entertainment', 'Health', 'Education', 'Travel', 'Food'].map((interest) => {
                   const isSelected = formData.interests.includes(interest);
                   return (
                     <Badge
@@ -546,23 +632,21 @@ export function ProgrammaticPlanner() {
 
             {/* Contextual Keywords */}
             <div>
-              <Label htmlFor="contextualKeywords" className="text-base font-semibold mb-2 block">
+              <Label className="text-base font-semibold mb-2 block">
                 Contextual Keywords (optional)
               </Label>
-              <Textarea
-                id="contextualKeywords"
+              <Input
                 placeholder="e.g., finance, investment, banking"
                 value={formData.contextualKeywords}
                 onChange={(e) => setFormData(prev => ({ ...prev, contextualKeywords: e.target.value }))}
-                rows={3}
               />
             </div>
 
             {/* Pre-defined Audience Segments */}
             <div>
-              <Label className="text-base font-semibold mb-4 block">Pre-defined Audience Segments *</Label>
-              <div className="space-y-2">
-                {audienceSegments.map((segment) => (
+              <Label className="text-base font-semibold mb-2 block">Pre-defined Audience Segments *</Label>
+              <div className="grid md:grid-cols-2 gap-3">
+                {['High-income professionals', 'Young adults (18-34)', 'Business decision makers', 'Tech enthusiasts', 'Online shoppers'].map((segment) => (
                   <div key={segment} className="flex items-center space-x-2">
                     <Checkbox
                       id={segment}
@@ -577,34 +661,23 @@ export function ProgrammaticPlanner() {
               </div>
             </div>
 
-            {/* Frequency Capping */}
-            <div className="flex items-center space-x-2">
-              <Checkbox
-                id="frequencyCapping"
-                checked={formData.frequencyCapping}
-                onCheckedChange={(checked) => setFormData(prev => ({ ...prev, frequencyCapping: checked as boolean }))}
-              />
-              <Label htmlFor="frequencyCapping" className="cursor-pointer">
-                Enable Frequency Capping
-              </Label>
-            </div>
-
             {/* Generate Button */}
             <Button
+              type="submit"
               size="lg"
               className="w-full bg-red-600 hover:bg-red-700 text-white"
-              onClick={handleGeneratePlan}
-              disabled={formData.selectedChannels.length === 0 || formData.audienceSegments.length === 0}
+              disabled={!formData.selectedChannels[0] || !formData.location || !formData.duration || formData.audienceSegments.length === 0 || !formData.fullName || !formData.email || !formData.phone}
             >
               <Brain className="h-4 w-4 mr-2" />
               Generate AI-Powered Plan
             </Button>
+            </form>
           </CardContent>
         </Card>
 
         {/* Results Section */}
         {showResults && results && (
-          <Card className="max-w-4xl mx-auto mt-8 bg-white">
+          <Card className="max-w-6xl mx-auto mt-8 bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5 text-primary" />
@@ -615,7 +688,7 @@ export function ProgrammaticPlanner() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid md:grid-cols-3 gap-6 mb-8">
+              <div className="grid md:grid-cols-3 gap-6 mb-6">
                 <div className="text-center p-4 bg-muted/50 rounded-lg">
                   <div className="text-3xl font-bold text-primary mb-2">
                     {formatNumber(results.totalImpressions)}
@@ -630,16 +703,16 @@ export function ProgrammaticPlanner() {
                 </div>
                 <div className="text-center p-4 bg-muted/50 rounded-lg">
                   <div className="text-3xl font-bold text-primary mb-2">
-                    ₹{results.avgCPM}
+                    ₹{results.avgCPM.toFixed(2)}
                   </div>
                   <div className="text-sm text-muted-foreground">Average CPM</div>
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-3 gap-6 mb-8">
+              <div className="grid md:grid-cols-3 gap-6 mb-6">
                 <div className="text-center p-4 bg-muted/50 rounded-lg">
                   <div className="text-3xl font-bold text-primary mb-2">
-                    {results.estimatedCTR}%
+                    {results.estimatedCTR.toFixed(2)}%
                   </div>
                   <div className="text-sm text-muted-foreground">Est. CTR</div>
                 </div>
@@ -668,7 +741,7 @@ export function ProgrammaticPlanner() {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                       <div>
                         <div className="text-muted-foreground">CPM</div>
-                        <div className="font-medium">₹{channel.cpm}</div>
+                        <div className="font-medium">₹{channel.cpm.toFixed(2)}</div>
                       </div>
                       <div>
                         <div className="text-muted-foreground">Impressions</div>
@@ -676,7 +749,7 @@ export function ProgrammaticPlanner() {
                       </div>
                       <div>
                         <div className="text-muted-foreground">CTR</div>
-                        <div className="font-medium">{channel.ctr}%</div>
+                        <div className="font-medium">{channel.ctr.toFixed(2)}%</div>
                       </div>
                       <div>
                         <div className="text-muted-foreground">Conversions</div>
@@ -687,12 +760,6 @@ export function ProgrammaticPlanner() {
                 ))}
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-sm text-blue-800">
-                  <strong>Seasonal Adjustment:</strong> {results.seasonalModifier.name} - {results.seasonalModifier.notes}
-                </p>
-              </div>
-
               <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                 <p className="text-sm text-amber-800">
                   <strong>Note:</strong> These estimates are based on industry benchmarks and historical data. Actual performance may vary based on market conditions, creative quality, and campaign execution.
@@ -701,22 +768,24 @@ export function ProgrammaticPlanner() {
             </CardContent>
           </Card>
         )}
+        </div>
       </section>
 
       {/* Education Hub Section */}
-      <section className="bg-blue-50 border-y border-border">
-        <div className="mx-auto max-w-7xl px-4 py-16">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl tracking-tight text-foreground mb-4">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-6">
+            <h2 className="font-display text-3xl tracking-tight mb-4">
               Programmatic Advertising Education Hub
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto">
               Master programmatic advertising with our comprehensive guides, tips, and resources.
             </p>
           </div>
 
           <Tabs defaultValue="articles" className="w-full">
-            <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 mb-8">
+            <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 mb-4">
               <TabsTrigger value="articles">Articles & Guides</TabsTrigger>
               <TabsTrigger value="tips">Practical Tips</TabsTrigger>
               <TabsTrigger value="faqs">FAQs & Glossary</TabsTrigger>
@@ -867,18 +936,100 @@ export function ProgrammaticPlanner() {
               </div>
             </TabsContent>
           </Tabs>
+          </div>
         </div>
       </section>
 
-      {/* Back Button */}
-      <div className="mx-auto max-w-7xl px-4 py-8 text-center">
-        <Link to="/">
-          <Button variant="outline" className="gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Back to All Tools
-          </Button>
-        </Link>
-      </div>
+      {/* Want Expert Help */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6">
+              <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Get personalized guidance from our programmatic advertising specialists to maximize your campaign effectiveness</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Brain className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">10+ Years Experience</h4>
+                  <p className="text-sm text-muted-foreground">Our team has managed programmatic campaigns since the inception, understanding every nuance of the ecosystem.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                  <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Globe className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                  <p className="text-sm text-muted-foreground">Leverage our direct relationships with DSPs and publishers across India.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                  <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+              <CardContent className="p-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold mb-4">What You'll Get:</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Comprehensive media plan with optimal mix</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Competitive rate negotiations</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Creative strategy recommendations</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Real-time campaign monitoring</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Performance optimization throughout campaign</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Post-campaign analysis and insights</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-sm">
+                    <Phone className="h-12 w-12 text-primary mb-4" />
+                    <h4 className="font-semibold mb-2">Expert Consultation</h4>
+                    <p className="text-sm text-muted-foreground mb-4">Get personalized guidance from our specialists</p>
+                    <Button asChild size="lg" className="w-full">
+                      <a href="tel:9004001000">
+                        <Phone className="h-4 w-4 mr-2" />
+                        Call 9004001000
+                      </a>
+                    </Button>
+                    <p className="text-xs text-muted-foreground mt-3">Available 24/7 for immediate assistance</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

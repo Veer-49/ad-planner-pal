@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Newspaper, ArrowRight, Check, Zap, Calendar, TrendingUp, Shield, Target, DollarSign, Phone, Mail, User } from "lucide-react";
+import { Newspaper, ArrowRight, ArrowLeft, Check, Zap, Calendar, TrendingUp, Shield, Target, DollarSign, Phone, Mail, User, Users, Calculator, BarChart3, Award, Globe } from "lucide-react";
+import toolNewspaperImage from "@/assets/tool-newspaper.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -68,6 +69,25 @@ const PUBLISHER_KEY_MAP: Record<string, string> = {
 };
 
 export function NewspaperPlanner() {
+  // Hide scrollbar styles
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     city: "",
@@ -274,115 +294,117 @@ export function NewspaperPlanner() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-blue-50">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
-              Plan & Estimate Your Newspaper Ad Campaign Instantly
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-              SmartAds Newspaper Advertising Planner lets you compare options, understand formats, and get rate estimates—no guesswork.
-            </p>
-            <Button size="lg" className="gap-2 bg-red-600 hover:bg-red-700 text-white" onClick={() => document.getElementById('planner-form')?.scrollIntoView({ behavior: 'smooth' })}>
-              Start Planning My Newspaper Ad <ArrowRight className="h-4 w-4" />
-            </Button>
+      <div className="w-full py-8 md:py-12 bg-smartads-blue">
+        <div className="px-6 md:px-12 lg:px-16 py-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+                Plan & Estimate Your Newspaper Ad Campaign Instantly
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mb-8">
+                SmartAds Newspaper Advertising Planner lets you compare options, understand formats, and get rate estimates—no guesswork.
+              </p>
+              <Button size="lg" className="gap-2" onClick={() => document.getElementById('planner-form')?.scrollIntoView({ behavior: 'smooth' })}>
+                Start Planning My Newspaper Ad <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+
+            {/* Right Image */}
+            <div className="flex justify-center">
+              <img 
+                src={toolNewspaperImage} 
+                alt="Newspaper Planning Tool" 
+                className="rounded-lg shadow-lg max-w-full h-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats Section */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="bg-white">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
+                    <Newspaper className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold">500+</div>
+                    <div className="text-sm text-muted-foreground">Newspapers</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="bg-white">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold">100+</div>
+                    <div className="text-sm text-muted-foreground">Cities Covered</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="bg-white">
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
+                    <Zap className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold">24/7</div>
+                    <div className="text-sm text-muted-foreground">Expert Support</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="bg-white">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
-                <Newspaper className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <div className="text-2xl font-bold">500+</div>
-                <div className="text-sm text-muted-foreground">Newspapers</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
-                <Target className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <div className="text-2xl font-bold">100+</div>
-                <div className="text-sm text-muted-foreground">Cities Covered</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-sm bg-primary/10 flex items-center justify-center">
-                <Zap className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <div className="text-2xl font-bold">24/7</div>
-                <div className="text-sm text-muted-foreground">Expert Support</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </section>
-
       {/* How It Works */}
       <section>
-        <div className="text-center mb-12">
-          <h3 className="text-3xl font-bold mb-4">How It Works</h3>
-          <p className="text-muted-foreground">Plan your newspaper campaign in minutes with AI-powered recommendations</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <Card className="bg-white">
-            <CardHeader>
-              <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
-                <span className="font-bold">1</span>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="text-center mb-4">
+            <h3 className="font-display text-3xl tracking-tight mb-4">How Newspaper Planner Works</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Plan your newspaper campaign in 4 simple steps with AI-powered recommendations and expert validation.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { step: 1, title: "Fill Details", desc: "Enter your contact information to get started with the newspaper planning process.", icon: Users },
+              { step: 2, title: "Select Publication & Configure", desc: "Choose your target city, newspaper, and configure ad format and placement.", icon: Newspaper },
+              { step: 3, title: "Set Ad Preferences", desc: "Define ad size, color preference, frequency, and campaign duration.", icon: Calculator },
+              { step: 4, title: "Get Estimates", desc: "Receive instant rate estimates, reach projections, and cost analysis.", icon: BarChart3 }
+            ].map((item) => (
+              <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="h-8 w-8 text-primary" />
+                </div>
+                <div className="text-sm text-muted-foreground mb-2">Step {item.step}</div>
+                <h4 className="font-semibold mb-3">{item.title}</h4>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
               </div>
-              <CardTitle>Select Publication</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Choose from 500+ newspapers across India</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white">
-            <CardHeader>
-              <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
-                <span className="font-bold">2</span>
-              </div>
-              <CardTitle>Configure Ad</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Set your ad format, size, and placement preferences</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white">
-            <CardHeader>
-              <div className="h-10 w-10 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mb-4">
-                <span className="font-bold">3</span>
-              </div>
-              <CardTitle>Get Estimate</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Receive instant rate estimates and reach projections</p>
-            </CardContent>
-          </Card>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Main Planner Section */}
-      <section id="planner-form" className="bg-blue-50 rounded-sm border border-border p-8">
+      <section id="planner-form" className="bg-white rounded-sm p-6">
         <div className="max-w-4xl mx-auto">
-          <div className="mb-8">
+          <div className="mb-4">
             <h3 className="text-2xl font-bold mb-2">Newspaper Ad Planner & Rate Calculator</h3>
             <p className="text-muted-foreground">Configure your newspaper advertisement and get instant rate estimates</p>
           </div>
@@ -802,28 +824,31 @@ export function NewspaperPlanner() {
       </section>
 
       {/* Professional Strategy Guide */}
-      <section className="bg-blue-50 rounded-sm border border-border p-8">
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-2xl font-bold mb-6">Professional Strategy Guide</h3>
-          <p className="text-muted-foreground mb-8">Expert insights and proven strategies to maximize your newspaper advertising ROI</p>
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-6">
+            <h3 className="font-display text-3xl tracking-tight mb-4">Professional Strategy Guide</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Expert insights and proven strategies to maximize your newspaper advertising ROI</p>
+          </div>
 
           <Tabs defaultValue="scheduling">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-4 max-w-4xl mx-auto">
               <TabsTrigger value="scheduling">Scheduling</TabsTrigger>
               <TabsTrigger value="budget">Budget</TabsTrigger>
               <TabsTrigger value="tracking">Tracking</TabsTrigger>
               <TabsTrigger value="compliance">Compliance</TabsTrigger>
             </TabsList>
             <TabsContent value="scheduling" className="mt-6">
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-sm bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-                    <span className="font-bold">1</span>
-                  </div>
-                  <div>
+              <div className="grid md:grid-cols-3 gap-6">
+                <Card className="bg-white">
+                  <CardContent className="pt-6">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                      <span className="font-bold text-xl text-primary">1</span>
+                    </div>
                     <h4 className="font-semibold mb-2">Launch Phase</h4>
                     <p className="text-sm text-muted-foreground mb-3">Consecutive days for 1 week for high recall</p>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <span className="px-2 py-1 bg-muted rounded text-xs">Mon</span>
                       <span className="px-2 py-1 bg-muted rounded text-xs">Tue</span>
                       <span className="px-2 py-1 bg-muted rounded text-xs">Wed</span>
@@ -832,33 +857,36 @@ export function NewspaperPlanner() {
                       <span className="px-2 py-1 bg-muted rounded text-xs">Sat</span>
                       <span className="px-2 py-1 bg-muted rounded text-xs">Sun</span>
                     </div>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-sm bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-                    <span className="font-bold">2</span>
-                  </div>
-                  <div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white">
+                  <CardContent className="pt-6">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                      <span className="font-bold text-xl text-primary">2</span>
+                    </div>
                     <h4 className="font-semibold mb-2">Sustained Presence</h4>
                     <p className="text-sm text-muted-foreground mb-3">1-2 insertions per week for brand reinforcement</p>
                     <div className="flex gap-2">
                       <span className="px-2 py-1 bg-muted rounded text-xs">Weekly</span>
                       <span className="px-2 py-1 bg-muted rounded text-xs">Bi-weekly</span>
                     </div>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-sm bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-                    <span className="font-bold">3</span>
-                  </div>
-                  <div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white">
+                  <CardContent className="pt-6">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                      <span className="font-bold text-xl text-primary">3</span>
+                    </div>
                     <h4 className="font-semibold mb-2">Special Days</h4>
                     <p className="text-sm text-muted-foreground mb-3">Weekends - Sunday editions have higher readership</p>
                     <div className="flex gap-2">
                       <span className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">Sunday Premium</span>
                     </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="mt-4 p-4 bg-white/50 rounded-lg">
+                <p className="text-sm text-muted-foreground italic">Note: The optimal strategy may vary depending on your specific product.</p>
               </div>
             </TabsContent>
             <TabsContent value="budget" className="mt-6">
@@ -1048,16 +1076,19 @@ export function NewspaperPlanner() {
             <p className="text-sm text-muted-foreground">Note: The optimal strategy may vary depending on your specific product.</p>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Understanding Newspaper Advertising */}
       <section>
-        <div className="text-center mb-12">
-          <h3 className="text-3xl font-bold mb-4">Understanding Newspaper Advertising</h3>
-          <p className="text-muted-foreground">Learn about different ad formats, placement strategies, and best practices to make your newspaper campaigns more effective.</p>
-        </div>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-6">
+            <h3 className="font-display text-3xl tracking-tight mb-4">Understanding Newspaper Advertising</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Learn about different ad formats, placement strategies, and best practices to make your newspaper campaigns more effective.</p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -1126,11 +1157,14 @@ export function NewspaperPlanner() {
             </CardContent>
           </Card>
         </div>
+        </div>
+        </div>
       </section>
 
       {/* Tips Section */}
-      <section className="bg-blue-50 rounded-sm border border-border p-8">
-        <div className="max-w-4xl mx-auto">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-4">
+          <div className="max-w-6xl mx-auto">
           <h3 className="text-2xl font-bold mb-6">Tips for Effective Newspaper Advertising</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex gap-4">
@@ -1171,41 +1205,137 @@ export function NewspaperPlanner() {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Why Choose Section */}
       <section>
-        <div className="text-center mb-12">
-          <h3 className="text-3xl font-bold mb-4">Why Choose Newspaper Advertising?</h3>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6">
+              <h3 className="font-display text-3xl tracking-tight mb-4">Why Choose Newspaper Advertising?</h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="bg-white">
+                <CardHeader>
+                  <Shield className="h-8 w-8 text-primary mb-2" />
+                  <CardTitle>Credible Medium</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">Newspapers are trusted sources of information, lending credibility to your brand.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white">
+                <CardHeader>
+                  <Target className="h-8 w-8 text-primary mb-2" />
+                  <CardTitle>Targeted Reach</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">Reach specific demographics through language, geography, and section placement.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white">
+                <CardHeader>
+                  <DollarSign className="h-8 w-8 text-primary mb-2" />
+                  <CardTitle>Cost Effective</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">Competitive rates with flexible formats to suit any budget requirement.</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="bg-white">
-            <CardHeader>
-              <Shield className="h-8 w-8 text-primary mb-2" />
-              <CardTitle>Credible Medium</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Newspapers are trusted sources of information, lending credibility to your brand.</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white">
-            <CardHeader>
-              <Target className="h-8 w-8 text-primary mb-2" />
-              <CardTitle>Targeted Reach</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Reach specific demographics through language, geography, and section placement.</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white">
-            <CardHeader>
-              <DollarSign className="h-8 w-8 text-primary mb-2" />
-              <CardTitle>Cost Effective</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">Competitive rates with flexible formats to suit any budget requirement.</p>
-            </CardContent>
-          </Card>
+      </section>
+
+      {/* Want Expert Help */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-6">
+              <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Get personalized guidance from our newspaper advertising specialists to maximize your campaign effectiveness</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Award className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">10+ Years Experience</h4>
+                  <p className="text-sm text-muted-foreground">Our team has managed newspaper campaigns since the inception, understanding every nuance of the ecosystem.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Target className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                  <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <Globe className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                  <p className="text-sm text-muted-foreground">Leverage our direct relationships with leading newspapers and publications across India.</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+                <CardContent className="pt-6">
+                  <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                  <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                  <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+              <CardContent className="p-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold mb-4">What You'll Get:</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Comprehensive media plan with optimal mix</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Competitive rate negotiations</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Creative strategy recommendations</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Real-time campaign monitoring</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Performance optimization throughout campaign</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-3 bg-white rounded-sm">
+                        <Check className="h-4 w-4 text-primary shrink-0" />
+                        <span className="text-sm">Post-campaign analysis and insights</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-sm">
+                    <Phone className="h-12 w-12 text-primary mb-4" />
+                    <h4 className="font-semibold mb-2">Expert Consultation</h4>
+                    <p className="text-sm text-muted-foreground mb-4">Get personalized guidance from our specialists</p>
+                    <Button asChild size="lg" className="w-full">
+                      <a href="tel:9004001000">
+                        <Phone className="h-4 w-4 mr-2" />
+                        Call 9004001000
+                      </a>
+                    </Button>
+                    <p className="text-xs text-muted-foreground mt-3">Available 24/7 for immediate assistance</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
     </div>

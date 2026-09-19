@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Tv, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Monitor, Radio, ArrowLeft } from "lucide-react";
+import { Tv, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Monitor, Radio, ArrowLeft, Phone, Award } from "lucide-react";
+import toolCtvImage from "@/assets/tool-ctv.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -432,6 +433,25 @@ function useCountUp(end: number, duration: number = 2000, decimals: number = 0) 
 }
 
 export function CTVPlanner() {
+  // Hide scrollbar styles
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.textContent = `
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      body {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `;
+    document.head.appendChild(style);
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
   // Animated counters for dashboard stats
   const activeCampaigns = useCountUp(12, 2000);
   const totalImpressions = useCountUp(2.4, 2000);
@@ -488,44 +508,55 @@ export function CTVPlanner() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-sm border border-border bg-card/40">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
-              Plan Your Connected TV Advertising Campaign with SmartAds
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
-              Create interactive, highly targeted CTV ad campaigns that engage viewers and drive real results across India's 300+ million connected TV audience.
-            </p>
-            <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-              Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
-            </Button>
+      <div className="w-full py-8 md:py-12 bg-smartads-blue">
+        <div className="px-6 md:px-12 lg:px-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+                Plan Your Connected TV Advertising Campaign with SmartAds
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mb-4">
+                Create interactive, highly targeted CTV ad campaigns that engage viewers and drive real results across India's 300+ million connected TV audience.
+              </p>
+              <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+                Start Planning Your Campaign <ArrowRight className="h-4 w-4" />
+              </Button>
 
-            {/* Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-              <div className="text-center">
-                <div className="font-display text-5xl font-bold text-primary mb-2">300M+</div>
-                <div className="text-muted-foreground">CTV Viewers</div>
+              {/* Stats */}
+              <div className="grid grid-cols-3 gap-8 mt-16">
+                <div className="text-center">
+                  <div className="font-display text-5xl font-bold text-primary mb-2">300M+</div>
+                  <div className="text-muted-foreground">CTV Viewers</div>
+                </div>
+                <div className="text-center">
+                  <div className="font-display text-5xl font-bold text-primary mb-2">85%</div>
+                  <div className="text-muted-foreground">Completion Rate</div>
+                </div>
+                <div className="text-center">
+                  <div className="font-display text-5xl font-bold text-primary mb-2">3x</div>
+                  <div className="text-muted-foreground">Better ROI</div>
+                </div>
               </div>
-              <div className="text-center">
-                <div className="font-display text-5xl font-bold text-primary mb-2">85%</div>
-                <div className="text-muted-foreground">Completion Rate</div>
-              </div>
-              <div className="text-center">
-                <div className="font-display text-5xl font-bold text-primary mb-2">3x</div>
-                <div className="text-muted-foreground">Better ROI</div>
-              </div>
+            </div>
+
+            {/* Right Image */}
+            <div className="flex justify-center">
+              <img 
+                src={toolCtvImage} 
+                alt="CTV Planning Tool" 
+                className="rounded-lg shadow-lg max-w-full h-auto"
+              />
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Dashboard Stats */}
-      <section className="rounded-sm border border-border bg-card/40">
-        <div className="px-4 py-8">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-4">
           <h3 className="font-display text-2xl tracking-tight mb-6">SmartAds CTV Dashboard</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
@@ -564,17 +595,48 @@ export function CTVPlanner() {
         </div>
       </section>
 
+      {/* How It Works */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <div className="text-center mb-4">
+            <h3 className="font-display text-3xl tracking-tight mb-4">How SmartAds CTV Planning Tool Works</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Our intelligent platform simplifies CTV campaign planning with automated recommendations and expert optimization to maximize your advertising ROI.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { step: 1, title: "Fill the Details", desc: "Enter your contact information to get started with the CTV campaign planning process.", icon: Users },
+              { step: 2, title: "Target Cities & Platforms", desc: "Select your target cities and CTV platforms for your advertising campaign.", icon: Globe },
+              { step: 3, title: "Objectives & Audience", desc: "Set campaign objectives, duration, budget, and target audience demographics.", icon: Target },
+              { step: 4, title: "Submit & Get Estimates", desc: "Submit your requirements and receive instant cost estimates and campaign projections.", icon: BarChart3 }
+            ].map((item) => (
+              <div key={item.step} className="p-6 rounded-sm border border-border bg-white text-center">
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="h-8 w-8 text-primary" />
+                </div>
+                <div className="text-sm text-muted-foreground mb-2">Step {item.step}</div>
+                <h4 className="font-semibold mb-3">{item.title}</h4>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Interactive Campaign Planning Tool */}
       <section ref={formRef}>
-        <div className="mb-8">
-          <h3 className="font-display text-3xl tracking-tight mb-3">Interactive Campaign Planning Tool</h3>
-          <p className="text-muted-foreground max-w-2xl">
-            Plan your CTV campaign with our intelligent tool. Get instant recommendations and connect with our experts for a detailed media plan.
-          </p>
-        </div>
+        <div className="px-6 md:px-12 lg:px-16">
+          <div className="mb-4">
+            <h3 className="font-display text-3xl tracking-tight mb-3">Interactive Campaign Planning Tool</h3>
+            <p className="text-muted-foreground max-w-2xl">
+              Plan your CTV campaign with our intelligent tool. Get instant recommendations and connect with our experts for a detailed media plan.
+            </p>
+          </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Form */}
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* Form */}
           <Card>
             <CardHeader>
               <CardTitle>Campaign Details</CardTitle>
@@ -866,18 +928,19 @@ export function CTVPlanner() {
             </CardContent>
           </Card>
         </div>
+        </div>
       </section>
 
       {/* What is CTV & Market Overview */}
-      <section className="rounded-sm border border-border bg-card/40">
-        <div className="px-4 py-12">
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
           <h3 className="font-display text-3xl tracking-tight mb-4">What is Connected TV (CTV)?</h3>
-          <p className="text-muted-foreground max-w-3xl mb-8">
+          <p className="text-muted-foreground max-w-3xl mb-4">
             Connected TV refers to internet-enabled television sets and devices that allow viewers to stream content from various platforms. CTV advertising combines the premium big-screen experience of traditional television with the precision targeting capabilities of digital advertising.
           </p>
           
           {/* CTV Types */}
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="grid md:grid-cols-3 gap-6 mb-6">
             <Card>
               <CardContent className="pt-6 text-center">
                 <Monitor className="h-10 w-10 mx-auto mb-4 text-primary" />
@@ -900,104 +963,125 @@ export function CTVPlanner() {
               </CardContent>
             </Card>
           </div>
+        </div>
 
-          <Separator className="mb-12" />
-
-          {/* India CTV Market Stats */}
-          <div className="mb-12">
-            <h4 className="font-display text-2xl tracking-tight mb-6">India CTV Market</h4>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <div className="text-5xl font-bold text-primary mb-2">300M+</div>
-                <div className="text-muted-foreground">Active Viewers</div>
-              </div>
-              <div>
-                <div className="text-5xl font-bold text-primary mb-2">45%</div>
-                <div className="text-muted-foreground">YoY Growth</div>
-              </div>
-            </div>
+        {/* SmartAds CTV Dashboard - White Background */}
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <h4 className="font-display text-2xl tracking-tight mb-3">SmartAds CTV Dashboard</h4>
+          <div className="grid md:grid-cols-4 gap-6">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={activeCampaigns.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {Math.round(activeCampaigns.count)}
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">Active Campaigns</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={totalImpressions.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {totalImpressions.count.toFixed(1)}M
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">Total Impressions</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={completionRate.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {Math.round(completionRate.count)}%
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">Completion Rate</div>
+              </CardContent>
+            </Card>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <div ref={roas.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  {roas.count.toFixed(1)}x
+                </div>
+                <div className="text-sm text-muted-foreground mt-1">ROAS</div>
+              </CardContent>
+            </Card>
           </div>
+        </div>
 
-          <Separator className="mb-12" />
-
-          {/* Why CTV Advertising */}
-          <div className="mb-12">
-            <h4 className="font-display text-2xl tracking-tight mb-6">Why CTV Advertising?</h4>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card>
-                <CardContent className="pt-6">
-                  <Target className="h-8 w-8 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Premium viewing environment</h4>
-                  <p className="text-sm text-muted-foreground">Undivided attention on the big screen</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <Zap className="h-8 w-8 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Advanced targeting</h4>
-                  <p className="text-sm text-muted-foreground">Beyond traditional TV demographics</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <BarChart3 className="h-8 w-8 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Real-time optimization</h4>
-                  <p className="text-sm text-muted-foreground">Detailed analytics and campaign adjustments</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <TrendingUp className="h-8 w-8 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Higher completion rates</h4>
-                  <p className="text-sm text-muted-foreground">Compared to mobile/desktop video</p>
-                </CardContent>
-              </Card>
-            </div>
+        {/* Why CTV Advertising - Blue Background */}
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <h4 className="font-display text-2xl tracking-tight mb-3">Why CTV Advertising?</h4>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card>
+              <CardContent className="pt-6">
+                <Target className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Premium viewing environment</h4>
+                <p className="text-sm text-muted-foreground">Undivided attention on the big screen</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <Zap className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Advanced targeting</h4>
+                <p className="text-sm text-muted-foreground">Beyond traditional TV demographics</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <BarChart3 className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Real-time optimization</h4>
+                <p className="text-sm text-muted-foreground">Detailed analytics and campaign adjustments</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Higher completion rates</h4>
+                <p className="text-sm text-muted-foreground">Compared to mobile/desktop video</p>
+              </CardContent>
+            </Card>
           </div>
+        </div>
 
-          {/* Indian Market Context */}
-          <div>
-            <h4 className="font-display text-2xl tracking-tight mb-6">Indian Market Context</h4>
-            <p className="text-muted-foreground max-w-3xl mb-8">
-              With over 300 million CTV viewers and rapid adoption of streaming services like Hotstar, JioCinema, and YouTube, India presents unprecedented opportunities for targeted television advertising.
-            </p>
-            <div className="grid md:grid-cols-2 gap-8">
-              <Card>
-                <CardContent className="pt-6">
-                  <Monitor className="h-10 w-10 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Big Screen Experience</h4>
-                  <p className="text-sm text-muted-foreground">Leverage the premium viewing experience of large screens with digital precision targeting</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <Target className="h-10 w-10 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Precise Targeting</h4>
-                  <p className="text-sm text-muted-foreground">Combine traditional TV reach with digital advertising's targeting capabilities</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <Users className="h-10 w-10 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Engaged Audience</h4>
-                  <p className="text-sm text-muted-foreground">Reach highly engaged viewers in a lean-back, premium viewing environment</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <TrendingUp className="h-10 w-10 text-primary mb-4" />
-                  <h4 className="font-semibold mb-2">Growing Market</h4>
-                  <p className="text-sm text-muted-foreground">Tap into India's rapidly expanding CTV market with 300+ million viewers</p>
-                </CardContent>
-              </Card>
-            </div>
+        {/* Indian Market Context - White Background */}
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <h4 className="font-display text-2xl tracking-tight mb-3">Indian Market Context</h4>
+          <p className="text-muted-foreground max-w-3xl mb-4">
+            With over 300 million CTV viewers and rapid adoption of streaming services like Hotstar, JioCinema, and YouTube, India presents unprecedented opportunities for targeted television advertising.
+          </p>
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card>
+              <CardContent className="pt-6">
+                <Monitor className="h-10 w-10 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Big Screen Experience</h4>
+                <p className="text-sm text-muted-foreground">Leverage the premium viewing experience of large screens with digital precision targeting</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <Target className="h-10 w-10 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Precise Targeting</h4>
+                <p className="text-sm text-muted-foreground">Combine traditional TV reach with digital advertising's targeting capabilities</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <Users className="h-10 w-10 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Engaged Audience</h4>
+                <p className="text-sm text-muted-foreground">Reach highly engaged viewers in a lean-back, premium viewing environment</p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <TrendingUp className="h-10 w-10 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Growing Market</h4>
+                <p className="text-sm text-muted-foreground">Tap into India's rapidly expanding CTV market with 300+ million viewers</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Types of CTV Advertising */}
       <section>
-        <h3 className="font-display text-3xl tracking-tight mb-4">Types of CTV Advertising</h3>
+        <div className="px-6 md:px-12 lg:px-16 py-6 bg-smartads-blue">
+          <h3 className="font-display text-3xl tracking-tight mb-4">Types of CTV Advertising</h3>
         <p className="text-muted-foreground max-w-3xl mb-8">
           Choose from three powerful CTV advertising approaches to reach your target audience across India's diverse connected TV ecosystem.
         </p>
@@ -1140,115 +1224,106 @@ export function CTVPlanner() {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-      </section>
-
-      {/* How It Works */}
-      <section className="rounded-sm border border-border bg-smartads-blue-soft">
-        <div className="mx-auto max-w-7xl px-4 py-12">
-          <h3 className="font-display text-3xl tracking-tight mb-4">How SmartAds CTV Planning Tool Works</h3>
-          <p className="text-muted-foreground max-w-3xl mb-12">
-            Our intelligent platform simplifies CTV campaign planning with automated recommendations and expert optimization to maximize your advertising ROI.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="space-y-4">
-              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">1</div>
-              <h4 className="font-semibold">Share Your Goals</h4>
-              <p className="text-sm text-muted-foreground">Tell us your target locations, campaign objectives, audience demographics, and budget preferences.</p>
-              <ul className="space-y-1 text-xs text-muted-foreground">
-                <li>• Target cities/states selection</li>
-                <li>• Campaign objectives</li>
-                <li>• Audience demographics</li>
-                <li>• Budget range and timeline</li>
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">2</div>
-              <h4 className="font-semibold">AI-Powered Recommendations</h4>
-              <p className="text-sm text-muted-foreground">Our automated system generates an optimized media plan, refined by our expert campaign planners.</p>
-              <ul className="space-y-1 text-xs text-muted-foreground">
-                <li>• AI analyzes market data</li>
-                <li>• Platform recommendation</li>
-                <li>• Budget allocation</li>
-                <li>• Expert review and optimization</li>
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">3</div>
-              <h4 className="font-semibold">Launch & Monitor</h4>
-              <p className="text-sm text-muted-foreground">Campaign goes live with real-time monitoring through our comprehensive dashboard.</p>
-              <ul className="space-y-1 text-xs text-muted-foreground">
-                <li>• Seamless campaign setup</li>
-                <li>• Real-time performance tracking</li>
-                <li>• Automated optimization</li>
-                <li>• 24/7 monitoring and support</li>
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <div className="h-12 w-12 rounded-full bg-primary/10 border border-primary/40 flex items-center justify-center text-primary font-display text-xl">4</div>
-              <h4 className="font-semibold">Results & Insights</h4>
-              <p className="text-sm text-muted-foreground">Track performance, analyze results, and optimize for better ROI with detailed reporting.</p>
-              <ul className="space-y-1 text-xs text-muted-foreground">
-                <li>• Performance reports</li>
-                <li>• Audience insights</li>
-                <li>• ROI analysis</li>
-                <li>• Campaign recommendations</li>
-              </ul>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Live Dashboard Preview */}
-      <section className="rounded-sm border border-border bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-12">
-          <h3 className="font-display text-3xl tracking-tight mb-4">Live Campaign Dashboard Preview</h3>
-          <p className="text-muted-foreground max-w-3xl mb-8">
-            Monitor your CTV campaigns in real-time with comprehensive analytics
-          </p>
-          <div className="grid md:grid-cols-4 gap-6">
-            <Card>
-              <CardContent className="pt-6 text-center">
-                <div className="text-4xl font-bold text-foreground mb-2">2.4M</div>
-                <div className="text-sm text-muted-foreground">Total Impressions</div>
+      {/* Expert Help Section */}
+      <section>
+        <div className="px-6 md:px-12 lg:px-16 py-6">
+          <div className="text-center mb-6">
+            <h3 className="font-display text-3xl tracking-tight mb-4">Want Expert Help?</h3>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Get personalized guidance from our CTV advertising specialists to maximize your campaign effectiveness
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Award className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">10+ Years CTV Experience</h4>
+                <p className="text-sm text-muted-foreground">Our team has managed CTV campaigns across India, understanding every nuance of connected TV advertising.</p>
               </CardContent>
             </Card>
-            <Card>
-              <CardContent className="pt-6 text-center">
-                <div className="text-4xl font-bold text-foreground mb-2">87%</div>
-                <div className="text-sm text-muted-foreground">Completion Rate</div>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Target className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Customized Strategy</h4>
+                <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
               </CardContent>
             </Card>
-            <Card>
-              <CardContent className="pt-6 text-center">
-                <div className="text-4xl font-bold text-foreground mb-2">₹2.3L</div>
-                <div className="text-sm text-muted-foreground">Spent</div>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <Globe className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Direct Media Access</h4>
+                <p className="text-sm text-muted-foreground">Leverage our direct relationships with CTV platforms for better rates and placements.</p>
               </CardContent>
             </Card>
-            <Card>
-              <CardContent className="pt-6 text-center">
-                <div className="text-4xl font-bold text-foreground mb-2">4.2x</div>
-                <div className="text-sm text-muted-foreground">ROAS</div>
+            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="pt-6">
+                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                <h4 className="font-semibold mb-2">Negotiated Rates</h4>
+                <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
               </CardContent>
             </Card>
           </div>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="rounded-sm border border-border bg-smartads-blue-soft">
-        <div className="mx-auto max-w-7xl px-4 py-12 text-center">
-          <h3 className="font-display text-3xl tracking-tight mb-4">Try The Campaign Planner</h3>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-            Start planning your CTV campaign today and reach millions of engaged viewers across India's connected TV ecosystem.
-          </p>
-          <Button size="lg" className="gap-2" onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-            Start Planning <ArrowRight className="h-4 w-4" />
-          </Button>
+          <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+            <CardContent className="pt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="font-display text-xl tracking-tight mb-4">What You'll Get:</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Comprehensive media plan with optimal mix</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Competitive rate negotiations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Creative strategy recommendations</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Real-time campaign monitoring</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Performance optimization throughout campaign</span>
+                    </div>
+                    <div className="flex items-start gap-3 p-3 rounded-lg bg-white/50">
+                      <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>Post-campaign analysis and insights</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-center items-center text-center p-6 bg-white rounded-lg">
+                  <Phone className="h-12 w-12 text-primary mb-4" />
+                  <h4 className="font-display text-lg tracking-tight mb-2">Need Expert Guidance?</h4>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Get personalized consultation from our CTV advertising specialists
+                  </p>
+                  <a href="tel:9004001000" className="block w-full">
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white" size="lg">
+                      Call 9004001000
+                    </Button>
+                  </a>
+                  <p className="text-xs text-muted-foreground mt-3">
+                    Available 24/7 for immediate assistance
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
       {/* Back to All Tools */}
-      <section className="text-center py-8">
+      <section className="text-center py-4">
         <Link to="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
