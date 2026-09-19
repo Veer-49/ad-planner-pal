@@ -20,7 +20,7 @@ export function Header() {
   const currentTool = TOOLS.find(tool => tool.route === location.pathname || tool.route === location.pathname.replace(/\/$/, ""));
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 shadow-sm backdrop-blur">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-smartads-blue shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-4 py-3">
         <div className="flex shrink-0 flex-col items-start gap-1">
           <a href="https://smartads.in/">
