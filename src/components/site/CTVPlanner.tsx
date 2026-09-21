@@ -17,9 +17,8 @@ const cities = [
 ];
 
 const platforms = [
-  "YouTube", "JioHotstar", "Amazon Prime Video", "MX Player", "SonyLIV", "Zee5",
-  "Samsung TV Plus", "LG Channels", "Roku Channel", "Mi TV", "Fire TV", "OnePlus TV",
-  "Jio TV", "Airtel Xstream", "Tata Play", "Vi Movies & TV", "BSNL Cinema Plus"
+  "YouTube", "JioHotstar", "Amazon Prime Video", "SonyLIV", "ZEE5",
+  "MX Player", "Airtel Xstream", "Tata Play", "Samsung TV Plus", "LG Channels"
 ];
 
 const objectives = [
@@ -38,179 +37,137 @@ const durations = [
   "1 Week", "2 Weeks", "1 Month", "3 Months", "6 Months"
 ];
 
+const DURATION_MULTIPLIERS: Record<string, { weeks: number; cpm_adjustment: number }> = {
+  "1 Week": { weeks: 1, cpm_adjustment: 1.0 },
+  "2 Weeks": { weeks: 2, cpm_adjustment: 0.95 },
+  "1 Month": { weeks: 4, cpm_adjustment: 0.90 },
+  "3 Months": { weeks: 12, cpm_adjustment: 0.85 },
+  "6 Months": { weeks: 24, cpm_adjustment: 0.80 }
+};
+
+const PLATFORM_COMPLETION_RATES: Record<string, number> = {
+  "YouTube": 0.90,
+  "JioHotstar": 0.85,
+  "Amazon Prime Video": 0.95,
+  "SonyLIV": 0.88,
+  "ZEE5": 0.87,
+  "MX Player": 0.82,
+  "Airtel Xstream": 0.80,
+  "Tata Play": 0.83,
+  "Samsung TV Plus": 0.78,
+  "LG Channels": 0.75
+};
+
 const CTV_RATE_DATA = {
   // Specific platform rates by city (in INR)
   platform_rates: {
     "Mumbai": {
-      "YouTube": 150,
-      "JioHotstar": 350,
-      "Amazon Prime Video": 400,
-      "MX Player": 300,
-      "SonyLIV": 350,
-      "Zee5": 300,
-      "Samsung TV Plus": 250,
-      "LG Channels": 250,
-      "Roku Channel": 225,
-      "Mi TV": 200,
-      "Fire TV": 225,
-      "OnePlus TV": 200,
-      "Jio TV": 200,
-      "Airtel Xstream": 200,
-      "Tata Play": 220,
-      "Vi Movies & TV": 180,
-      "BSNL Cinema Plus": 150
+      "YouTube": { cpm: 110, impressions_per_week: 909091, reach_per_week: 227273 },
+      "JioHotstar": { cpm: 120, impressions_per_week: 833333, reach_per_week: 208333 },
+      "Amazon Prime Video": { cpm: 500, impressions_per_week: 200000, reach_per_week: 50000 },
+      "SonyLIV": { cpm: 250, impressions_per_week: 400000, reach_per_week: 100000 },
+      "ZEE5": { cpm: 351, impressions_per_week: 284900, reach_per_week: 71225 },
+      "MX Player": { cpm: 220, impressions_per_week: 454545, reach_per_week: 113636 },
+      "Airtel Xstream": { cpm: 580, impressions_per_week: 172414, reach_per_week: 43103 },
+      "Tata Play": { cpm: 500, impressions_per_week: 200000, reach_per_week: 50000 },
+      "Samsung TV Plus": { cpm: 510, impressions_per_week: 196078, reach_per_week: 49020 },
+      "LG Channels": { cpm: 450, impressions_per_week: 222222, reach_per_week: 55556 }
     },
     "Delhi": {
-      "YouTube": 150,
-      "JioHotstar": 350,
-      "Amazon Prime Video": 400,
-      "MX Player": 300,
-      "SonyLIV": 350,
-      "Zee5": 300,
-      "Samsung TV Plus": 250,
-      "LG Channels": 250,
-      "Roku Channel": 225,
-      "Mi TV": 200,
-      "Fire TV": 225,
-      "OnePlus TV": 200,
-      "Jio TV": 200,
-      "Airtel Xstream": 200,
-      "Tata Play": 220,
-      "Vi Movies & TV": 180,
-      "BSNL Cinema Plus": 150
+      "YouTube": { cpm: 110, impressions_per_week: 909091, reach_per_week: 227273 },
+      "JioHotstar": { cpm: 120, impressions_per_week: 833333, reach_per_week: 208333 },
+      "Amazon Prime Video": { cpm: 500, impressions_per_week: 200000, reach_per_week: 50000 },
+      "SonyLIV": { cpm: 250, impressions_per_week: 400000, reach_per_week: 100000 },
+      "ZEE5": { cpm: 351, impressions_per_week: 284900, reach_per_week: 71225 },
+      "MX Player": { cpm: 220, impressions_per_week: 454545, reach_per_week: 113636 },
+      "Airtel Xstream": { cpm: 580, impressions_per_week: 172414, reach_per_week: 43103 },
+      "Tata Play": { cpm: 500, impressions_per_week: 200000, reach_per_week: 50000 },
+      "Samsung TV Plus": { cpm: 510, impressions_per_week: 196078, reach_per_week: 49020 },
+      "LG Channels": { cpm: 450, impressions_per_week: 222222, reach_per_week: 55556 }
     },
     "Bangalore": {
-      "YouTube": 140,
-      "JioHotstar": 325,
-      "Amazon Prime Video": 375,
-      "MX Player": 275,
-      "SonyLIV": 325,
-      "Zee5": 275,
-      "Samsung TV Plus": 225,
-      "LG Channels": 225,
-      "Roku Channel": 200,
-      "Mi TV": 175,
-      "Fire TV": 200,
-      "OnePlus TV": 175,
-      "Jio TV": 175,
-      "Airtel Xstream": 175,
-      "Tata Play": 195,
-      "Vi Movies & TV": 155,
-      "BSNL Cinema Plus": 125
+      "YouTube": { cpm: 115, impressions_per_week: 869565, reach_per_week: 217391 },
+      "JioHotstar": { cpm: 125, impressions_per_week: 800000, reach_per_week: 200000 },
+      "Amazon Prime Video": { cpm: 520, impressions_per_week: 192308, reach_per_week: 48077 },
+      "SonyLIV": { cpm: 260, impressions_per_week: 384615, reach_per_week: 96154 },
+      "ZEE5": { cpm: 360, impressions_per_week: 277778, reach_per_week: 69445 },
+      "MX Player": { cpm: 225, impressions_per_week: 444444, reach_per_week: 111111 },
+      "Airtel Xstream": { cpm: 600, impressions_per_week: 166667, reach_per_week: 41667 },
+      "Tata Play": { cpm: 510, impressions_per_week: 196078, reach_per_week: 49020 },
+      "Samsung TV Plus": { cpm: 530, impressions_per_week: 188679, reach_per_week: 47170 },
+      "LG Channels": { cpm: 470, impressions_per_week: 212766, reach_per_week: 53192 }
     },
     "Kolkata": {
-      "YouTube": 120,
-      "JioHotstar": 275,
-      "Amazon Prime Video": 325,
-      "MX Player": 225,
-      "SonyLIV": 275,
-      "Zee5": 225,
-      "Samsung TV Plus": 200,
-      "LG Channels": 200,
-      "Roku Channel": 175,
-      "Mi TV": 150,
-      "Fire TV": 175,
-      "OnePlus TV": 150,
-      "Jio TV": 150,
-      "Airtel Xstream": 150,
-      "Tata Play": 170,
-      "Vi Movies & TV": 130,
-      "BSNL Cinema Plus": 100
+      "YouTube": { cpm: 100, impressions_per_week: 1000000, reach_per_week: 250000 },
+      "JioHotstar": { cpm: 115, impressions_per_week: 869565, reach_per_week: 217391 },
+      "Amazon Prime Video": { cpm: 450, impressions_per_week: 222222, reach_per_week: 55556 },
+      "SonyLIV": { cpm: 230, impressions_per_week: 434783, reach_per_week: 108696 },
+      "ZEE5": { cpm: 320, impressions_per_week: 312500, reach_per_week: 78125 },
+      "MX Player": { cpm: 200, impressions_per_week: 500000, reach_per_week: 125000 },
+      "Airtel Xstream": { cpm: 520, impressions_per_week: 192308, reach_per_week: 48077 },
+      "Tata Play": { cpm: 450, impressions_per_week: 222222, reach_per_week: 55556 },
+      "Samsung TV Plus": { cpm: 400, impressions_per_week: 250000, reach_per_week: 62500 },
+      "LG Channels": { cpm: 350, impressions_per_week: 285714, reach_per_week: 71429 }
     },
     "Chennai": {
-      "YouTube": 125,
-      "JioHotstar": 300,
-      "Amazon Prime Video": 350,
-      "MX Player": 250,
-      "SonyLIV": 300,
-      "Zee5": 250,
-      "Samsung TV Plus": 210,
-      "LG Channels": 210,
-      "Roku Channel": 185,
-      "Mi TV": 160,
-      "Fire TV": 185,
-      "OnePlus TV": 160,
-      "Jio TV": 160,
-      "Airtel Xstream": 160,
-      "Tata Play": 180,
-      "Vi Movies & TV": 140,
-      "BSNL Cinema Plus": 110
+      "YouTube": { cpm: 105, impressions_per_week: 952381, reach_per_week: 238095 },
+      "JioHotstar": { cpm: 120, impressions_per_week: 833333, reach_per_week: 208333 },
+      "Amazon Prime Video": { cpm: 470, impressions_per_week: 212766, reach_per_week: 53192 },
+      "SonyLIV": { cpm: 240, impressions_per_week: 416667, reach_per_week: 104167 },
+      "ZEE5": { cpm: 330, impressions_per_week: 303030, reach_per_week: 75758 },
+      "MX Player": { cpm: 210, impressions_per_week: 476190, reach_per_week: 119048 },
+      "Airtel Xstream": { cpm: 550, impressions_per_week: 181818, reach_per_week: 45455 },
+      "Tata Play": { cpm: 470, impressions_per_week: 212766, reach_per_week: 53192 },
+      "Samsung TV Plus": { cpm: 430, impressions_per_week: 232558, reach_per_week: 58140 },
+      "LG Channels": { cpm: 380, impressions_per_week: 263158, reach_per_week: 65790 }
     },
     "Hyderabad": {
-      "YouTube": 125,
-      "JioHotstar": 300,
-      "Amazon Prime Video": 350,
-      "MX Player": 250,
-      "SonyLIV": 300,
-      "Zee5": 250,
-      "Samsung TV Plus": 210,
-      "LG Channels": 210,
-      "Roku Channel": 185,
-      "Mi TV": 160,
-      "Fire TV": 185,
-      "OnePlus TV": 160,
-      "Jio TV": 160,
-      "Airtel Xstream": 160,
-      "Tata Play": 180,
-      "Vi Movies & TV": 140,
-      "BSNL Cinema Plus": 110
+      "YouTube": { cpm: 110, impressions_per_week: 909091, reach_per_week: 227273 },
+      "JioHotstar": { cpm: 120, impressions_per_week: 833333, reach_per_week: 208333 },
+      "Amazon Prime Video": { cpm: 480, impressions_per_week: 208333, reach_per_week: 52083 },
+      "SonyLIV": { cpm: 250, impressions_per_week: 400000, reach_per_week: 100000 },
+      "ZEE5": { cpm: 340, impressions_per_week: 294118, reach_per_week: 73530 },
+      "MX Player": { cpm: 215, impressions_per_week: 465116, reach_per_week: 116279 },
+      "Airtel Xstream": { cpm: 560, impressions_per_week: 178571, reach_per_week: 44643 },
+      "Tata Play": { cpm: 480, impressions_per_week: 208333, reach_per_week: 52083 },
+      "Samsung TV Plus": { cpm: 450, impressions_per_week: 222222, reach_per_week: 55556 },
+      "LG Channels": { cpm: 400, impressions_per_week: 250000, reach_per_week: 62500 }
     },
     "Ahmedabad": {
-      "YouTube": 115,
-      "JioHotstar": 250,
-      "Amazon Prime Video": 300,
-      "MX Player": 200,
-      "SonyLIV": 250,
-      "Zee5": 200,
-      "Samsung TV Plus": 180,
-      "LG Channels": 180,
-      "Roku Channel": 155,
-      "Mi TV": 130,
-      "Fire TV": 155,
-      "OnePlus TV": 130,
-      "Jio TV": 130,
-      "Airtel Xstream": 130,
-      "Tata Play": 150,
-      "Vi Movies & TV": 110,
-      "BSNL Cinema Plus": 80
+      "YouTube": { cpm: 100, impressions_per_week: 1000000, reach_per_week: 250000 },
+      "JioHotstar": { cpm: 110, impressions_per_week: 909091, reach_per_week: 227273 },
+      "Amazon Prime Video": { cpm: 450, impressions_per_week: 222222, reach_per_week: 55556 },
+      "SonyLIV": { cpm: 220, impressions_per_week: 454545, reach_per_week: 113636 },
+      "ZEE5": { cpm: 310, impressions_per_week: 322581, reach_per_week: 80645 },
+      "MX Player": { cpm: 195, impressions_per_week: 512821, reach_per_week: 128205 },
+      "Airtel Xstream": { cpm: 500, impressions_per_week: 200000, reach_per_week: 50000 },
+      "Tata Play": { cpm: 450, impressions_per_week: 222222, reach_per_week: 55556 },
+      "Samsung TV Plus": { cpm: 400, impressions_per_week: 250000, reach_per_week: 62500 },
+      "LG Channels": { cpm: 350, impressions_per_week: 285714, reach_per_week: 71429 }
     },
     "Surat": {
-      "YouTube": 110,
-      "JioHotstar": 225,
-      "Amazon Prime Video": 275,
-      "MX Player": 180,
-      "SonyLIV": 225,
-      "Zee5": 180,
-      "Samsung TV Plus": 165,
-      "LG Channels": 165,
-      "Roku Channel": 140,
-      "Mi TV": 115,
-      "Fire TV": 140,
-      "OnePlus TV": 115,
-      "Jio TV": 115,
-      "Airtel Xstream": 115,
-      "Tata Play": 135,
-      "Vi Movies & TV": 95,
-      "BSNL Cinema Plus": 65
+      "YouTube": { cpm: 95, impressions_per_week: 1052632, reach_per_week: 263158 },
+      "JioHotstar": { cpm: 105, impressions_per_week: 952381, reach_per_week: 238095 },
+      "Amazon Prime Video": { cpm: 430, impressions_per_week: 232558, reach_per_week: 58140 },
+      "SonyLIV": { cpm: 210, impressions_per_week: 476190, reach_per_week: 119048 },
+      "ZEE5": { cpm: 300, impressions_per_week: 333333, reach_per_week: 83333 },
+      "MX Player": { cpm: 185, impressions_per_week: 540541, reach_per_week: 135135 },
+      "Airtel Xstream": { cpm: 480, impressions_per_week: 208333, reach_per_week: 52083 },
+      "Tata Play": { cpm: 430, impressions_per_week: 232558, reach_per_week: 58140 },
+      "Samsung TV Plus": { cpm: 380, impressions_per_week: 263158, reach_per_week: 65790 },
+      "LG Channels": { cpm: 340, impressions_per_week: 294118, reach_per_week: 73530 }
     },
     "Pune": {
-      "YouTube": 115,
-      "JioHotstar": 250,
-      "Amazon Prime Video": 300,
-      "MX Player": 200,
-      "SonyLIV": 250,
-      "Zee5": 200,
-      "Samsung TV Plus": 180,
-      "LG Channels": 180,
-      "Roku Channel": 155,
-      "Mi TV": 130,
-      "Fire TV": 155,
-      "OnePlus TV": 130,
-      "Jio TV": 130,
-      "Airtel Xstream": 130,
-      "Tata Play": 150,
-      "Vi Movies & TV": 110,
-      "BSNL Cinema Plus": 80
+      "YouTube": { cpm: 105, impressions_per_week: 952381, reach_per_week: 238095 },
+      "JioHotstar": { cpm: 115, impressions_per_week: 869565, reach_per_week: 217391 },
+      "Amazon Prime Video": { cpm: 470, impressions_per_week: 212766, reach_per_week: 53192 },
+      "SonyLIV": { cpm: 240, impressions_per_week: 416667, reach_per_week: 104167 },
+      "ZEE5": { cpm: 330, impressions_per_week: 303030, reach_per_week: 75758 },
+      "MX Player": { cpm: 205, impressions_per_week: 487805, reach_per_week: 121951 },
+      "Airtel Xstream": { cpm: 540, impressions_per_week: 185185, reach_per_week: 46296 },
+      "Tata Play": { cpm: 470, impressions_per_week: 212766, reach_per_week: 53192 },
+      "Samsung TV Plus": { cpm: 430, impressions_per_week: 232558, reach_per_week: 58140 },
+      "LG Channels": { cpm: 380, impressions_per_week: 263158, reach_per_week: 65790 }
     }
   },
 
@@ -241,7 +198,22 @@ const CTV_RATE_DATA = {
 };
 
 function calculateCTVEstimate(formData: any) {
-  const { targetCities, platforms, budget, objective, ageGroup, gender } = formData;
+  const { targetCities, platforms, budget, objective, ageGroup, gender, duration } = formData;
+
+  // Default frequency
+  const frequency = 4;
+
+  // Validation
+  if (!budget || budget[0] <= 0) {
+    return {
+      estimatedImpressions: 0,
+      estimatedReach: 0,
+      estimatedCPM: 0,
+      platformBreakdown: [],
+      cityPlatformBreakdown: [],
+      warning: "Please enter a valid budget"
+    };
+  }
 
   if (!platforms || platforms.length === 0) {
     return {
@@ -265,6 +237,17 @@ function calculateCTVEstimate(formData: any) {
     };
   }
 
+  if (!duration) {
+    return {
+      estimatedImpressions: 0,
+      estimatedReach: 0,
+      estimatedCPM: 0,
+      platformBreakdown: [],
+      cityPlatformBreakdown: [],
+      warning: "Please select campaign duration"
+    };
+  }
+
   // Get objective multiplier
   const objectiveKey = objective.toLowerCase().replace(/\s+/g, "-") as keyof typeof CTV_RATE_DATA.objective_multipliers;
   const objectiveMultiplier = CTV_RATE_DATA.objective_multipliers[objectiveKey]?.cpm_factor || 1.0;
@@ -275,100 +258,160 @@ function calculateCTVEstimate(formData: any) {
   // Get gender multiplier
   const genderMultiplier = CTV_RATE_DATA.audience_gender_multipliers[gender.toLowerCase() as keyof typeof CTV_RATE_DATA.audience_gender_multipliers]?.cpm_factor || 1.0;
 
-  // Calculate detailed breakdown for each city-platform combination
+  // Get duration multiplier
+  const durationMultiplier = DURATION_MULTIPLIERS[duration as keyof typeof DURATION_MULTIPLIERS] || DURATION_MULTIPLIERS["1 Week"];
+
+  // STEP 1: CREATE CITY × PLATFORM COMBINATIONS
+  const totalCombinations = targetCities.length * platforms.length;
+  const budgetPerCombination = budget[0] / totalCombinations;
+
+  // STEP 2-7: CALCULATE FOR EACH COMBINATION
   const cityPlatformBreakdown: any[] = [];
   
   targetCities.forEach((city: string) => {
     platforms.forEach((platform: string) => {
       const cityRates = CTV_RATE_DATA.platform_rates[city as keyof typeof CTV_RATE_DATA.platform_rates];
       if (cityRates && cityRates[platform as keyof typeof cityRates]) {
-        const baseRate = cityRates[platform as keyof typeof cityRates];
-        const finalCPM = Math.round(baseRate * objectiveMultiplier * ageMultiplier * genderMultiplier);
+        const platformData = cityRates[platform as keyof typeof cityRates];
+        const baseCPM = platformData.cpm;
         
-        // Budget distribution: equal share across all city-platform combinations
-        const totalCombinations = targetCities.length * platforms.length;
-        const combinationBudget = budget[0] / totalCombinations;
+        // STEP 3: CPM - Apply multipliers
+        const finalCPM = Math.round(baseCPM * objectiveMultiplier * ageMultiplier * genderMultiplier * durationMultiplier.cpm_adjustment);
         
-        // Calculate impressions for this specific city-platform combination
-        const combinationImpressions = Math.floor((combinationBudget / finalCPM) * 1000);
-        const combinationReach = Math.floor(combinationImpressions * 0.6);
+        // STEP 4: IMPRESSIONS - Based on budget and CPM
+        const impressions = Math.round((budgetPerCombination / finalCPM) * 1000);
+        
+        // STEP 5: FREQUENCY - Use default frequency of 4
+        const estimatedGrossReach = Math.round(impressions / frequency);
+        
+        // STEP 6: REACH
+        const completionRate = PLATFORM_COMPLETION_RATES[platform as keyof typeof PLATFORM_COMPLETION_RATES] || 0.85;
+        const completedViews = Math.round(impressions * completionRate);
         
         cityPlatformBreakdown.push({
           city,
           platform,
-          baseRate,
-          finalCPM,
-          combinationBudget,
-          combinationImpressions,
-          combinationReach,
+          allocatedBudget: budgetPerCombination,
+          cpm: finalCPM,
+          baseCPM,
+          impressions,
+          frequency,
+          estimatedGrossReach,
+          completionRate,
+          completedViews,
           multipliers: {
             objective: objectiveMultiplier,
             age: ageMultiplier,
-            gender: genderMultiplier
+            gender: genderMultiplier,
+            duration: durationMultiplier.cpm_adjustment
           }
         });
       }
     });
   });
 
-  // Calculate for each platform across all selected cities
-  const platformBreakdown = platforms.map((platform: string) => {
-    let totalPlatformRate = 0;
-    let cityCount = 0;
-    const cityDetails: any[] = [];
+  // STEP 8: TOTAL IMPRESSIONS
+  const totalImpressions = cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.impressions, 0);
 
-    // Calculate average rate for this platform across all selected cities
-    targetCities.forEach((city: string) => {
-      const cityRates = CTV_RATE_DATA.platform_rates[city as keyof typeof CTV_RATE_DATA.platform_rates];
-      if (cityRates && cityRates[platform as keyof typeof cityRates]) {
-        const cityRate = cityRates[platform as keyof typeof cityRates];
-        totalPlatformRate += cityRate;
-        cityCount++;
-        cityDetails.push({ city, rate: cityRate });
-      }
-    });
+  // STEP 9: TOTAL COMPLETED VIEWS
+  const totalCompletedViews = cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.completedViews, 0);
 
-    // Use average rate across cities for reasonable CPM
-    const averageRate = cityCount > 0 ? totalPlatformRate / cityCount : 150;
+  // STEP 10: EFFECTIVE CPM
+  const effectiveCPM = totalImpressions > 0 ? Math.round((budget[0] / totalImpressions) * 1000) : 0;
 
-    // Calculate final CPM with multipliers
-    const finalCPM = Math.round(averageRate * objectiveMultiplier * ageMultiplier * genderMultiplier);
-
-    // Calculate platform budget (distributed equally across platforms)
-    const platformBudget = budget[0] / platforms.length;
-
-    // Calculate platform impressions based on budget and CPM
-    const platformImpressions = Math.floor((platformBudget / finalCPM) * 1000);
-
-    // Calculate platform reach (60% of impressions)
-    const platformReach = Math.floor(platformImpressions * 0.6);
+  // STEP 11: CITY SUMMARY
+  const citySummary = targetCities.map((city: string) => {
+    const cityCombinations = cityPlatformBreakdown.filter((cp: any) => cp.city === city);
+    const cityBudget = cityCombinations.reduce((sum: number, cp: any) => sum + cp.allocatedBudget, 0);
+    const cityImpressions = cityCombinations.reduce((sum: number, cp: any) => sum + cp.impressions, 0);
+    const cityCompletedViews = cityCombinations.reduce((sum: number, cp: any) => sum + cp.completedViews, 0);
+    const cityGrossReach = cityCombinations.reduce((sum: number, cp: any) => sum + cp.estimatedGrossReach, 0);
+    const cityEffectiveCPM = cityImpressions > 0 ? Math.round((cityBudget / cityImpressions) * 1000) : 0;
+    const avgCompletionRate = cityCombinations.length > 0 
+      ? cityCombinations.reduce((sum: number, cp: any) => sum + cp.completionRate, 0) / cityCombinations.length 
+      : 0;
 
     return {
-      platform,
-      baseRate: Math.round(averageRate),
-      finalCPM,
-      platformBudget,
-      platformImpressions,
-      platformReach,
-      cityDetails,
-      cityCount
+      city,
+      budget: cityBudget,
+      effectiveCPM: cityEffectiveCPM,
+      impressions: cityImpressions,
+      estimatedGrossReach: cityGrossReach,
+      completionRate: avgCompletionRate,
+      completedViews: cityCompletedViews
     };
   });
 
-  // Aggregate results by summing all city-platform combinations
-  const estimatedImpressions = cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.combinationImpressions, 0);
-  const estimatedReach = cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.combinationReach, 0);
-  const estimatedCPM = Math.round(cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.finalCPM, 0) / cityPlatformBreakdown.length);
+  // STEP 12: PLATFORM SUMMARY
+  const platformSummary = platforms.map((platform: string) => {
+    const platformCombinations = cityPlatformBreakdown.filter((cp: any) => cp.platform === platform);
+    const platformBudget = platformCombinations.reduce((sum: number, cp: any) => sum + cp.allocatedBudget, 0);
+    const platformImpressions = platformCombinations.reduce((sum: number, cp: any) => sum + cp.impressions, 0);
+    const platformCompletedViews = platformCombinations.reduce((sum: number, cp: any) => sum + cp.completedViews, 0);
+    const platformGrossReach = platformCombinations.reduce((sum: number, cp: any) => sum + cp.estimatedGrossReach, 0);
+    const platformEffectiveCPM = platformImpressions > 0 ? Math.round((platformBudget / platformImpressions) * 1000) : 0;
+    const avgCompletionRate = platformCombinations.length > 0 
+      ? platformCombinations.reduce((sum: number, cp: any) => sum + cp.completionRate, 0) / platformCombinations.length 
+      : 0;
+
+    return {
+      platform,
+      budget: platformBudget,
+      effectiveCPM: platformEffectiveCPM,
+      impressions: platformImpressions,
+      estimatedGrossReach: platformGrossReach,
+      completionRate: avgCompletionRate,
+      completedViews: platformCompletedViews
+    };
+  });
+
+  // STEP 13: CAMPAIGN SUMMARY
+  const totalGrossReach = cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.estimatedGrossReach, 0);
+  const avgCompletionRate = cityPlatformBreakdown.length > 0 
+    ? cityPlatformBreakdown.reduce((sum: number, cp: any) => sum + cp.completionRate, 0) / cityPlatformBreakdown.length 
+    : 0;
+
+  // Platform breakdown for display (simplified)
+  const platformBreakdown = platforms.map((platform: string) => {
+    const platformCombinations = cityPlatformBreakdown.filter((cp: any) => cp.platform === platform);
+    const platformImpressions = platformCombinations.reduce((sum: number, cp: any) => sum + cp.impressions, 0);
+    const platformBudget = platformCombinations.reduce((sum: number, cp: any) => sum + cp.allocatedBudget, 0);
+    const platformCPM = platformImpressions > 0 ? Math.round((platformBudget / platformImpressions) * 1000) : 0;
+    const platformReach = Math.round(platformImpressions / frequency);
+    const avgBaseCPM = platformCombinations.length > 0 
+      ? platformCombinations.reduce((sum: number, cp: any) => sum + cp.baseCPM, 0) / platformCombinations.length 
+      : 0;
+
+    return {
+      platform,
+      baseRate: Math.round(avgBaseCPM),
+      finalCPM: platformCPM,
+      platformBudget,
+      platformImpressions,
+      platformReach
+    };
+  });
 
   return {
-    estimatedImpressions,
-    estimatedReach,
-    estimatedCPM,
+    estimatedImpressions: totalImpressions,
+    estimatedReach: totalGrossReach,
+    estimatedCPM: effectiveCPM,
     platformBreakdown,
     cityPlatformBreakdown,
-    totalCityMultiplier: targetCities.length,
-    totalPlatformMultiplier: platforms.length,
-    warning: null
+    citySummary,
+    platformSummary,
+    campaignSummary: {
+      totalBudget: budget[0],
+      selectedCities: targetCities,
+      selectedPlatforms: platforms,
+      campaignDuration: duration,
+      totalImpressions,
+      estimatedGrossReach: totalGrossReach,
+      effectiveCPM,
+      frequency,
+      completionRate: avgCompletionRate,
+      completedViews: totalCompletedViews
+    }
   };
 }
 
@@ -497,14 +540,47 @@ export function CTVPlanner() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const calculatedEstimate = calculateCTVEstimate(formData);
-    setEstimate(calculatedEstimate);
-    setShowEstimates(true);
     
-    // Scroll to estimates section after a short delay to allow state update
-    setTimeout(() => {
-      estimatesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 100);
+    // Validate required fields
+    if (!formData.duration) {
+      alert("Please select campaign duration");
+      return;
+    }
+    
+    if (!formData.objective) {
+      alert("Please select campaign objective");
+      return;
+    }
+    
+    if (!formData.ageGroup) {
+      alert("Please select age group");
+      return;
+    }
+    
+    if (!formData.gender) {
+      alert("Please select gender");
+      return;
+    }
+    
+    // Validate phone number
+    if (!formData.phone || formData.phone.length !== 10) {
+      alert("Please enter a valid 10-digit phone number");
+      return;
+    }
+    
+    try {
+      const calculatedEstimate = calculateCTVEstimate(formData);
+      setEstimate(calculatedEstimate);
+      setShowEstimates(true);
+      
+      // Scroll to estimates section after a short delay to allow state update
+      setTimeout(() => {
+        estimatesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    } catch (error) {
+      console.error("Calculation error:", error);
+      alert("An error occurred during calculation. Please try again.");
+    }
   };
 
   return (
@@ -667,13 +743,24 @@ export function CTVPlanner() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input
-                      id="phone"
-                      placeholder="+91 XXXXX XXXXX"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    />
+                    <Label htmlFor="phone">Phone Number *</Label>
+                    <div className="flex">
+                      <div className="flex items-center px-3 bg-muted border border-r-0 border-input rounded-l-md text-sm font-medium">
+                        +91
+                      </div>
+                      <Input
+                        id="phone"
+                        placeholder="Enter 10-digit phone number"
+                        value={formData.phone}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                          setFormData({ ...formData, phone: value });
+                        }}
+                        required
+                        className="rounded-l-none"
+                        maxLength={10}
+                      />
+                    </div>
                   </div>
                   <div>
                     <Label htmlFor="company">Company Name</Label>
@@ -863,10 +950,10 @@ export function CTVPlanner() {
                               <div key={pb.platform} className="flex justify-between items-center text-sm">
                                 <span className="text-foreground font-medium">{pb.platform}</span>
                                 <div className="text-right">
-                                  <div className="text-muted-foreground">Avg Rate: ₹{pb.baseRate} → Final CPM: ₹{pb.finalCPM}</div>
-                                  <div className="text-muted-foreground">Platform Budget: ₹{pb.platformBudget.toLocaleString()}</div>
-                                  <div className="text-muted-foreground">Platform Impressions: {pb.platformImpressions.toLocaleString()}</div>
-                                  <div className="text-xs text-primary">Reach: {pb.platformReach.toLocaleString()} (60% of impressions)</div>
+                                  <div className="text-muted-foreground">Estimated CPM: ₹{pb.finalCPM?.toLocaleString() || '0'}</div>
+                                  <div className="text-muted-foreground">Estimated Budget: ₹{pb.platformBudget?.toLocaleString() || '0'}</div>
+                                  <div className="text-muted-foreground">Estimated Impressions: {pb.platformImpressions?.toLocaleString() || '0'}</div>
+                                  <div className="text-muted-foreground">Estimated Reach: {pb.platformReach?.toLocaleString() || '0'}</div>
                                 </div>
                               </div>
                             ))}
@@ -890,11 +977,11 @@ export function CTVPlanner() {
                                       <div key={`${cp.city}-${cp.platform}`} className="flex justify-between items-center text-xs bg-muted/30 p-2 rounded">
                                         <div>
                                           <span className="text-foreground font-medium">{cp.platform}</span>
-                                          <span className="text-muted-foreground ml-2">Base: ₹{cp.baseRate} → Final: ₹{cp.finalCPM}</span>
+                                          <span className="text-muted-foreground ml-2">Estimated CPM: ₹{cp.cpm}</span>
                                         </div>
                                         <div className="text-right">
-                                          <div className="text-muted-foreground">Budget: ₹{cp.combinationBudget.toLocaleString()}</div>
-                                          <div className="text-foreground">{cp.combinationImpressions.toLocaleString()} impressions / {cp.combinationReach.toLocaleString()} reach</div>
+                                          <div className="text-muted-foreground">Budget: ₹{cp.allocatedBudget?.toLocaleString() || '0'}</div>
+                                          <div className="text-foreground">{cp.impressions?.toLocaleString() || '0'} impressions / {cp.estimatedGrossReach?.toLocaleString() || '0'} reach</div>
                                         </div>
                                       </div>
                                     ))}

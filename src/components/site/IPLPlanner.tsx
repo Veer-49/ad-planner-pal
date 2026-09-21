@@ -535,6 +535,13 @@ export function IPLPlanner() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate phone number
+    if (!formData.mobile || formData.mobile.length !== 10) {
+      alert("Please enter a valid 10-digit phone number");
+      return;
+    }
+    
     const calculatedEstimate = calculateIPLEstimate(formData);
     setEstimate(calculatedEstimate);
     setShowEstimate(true);
@@ -682,14 +689,24 @@ export function IPLPlanner() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="mobile">Mobile Number *</Label>
-                    <Input
-                      id="mobile"
-                      type="tel"
-                      placeholder="Enter your 10-digit mobile number"
-                      value={formData.mobile}
-                      onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                      required
-                    />
+                    <div className="flex">
+                      <div className="flex items-center px-3 bg-muted border border-r-0 border-input rounded-l-md text-sm font-medium">
+                        +91
+                      </div>
+                      <Input
+                        id="mobile"
+                        type="tel"
+                        placeholder="Enter 10-digit phone number"
+                        value={formData.mobile}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                          setFormData({ ...formData, mobile: value });
+                        }}
+                        required
+                        className="rounded-l-none"
+                        maxLength={10}
+                      />
+                    </div>
                   </div>
                   <div>
                     <Label htmlFor="company">Company Name</Label>

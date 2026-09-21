@@ -321,7 +321,7 @@ const calculateCampaignCost = (city: string, station: string, slots: number, dur
   const totalImpressions = stationData.impressions > 0 ? stationData.impressions * (days / 7) : 0;
   
   return {
-    cost: totalCost,
+    cost: baseCost,
     baseCost,
     slotsPerDay: slots,
     totalSlots,
@@ -427,7 +427,7 @@ export function RadioPlanner() {
     duration: "",
     audience: "All Ages",
     radioStation: "",
-    slots: 1
+    slots: 5
   });
 
   const [showEstimates, setShowEstimates] = useState(false);
@@ -438,6 +438,13 @@ export function RadioPlanner() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate phone number
+    if (!formData.phone || formData.phone.length !== 10) {
+      alert("Please enter a valid 10-digit phone number");
+      return;
+    }
+    
     setShowEstimates(true);
     
     setTimeout(() => {
@@ -590,13 +597,24 @@ export function RadioPlanner() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="phone">Mobile Number</Label>
-                    <Input
-                      id="phone"
-                      placeholder="Enter your 10-digit mobile number"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    />
+                    <Label htmlFor="phone">Mobile Number *</Label>
+                    <div className="flex">
+                      <div className="flex items-center px-3 bg-muted border border-r-0 border-input rounded-l-md text-sm font-medium">
+                        +91
+                      </div>
+                      <Input
+                        id="phone"
+                        placeholder="Enter 10-digit phone number"
+                        value={formData.phone}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                          setFormData({ ...formData, phone: value });
+                        }}
+                        required
+                        className="rounded-l-none"
+                        maxLength={10}
+                      />
+                    </div>
                   </div>
                   <div>
                     <Label htmlFor="company">Company Name</Label>
@@ -650,17 +668,17 @@ export function RadioPlanner() {
                           type="button"
                           variant="outline"
                           size="sm"
-                          onClick={() => setFormData({ ...formData, slots: Math.max(1, formData.slots - 1) })}
-                          disabled={formData.slots <= 1}
+                          onClick={() => setFormData({ ...formData, slots: Math.max(5, formData.slots - 1) })}
+                          disabled={formData.slots <= 5}
                         >
                           -
                         </Button>
                         <Input
                           type="number"
-                          min="1"
+                          min="5"
                           max="20"
                           value={formData.slots}
-                          onChange={(e) => setFormData({ ...formData, slots: Math.max(1, parseInt(e.target.value) || 1) })}
+                          onChange={(e) => setFormData({ ...formData, slots: Math.max(5, parseInt(e.target.value) || 5) })}
                           className="w-20 text-center"
                         />
                         <Button
@@ -783,14 +801,13 @@ export function RadioPlanner() {
                             )}
                           </div>
                           
-                          <div className="p-4 rounded-sm border border-primary/20 bg-primary/5">
-                            <div className="text-sm text-primary font-medium mb-2">Selected Station & City</div>
+                          <div className="p-4 rounded-sm border border-border bg-card">
+                            <div className="text-sm text-muted-foreground font-medium mb-2">Selected Station & City</div>
                             <div className="text-foreground">
                               {formData.radioStation} - {formData.targetCity}
                             </div>
                             <div className="text-sm text-muted-foreground mt-1">
                               Base cost: ₹{(costData.baseCost / 1000).toFixed(0)}K
-                              {costData.isTargeted && ` (Targeted: ${(costData.modifier * 100).toFixed(0)}%)`}
                             </div>
                           </div>
                         </>
@@ -823,9 +840,9 @@ export function RadioPlanner() {
                     </div>
                   )}
                   
-                  <div className="p-4 rounded-sm border border-border bg-muted/30">
-                    <p className="text-xs text-muted-foreground">
-                      <span className="font-medium text-foreground">Important Rate Information:</span> These rates are approximate estimates and may vary based on specific factors including location, time slots, seasonality, and current market conditions. For accurate rate quotations and exclusive offers, please contact our media experts directly.
+                  <div className="p-4 rounded-sm border border-red-200 bg-red-50">
+                    <p className="text-xs text-red-800">
+                      <span className="font-medium text-red-900">Note:</span> These rates are approximate estimates and may vary based on specific factors including location, time slots, seasonality, and current market conditions. For accurate rate quotations and exclusive offers, please contact our media experts directly.
                     </p>
                   </div>
                   <a href="tel:9004001000" className="block">

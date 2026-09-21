@@ -1180,8 +1180,8 @@ export function BudgetEstimator() {
       newErrors.mediaTypes = "Please select at least one media type";
     }
     
-    if (!formData.name || !formData.email || !formData.phone) {
-      newErrors.contact = "Please fill in all required contact fields";
+    if (!formData.name || !formData.email || !formData.phone || formData.phone.length !== 10) {
+      newErrors.contact = "Please fill in all required contact fields with valid 10-digit phone number";
     }
     
     setErrors(newErrors);
@@ -1374,14 +1374,23 @@ export function BudgetEstimator() {
                   
                   <div>
                     <Label htmlFor="phone">Phone *</Label>
-                    <Input
-                      id="phone"
-                      placeholder="+91 90040 01000"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      required
-                      className="mt-2"
-                    />
+                    <div className="flex mt-2">
+                      <div className="flex items-center px-3 bg-muted border border-r-0 border-input rounded-l-md text-sm font-medium">
+                        +91
+                      </div>
+                      <Input
+                        id="phone"
+                        placeholder="Enter 10-digit phone number"
+                        value={formData.phone}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                          setFormData({ ...formData, phone: value });
+                        }}
+                        required
+                        className="rounded-l-none"
+                        maxLength={10}
+                      />
+                    </div>
                   </div>
                   
                   <div>

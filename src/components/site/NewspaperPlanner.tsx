@@ -750,12 +750,22 @@ export function NewspaperPlanner() {
 
                     <div className="space-y-2 md:col-span-2">
                       <Label>Phone *</Label>
-                      <Input 
-                        type="tel"
-                        value={formData.contactPhone}
-                        onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                        placeholder="Enter your phone number"
-                      />
+                      <div className="flex">
+                        <div className="flex items-center px-3 bg-muted border border-r-0 border-input rounded-l-md text-sm font-medium">
+                          +91
+                        </div>
+                        <Input 
+                          type="tel"
+                          value={formData.contactPhone}
+                          onChange={(e) => {
+                            const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                            setFormData({ ...formData, contactPhone: value });
+                          }}
+                          placeholder="Enter 10-digit phone number"
+                          className="rounded-l-none"
+                          maxLength={10}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -764,6 +774,11 @@ export function NewspaperPlanner() {
               <div className="flex justify-between">
                 <Button variant="outline" onClick={handlePrevious}>Previous</Button>
                 <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => {
+                  // Validate phone number
+                  if (!formData.contactPhone || formData.contactPhone.length !== 10) {
+                    alert("Please enter a valid 10-digit phone number");
+                    return;
+                  }
                   calculateAdCost();
                   // Scroll to form start after calculation
                   setTimeout(() => {
@@ -772,7 +787,7 @@ export function NewspaperPlanner() {
                       formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                   }, 100);
-                }} disabled={!formData.contactName || !formData.contactEmail || !formData.contactPhone}>
+                }} disabled={!formData.contactName || !formData.contactEmail || !formData.contactPhone || formData.contactPhone.length !== 10}>
                   Calculate My Campaign <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>

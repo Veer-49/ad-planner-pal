@@ -460,13 +460,23 @@ export function ProgrammaticPlanner() {
                 </div>
                 <div>
                   <Label htmlFor="phone">Phone Number *</Label>
-                  <Input
-                    id="phone"
-                    placeholder="Enter your phone number"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    required
-                  />
+                  <div className="flex">
+                    <div className="flex items-center px-3 bg-muted border border-r-0 border-input rounded-l-md text-sm font-medium">
+                      +91
+                    </div>
+                    <Input
+                      id="phone"
+                      placeholder="Enter 10-digit phone number"
+                      value={formData.phone}
+                      onChange={(e) => {
+                        const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                        setFormData({ ...formData, phone: value });
+                      }}
+                      required
+                      className="rounded-l-none"
+                      maxLength={10}
+                    />
+                  </div>
                 </div>
                 <div>
                   <Label htmlFor="company">Company Name (Optional)</Label>
@@ -666,7 +676,7 @@ export function ProgrammaticPlanner() {
               type="submit"
               size="lg"
               className="w-full bg-red-600 hover:bg-red-700 text-white"
-              disabled={!formData.selectedChannels[0] || !formData.location || !formData.duration || formData.audienceSegments.length === 0 || !formData.fullName || !formData.email || !formData.phone}
+              disabled={!formData.selectedChannels[0] || !formData.location || !formData.duration || formData.audienceSegments.length === 0 || !formData.fullName || !formData.email || !formData.phone || formData.phone.length !== 10}
             >
               <Brain className="h-4 w-4 mr-2" />
               Generate AI-Powered Plan
