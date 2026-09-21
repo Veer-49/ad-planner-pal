@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TrendingUp } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { UpcomingToolExperience } from "@/components/site/UpcomingToolExperience";
 
 export const Route = createFileRoute("/competition-benchmarking")({
   head: () => ({
     meta: [
       { title: "Competition Benchmarking — SmartAds Tools" },
-      { name: "description", content: "Analyze competitor strategies and benchmark your advertising performance." },
+      { name: "description", content: "Understand your competitive media landscape, market position and growth opportunities." },
       { property: "og:title", content: "Competition Benchmarking — SmartAds Tools" },
-      { property: "og:description", content: "Analyze competitor strategies and benchmark your advertising performance." },
+      { property: "og:description", content: "Understand your competitive media landscape, market position and growth opportunities." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,
@@ -18,16 +19,9 @@ export const Route = createFileRoute("/competition-benchmarking")({
 
 function Page() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1">
-        <ToolPageShell
-          name="Competition Benchmarking"
-          category="Analytics"
-          description={"Analyze competitor strategies and benchmark your advertising performance."}
-          icon={TrendingUp}
-        />
-      </main>
+      <main className="flex-1"><UpcomingToolExperience kind="benchmarking" /></main>
       <Footer />
     </div>
   );
