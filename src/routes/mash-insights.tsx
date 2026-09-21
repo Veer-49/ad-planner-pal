@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BarChart3 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ToolPageShell } from "@/components/site/ToolPageShell";
+import { UpcomingToolExperience } from "@/components/site/UpcomingToolExperience";
 
 export const Route = createFileRoute("/mash-insights")({
   head: () => ({
     meta: [
       { title: "MASH Insights — SmartAds Tools" },
-      { name: "description", content: "Comprehensive media analytics suite with advanced insights and data visualization." },
+      { name: "description", content: "Turn market and audience data into actionable media and campaign insights." },
       { property: "og:title", content: "MASH Insights — SmartAds Tools" },
-      { property: "og:description", content: "Comprehensive media analytics suite with advanced insights and data visualization." },
+      { property: "og:description", content: "Turn market and audience data into actionable media and campaign insights." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Page,
@@ -18,16 +19,9 @@ export const Route = createFileRoute("/mash-insights")({
 
 function Page() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1">
-        <ToolPageShell
-          name="MASH Insights"
-          category="Analytics"
-          description={"Comprehensive media analytics suite with advanced insights and data visualization."}
-          icon={BarChart3}
-        />
-      </main>
+      <main className="flex-1"><UpcomingToolExperience kind="insights" /></main>
       <Footer />
     </div>
   );
