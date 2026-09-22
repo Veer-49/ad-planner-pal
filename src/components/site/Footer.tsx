@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="w-full bg-[#ADD3E3] text-black"
+      className="w-full bg-[#C4E3EB] text-black"
     >
       <div className="mx-auto max-w-[1280px] px-9 py-5">
         <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.95fr_1.1fr]">
