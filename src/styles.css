@@ -62,7 +62,7 @@
   --ring: oklch(0.61 0.235 25);
   --smartads-red: oklch(0.61 0.235 25);
   --smartads-red-dark: oklch(0.55 0.22 25);
-  --smartads-blue: oklch(0.88 0.045 225);
+  --smartads-blue: #ADC9DA;
   --smartads-blue-dark: oklch(0.39 0.035 242);
   --smartads-blue-soft: oklch(0.94 0.025 225);
   --smartads-gold: oklch(0.75 0.14 75);
