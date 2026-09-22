@@ -70,7 +70,7 @@ function Page() {
         <div className="relative bg-slate-900 rounded-lg overflow-hidden aspect-video">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-slate-900">
             {/* Main content area */}
-            <div className="p-4 text-white">
+            <div className="p-4 text-white text-center">
               <div className="flex items-center justify-between mb-4">
                 <div className="bg-red-600 px-3 py-1 rounded text-sm font-bold">LIVE</div>
                 <div className="text-sm">BREAKING NEWS</div>
@@ -391,10 +391,16 @@ function Page() {
                         <Button
                           key={format.id}
                           variant={selectedAdType === format.id ? "default" : "outline"}
-                          className="w-full justify-start h-auto p-3"
-                          onClick={() => setSelectedAdType(format.id)}
+                          className="w-full justify-center h-auto p-3"
+                          onClick={() => {
+                            setSelectedAdType(format.id);
+                            // Scroll to preview on mobile
+                            if (window.innerWidth < 1024) {
+                              document.getElementById('visual-preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
+                          }}
                         >
-                          <div className="text-left">
+                          <div className="text-center">
                             <div className="font-medium">{format.name}</div>
                             <Badge variant="secondary" className="text-xs mt-1">
                               {format.category}
@@ -408,7 +414,7 @@ function Page() {
               </div>
 
               {/* Visual Preview */}
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-2" id="visual-preview">
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">

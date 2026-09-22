@@ -12,7 +12,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Separator } from "@/components/ui/separator";
 
 const matchFormats = [
-  "TV (Star Sports)", "Digital OTT (JioCinema/Hotstar)", "Both TV & Digital", "On-Ground Branding"
+  "TV (Star Sports)", "Digital OTT (JioCinema/Hotstar)", "Both TV & Digital", "On-Ground Branding", "Team Jersey Branding"
 ];
 
 const matchCounts = [
@@ -36,26 +36,26 @@ const allMediaTypes = {
     "Digital: Pre-roll ads", "Digital: Mid-roll ads", "Digital: Interactive cards", "Digital: In-app banners", "Digital: Masthead"
   ],
   onGround: [
-    "Stadium Branding", "Player Jersey Sponsorship", "Boundary Rope Branding", "Dugout Branding", "LED Perimeter Boards", "Pitch Mat Branding"
+    "Stadium Branding", "Boundary Rope Branding", "Dugout Branding", "LED Perimeter Boards", "Pitch Mat Branding"
   ]
 };
 
 const IPL_RATE_DATA = {
   currency: "INR",
-  notes: "Rates based on widely reported 2024 IPL advertising market data (asking rates). Actual realized rates subject to negotiation, package volume, and inventory availability, often resulting in 20-40% discount on spot rates for large deals.",
+  notes: "Rates based on 2025 IPL advertising market data (asking rates). Actual realized rates subject to negotiation, package volume, and inventory availability, often resulting in 20-40% discount on spot rates for large deals.",
   tv_advertising: {
     star_sports_network: {
       spot_rates_per_10_seconds: {
         opening_ceremony: { cost: 2500000, reach_mn: 22.0, trp: 14.0, notes: "Premium opening ceremony rates." },
-        final_match: { cost: 3250000, reach_mn: 235, trp: 16.5, notes: "₹30-35L per 10-sec spot - highest premium." },
-        qualifier_1: { cost: 2250000, reach_mn: 190, trp: 12.5, notes: "₹20-25L playoffs premium rates." },
-        qualifier_2: { cost: 2250000, reach_mn: 185, trp: 11.5, notes: "₹20-25L playoffs premium rates." },
-        eliminator: { cost: 2250000, reach_mn: 180, trp: 10.5, notes: "₹20-25L playoffs premium rates." },
-        weekend_league_matches: { cost: 1900000, reach_mn: 170, trp: 8.8, notes: "₹18-20L weekend prime-time." },
-        weekday_prime_time_matches: { cost: 1700000, reach_mn: 150, trp: 7.5, notes: "₹16-18L weekday prime." },
-        weekday_early_matches_regional: { cost: 1600000, reach_mn: 145, trp: 4.5, notes: "₹15-17L regular matches." },
-        specific_matches_prime: { cost: 1950000, reach_mn: 160, trp: 7.8, notes: "₹17-22L specific match selection." },
-        specific_matches_regular: { cost: 1600000, reach_mn: 145, trp: 6.5, notes: "₹15-17L regular specific matches." }
+        final_match: { cost: 2500000, reach_mn: 235, trp: 16.5, notes: "₹25L per 10-sec spot - final-season rate." },
+        qualifier_1: { cost: 1800000, reach_mn: 190, trp: 12.5, notes: "₹18L SD+HD per spot." },
+        qualifier_2: { cost: 1800000, reach_mn: 185, trp: 11.5, notes: "₹18L SD+HD per spot." },
+        eliminator: { cost: 1800000, reach_mn: 180, trp: 10.5, notes: "₹18L SD+HD per spot." },
+        weekend_league_matches: { cost: 1800000, reach_mn: 170, trp: 8.8, notes: "₹18L SD+HD per spot." },
+        weekday_prime_time_matches: { cost: 1800000, reach_mn: 150, trp: 7.5, notes: "₹18L SD+HD per spot." },
+        weekday_early_matches_regional: { cost: 1500000, reach_mn: 145, trp: 4.5, notes: "₹15L SD per spot." },
+        specific_matches_prime: { cost: 1800000, reach_mn: 160, trp: 7.8, notes: "₹18L SD+HD per spot." },
+        specific_matches_regular: { cost: 1500000, reach_mn: 145, trp: 6.5, notes: "₹15L SD per spot." }
       },
       sponsorship_packages: {
         co_presenting_sponsor: { season_cost: 1800000000, benefits: ["High-frequency spots", "Exclusive segment ownership", "Extensive branding"], notes: "₹160-200 Cr range - mid estimate." },
@@ -69,18 +69,19 @@ const IPL_RATE_DATA = {
   digital_ott_advertising: {
     jiocinema_free_stream: {
       video_ads_hh_web: {
-        pre_roll_10s_ros: { cpm_rs: 300, min_budget: 1000000, completion_rate: 88, reach_potential_mn: 925, notes: "₹250-350 CPM ROS - mid estimate." },
-        mid_roll_10s_ros: { cpm_rs: 270, min_budget: 1000000, completion_rate: 82, reach_potential_mn: 875, notes: "₹220-320 CPM - slightly lower than pre-roll." },
-        pre_roll_10s_targeted: { cpm_rs: 500, min_budget: 1500000, completion_rate: 85, reach_potential_mn: 925, notes: "₹400-600 CPM targeted L1/L2." },
-        mid_roll_10s_targeted: { cpm_rs: 450, min_budget: 2000000, completion_rate: 78, reach_potential_mn: 875, notes: "₹350-550 CPM targeted L1/L2." }
+        pre_roll_10s_ros: { cpm_rs: 315, min_budget: 1000000, completion_rate: 88, reach_potential_mn: 925, notes: "₹315 CPM live pre-roll - 2025 inventory." },
+        mid_roll_10s_ros: { cpm_rs: 315, min_budget: 1000000, completion_rate: 82, reach_potential_mn: 875, notes: "₹315 CPM live mid-roll - 2025 inventory." },
+        pre_roll_10s_targeted: { cpm_rs: 340, min_budget: 1500000, completion_rate: 85, reach_potential_mn: 925, notes: "₹340 CPM mobile video targeted." },
+        mid_roll_10s_targeted: { cpm_rs: 340, min_budget: 2000000, completion_rate: 78, reach_potential_mn: 875, notes: "₹340 CPM mobile video targeted." },
+        vod: { cpm_rs: 190, min_budget: 1000000, completion_rate: 75, reach_potential_mn: 800, notes: "₹190 CPM VOD - 2025 inventory." }
       },
       connected_tv_ads_ctv: {
-        spot_10s_per_spot: { cost: 800000, reach_potential_mn: 1.5, completion_rate: 95, notes: "₹7.5-8.5L CTV premium spot rate." },
-        ctv_mid_roll_10s_cpm: { cpm_rs: 625, min_budget: 5000000, completion_rate: 92, reach_potential_mn: 100, notes: "₹600-650 CPM targeted CTV." }
+        spot_10s_per_spot: { cost: 800000, reach_potential_mn: 1.5, completion_rate: 95, notes: "₹7.5-8.5L CTV 10-sec spot - 2025 rate." },
+        ctv_mid_roll_10s_cpm: { cpm_rs: 650, min_budget: 5000000, completion_rate: 92, reach_potential_mn: 100, notes: "₹650 CPM CTV - 2025 rate." }
       },
       innovative_formats: {
         interactive_cards_per_match: { cost: 1100000, min_budget: 1100000, completion_rate: 0, reach_potential_mn: 150, notes: "₹7-15L per match interactive features." },
-        in_app_banners_cpm: { cpm_rs: 100, min_budget: 500000, completion_rate: 0, reach_potential_mn: 775, notes: "₹75-125 CPM display ads." },
+        in_app_banners_cpm: { cpm_rs: 75, min_budget: 500000, completion_rate: 0, reach_potential_mn: 775, notes: "₹75 CPM display/masthead - 2025 inventory." },
         masthead_non_match_day: { cost: 6250000, min_budget: 6250000, completion_rate: 0, reach_potential_mn: 300, notes: "₹50-75L per non-match day." },
         masthead_match_day: { cost: 11250000, min_budget: 11250000, completion_rate: 0, reach_potential_mn: 500, notes: "₹75L-1.5Cr per match day premium." }
       }
@@ -89,35 +90,35 @@ const IPL_RATE_DATA = {
   stadium_on_ground_branding: {
     perimeter_advertising: {
       led_perimeter_boards_prime_position: {
-        per_match_cost: 1150000,
+        per_match_cost: 1650000,
         season_cost: 500000000,
         visibility_rating: 9.5,
         screen_time_seconds_per_match: 240,
-        notes: "₹40-60 Cr central pool high visibility rotational."
+        notes: "₹8-25 lakh/match IPL LED perimeter - 2025 indicative."
       },
       boundary_rope_branding: {
-        per_match_cost: 700000,
+        per_match_cost: 600000,
         season_cost: 325000000,
         visibility_rating: 8.5,
         screen_time_seconds_per_match: 180,
-        notes: "₹25-40 Cr full season boundary rope."
+        notes: "₹2-10 lakh/match boundary rope - 2025 indicative."
       },
       sight_screen_static: {
-        per_match_cost: 135000,
+        per_match_cost: 650000,
         season_cost: 100000000,
         visibility_rating: 7.0,
-        notes: "₹5-15 Cr static boards, staircases etc."
+        notes: "₹3-10 lakh/match static perimeter - 2025 indicative."
       }
     },
     player_and_equipment_branding: {
       player_dugout_branding: {
-        per_match_cost: 450000,
+        per_match_cost: 700000,
         season_cost: 200000000,
         visibility_rating: 8.0,
-        notes: "₹15-25 Cr dugout sponsorship central pool."
+        notes: "₹2-12 lakh/match dugout branding - 2025 indicative."
       },
       pitch_mat_branding: {
-        per_match_cost: 900000,
+        per_match_cost: 1100000,
         season_cost: 400000000,
         visibility_rating: 7.5,
         notes: "₹30-50 Cr exclusive very high visibility."
@@ -126,23 +127,23 @@ const IPL_RATE_DATA = {
   },
   team_sponsorships: {
     jersey_sponsorship_front_of_shirt: {
-      "Mumbai Indians": { season_cost: 900000000, fan_base_mn: 28, social_reach_mn: 45, popularity_index: 10.0, notes: "₹80-100 Cr highest premium due to legacy and following." },
-      "Chennai Super Kings": { season_cost: 900000000, fan_base_mn: 26, social_reach_mn: 40, popularity_index: 9.8, notes: "₹80-100 Cr Dhoni factor premium." },
-      "Royal Challengers Bangalore": { season_cost: 800000000, fan_base_mn: 24, social_reach_mn: 38, popularity_index: 9.5, notes: "₹70-90 Cr Virat Kohli effect." },
-      "Kolkata Knight Riders": { season_cost: 700000000, fan_base_mn: 20, social_reach_mn: 30, popularity_index: 8.5, notes: "₹60-80 Cr mid-tier estimate." },
-      "Delhi Capitals": { season_cost: 600000000, fan_base_mn: 15, social_reach_mn: 22, popularity_index: 7.5, notes: "₹50-70 Cr range." },
-      "Gujarat Titans": { season_cost: 650000000, fan_base_mn: 12, social_reach_mn: 18, popularity_index: 7.0, notes: "₹55-75 Cr recent success premium." },
-      "Lucknow Super Giants": { season_cost: 575000000, fan_base_mn: 10, social_reach_mn: 16, popularity_index: 6.8, notes: "₹50-65 Cr new team growing value." },
-      "Rajasthan Royals": { season_cost: 475000000, fan_base_mn: 9, social_reach_mn: 14, popularity_index: 6.5, notes: "₹40-55 Cr range." },
-      "Punjab Kings": { season_cost: 500000000, fan_base_mn: 8, social_reach_mn: 13, popularity_index: 6.0, notes: "₹40-60 Cr range." },
-      "Sunrisers Hyderabad": { season_cost: 425000000, fan_base_mn: 7, social_reach_mn: 12, popularity_index: 5.8, notes: "₹35-50 Cr range." }
+      "Mumbai Indians": { season_cost: 25000000, fan_base_mn: 28, social_reach_mn: 45, popularity_index: 10.0, notes: "₹2.5 Cr - starting from 2 Cr base." },
+      "Chennai Super Kings": { season_cost: 24000000, fan_base_mn: 26, social_reach_mn: 40, popularity_index: 9.8, notes: "₹2.4 Cr - starting from 2 Cr base." },
+      "Royal Challengers Bangalore": { season_cost: 23000000, fan_base_mn: 24, social_reach_mn: 38, popularity_index: 9.5, notes: "₹2.3 Cr - starting from 2 Cr base." },
+      "Kolkata Knight Riders": { season_cost: 22000000, fan_base_mn: 20, social_reach_mn: 30, popularity_index: 8.5, notes: "₹2.2 Cr - starting from 2 Cr base." },
+      "Delhi Capitals": { season_cost: 21000000, fan_base_mn: 15, social_reach_mn: 22, popularity_index: 7.5, notes: "₹2.1 Cr - starting from 2 Cr base." },
+      "Gujarat Titans": { season_cost: 20500000, fan_base_mn: 12, social_reach_mn: 18, popularity_index: 7.0, notes: "₹2.05 Cr - starting from 2 Cr base." },
+      "Lucknow Super Giants": { season_cost: 20000000, fan_base_mn: 10, social_reach_mn: 16, popularity_index: 6.8, notes: "₹2.0 Cr - starting from 2 Cr base." },
+      "Rajasthan Royals": { season_cost: 20100000, fan_base_mn: 9, social_reach_mn: 14, popularity_index: 6.5, notes: "₹2.01 Cr - starting from 2 Cr base." },
+      "Punjab Kings": { season_cost: 20200000, fan_base_mn: 8, social_reach_mn: 13, popularity_index: 6.0, notes: "₹2.02 Cr - starting from 2 Cr base." },
+      "Sunrisers Hyderabad": { season_cost: 20300000, fan_base_mn: 7, social_reach_mn: 12, popularity_index: 5.8, notes: "₹2.03 Cr - starting from 2 Cr base." }
     },
     auxiliary_sponsorships: {
       sleeve_sponsorship_multiplier: 0.30,
       helmet_sponsorship_multiplier: 0.20,
       leading_arm_sponsorship_multiplier: 0.15,
-      base_rate_application: "₹20-35 Cr for Tier 1 teams (MI/CSK) sleeve sponsorship.",
-      notes: "Sleeve: 0.25x-0.35x of front shirt. Helmet: 0.15x-0.25x of front shirt."
+      base_rate_application: "₹0.6 Cr/year each sleeve sponsorship - 30% of jersey.",
+      notes: "Sleeve: 0.30x of front shirt. Helmet: 0.20x of front shirt. Back: ~₹0.4-0.5 Cr/year."
     }
   },
   multipliers_and_modifiers: {
@@ -161,9 +162,9 @@ const IPL_RATE_DATA = {
       indore_holkar: 1.0
     },
     match_duration_impact: {
-      entire_season_74_matches: 0.75,
-      playoffs_only_4_matches: 1.35,
-      specific_matches_10_default: 0.975
+      entire_season_74_matches: 0.6,
+      playoffs_only_4_matches: 1.08,
+      specific_matches_10_default: 0.78
     },
     team_performance_multipliers_for_spot_buys: {
       csk_vs_mi: 1.5,
@@ -217,20 +218,20 @@ const IPL_RATE_DATA = {
   campaign_objective_multipliers: {
     "Brand Awareness": { tv: 1.0, digital: 1.0, reach_boost: 1.05 },
     "Product Launch": { tv: 1.15, digital: 1.2, reach_boost: 1.1 },
-    "Lead Generation": { tv: 0.9, digital: 1.3, reach_boost: 0.9 },
+    "Lead Generation": { tv: 1.1, digital: 1.3, reach_boost: 0.9 },
     "Customer Engagement": { tv: 1.1, digital: 1.4, reach_boost: 1.05 }
   },
   team_targeting_multipliers: {
-    "Mumbai Indians": 1.4,
-    "Chennai Super Kings": 1.35,
-    "Royal Challengers Bangalore": 1.3,
-    "Kolkata Knight Riders": 1.2,
-    "Delhi Capitals": 1.1,
-    "Punjab Kings": 1.0,
-    "Rajasthan Royals": 1.0,
-    "Sunrisers Hyderabad": 1.0,
-    "Gujarat Titans": 1.15,
-    "Lucknow Super Giants": 1.05
+    "Mumbai Indians": 1.12,
+    "Chennai Super Kings": 1.08,
+    "Royal Challengers Bangalore": 1.04,
+    "Kolkata Knight Riders": 0.96,
+    "Delhi Capitals": 0.88,
+    "Punjab Kings": 0.8,
+    "Rajasthan Royals": 0.8,
+    "Sunrisers Hyderabad": 0.8,
+    "Gujarat Titans": 0.92,
+    "Lucknow Super Giants": 0.84
   },
   ad_format_costs: {
     "TV: 10-sec Spot": { multiplier: 1.0, base_format: true, notes: "Base rate per match type" },
@@ -260,12 +261,22 @@ const IPL_RATE_DATA = {
 function calculateIPLEstimate(formData: any) {
   const { matchFormat, matchCount, mediaTypes: selectedMediaTypes, targetTeams, objective } = formData;
 
-  if (!matchFormat || !selectedMediaTypes || selectedMediaTypes.length === 0) {
+  if (!matchFormat) {
     return {
       estimatedBudget: 0,
       budgetRange: "₹0",
       breakdown: [],
-      warning: "Please select match format and media types"
+      warning: "Please select match format"
+    };
+  }
+
+  // Media types not required for Team Jersey Branding
+  if (matchFormat !== "Team Jersey Branding" && (!selectedMediaTypes || selectedMediaTypes.length === 0)) {
+    return {
+      estimatedBudget: 0,
+      budgetRange: "₹0",
+      breakdown: [],
+      warning: "Please select media types"
     };
   }
 
@@ -318,10 +329,10 @@ function calculateIPLEstimate(formData: any) {
 
         if (formatData.base_format) {
           tvCost = baseRate * formatData.multiplier * numMatches;
-          tvReach = baseReach * formatData.multiplier * 0.8;
+          tvReach = 235000000; // 235 Million - OTT/CTV industry estimate
         } else {
           tvCost = (formatData as any).fixed_cost || 0;
-          tvReach = baseReach * 0.5;
+          tvReach = 235000000; // 235 Million - OTT/CTV industry estimate
         }
 
         tvCost *= objectiveMultiplier.tv * teamMultiplier * cityMultiplier * durationMultiplier;
@@ -353,10 +364,10 @@ function calculateIPLEstimate(formData: any) {
         if (formatData.base_format && (formatData as any).cpm_base) {
           const impressions = numMatches * 1000000;
           digitalCost = (impressions / 1000) * (formatData as any).cpm_base * formatData.multiplier;
-          digitalReach = impressions * 0.6;
+          digitalReach = 652000000; // 652 Million - industry estimate
         } else {
           digitalCost = ((formatData as any).fixed_cost || 0) * numMatches;
-          digitalReach = 2000000 * numMatches;
+          digitalReach = 652000000; // 652 Million - industry estimate
         }
 
         // Enforce minimum spend
@@ -394,15 +405,11 @@ function calculateIPLEstimate(formData: any) {
         onGroundCost = stadiumRates.player_and_equipment_branding.player_dugout_branding.season_cost;
       } else if (onGroundOption === "Pitch Mat Branding") {
         onGroundCost = stadiumRates.player_and_equipment_branding.pitch_mat_branding.season_cost;
-      } else if (onGroundOption === "Player Jersey Sponsorship") {
-        // Use average jersey cost if no specific team selected
-        const jerseyCosts = Object.values(IPL_RATE_DATA.team_sponsorships?.jersey_sponsorship_front_of_shirt || {});
-        onGroundCost = jerseyCosts.reduce((sum: number, cost: any) => sum + cost.season_cost, 0) / jerseyCosts.length;
       } else {
         onGroundCost = 50000000; // Default
       }
 
-      const onGroundReach = 50000 * numMatches;
+      const onGroundReach = 42500000; // 42.5 Million - average of 25-60 Million range
       onGroundCost *= cityMultiplier;
 
       totalCost += onGroundCost;
@@ -415,6 +422,48 @@ function calculateIPLEstimate(formData: any) {
         cost: onGroundCost,
         reach: onGroundReach
       });
+    });
+  }
+
+  // Handle Team Jersey Branding
+  if (matchFormat === "Team Jersey Branding") {
+    // Use selected team's jersey cost if available, otherwise use average
+    let jerseyCost = 0;
+    let jerseyReach = 0;
+    
+    if (targetTeams.length > 0) {
+      // Calculate cost for selected teams
+      const jerseyData = IPL_RATE_DATA.team_sponsorships?.jersey_sponsorship_front_of_shirt || {};
+      targetTeams.forEach((team: string) => {
+        const teamData = jerseyData[team as keyof typeof jerseyData];
+        if (teamData) {
+          jerseyCost += teamData.season_cost;
+          jerseyReach += 130000000; // 130 Million - average of 80-180 Million range
+        }
+      });
+    } else {
+      // Use average jersey cost if no specific team selected
+      const jerseyData = IPL_RATE_DATA.team_sponsorships?.jersey_sponsorship_front_of_shirt || {};
+      const jerseyCosts = Object.values(jerseyData);
+      jerseyCost = jerseyCosts.length > 0 
+        ? jerseyCosts.reduce((sum: number, cost: any) => sum + cost.season_cost, 0) / jerseyCosts.length 
+        : 500000000;
+      
+      jerseyReach = 130000000; // 130 Million - average of 80-180 Million range
+    }
+    
+    // Apply objective multiplier for jersey branding
+    jerseyCost *= objectiveMultiplier.tv;
+    
+    totalCost += jerseyCost;
+    totalReach += jerseyReach;
+
+    breakdown.push({
+      mediaType: "Team Jersey Branding",
+      format: targetTeams.length > 0 ? `Jersey Sponsorship (${targetTeams.join(", ")})` : "Jersey Sponsorship",
+      duration: "Full Season",
+      cost: jerseyCost,
+      reach: jerseyReach
     });
   }
 
@@ -496,6 +545,12 @@ export function IPLPlanner() {
         newFormData.targetTeams = [];
         newFormData.mediaTypes = prev.mediaTypes.filter(m => allMediaTypes.onGround.includes(m));
       }
+      // Handle Team Jersey Branding
+      else if (value === "Team Jersey Branding") {
+        newFormData.matchCount = "Entire Season";
+        // Don't clear targetTeams - allow team selection for jersey branding
+        newFormData.mediaTypes = []; // Clear media types as they're not applicable
+      }
       // Handle TV only
       else if (value === "TV (Star Sports)") {
         newFormData.mediaTypes = prev.mediaTypes.filter(m => allMediaTypes.tv.includes(m));
@@ -525,12 +580,14 @@ export function IPLPlanner() {
         return [...allMediaTypes.tv, ...allMediaTypes.digital];
       case "On-Ground Branding":
         return allMediaTypes.onGround;
+      case "Team Jersey Branding":
+        return []; // Media types not applicable for jersey branding
       default:
         return [];
     }
   };
 
-  const isMatchCountDisabled = formData.matchFormat === "On-Ground Branding";
+  const isMatchCountDisabled = formData.matchFormat === "On-Ground Branding" || formData.matchFormat === "Team Jersey Branding";
   const isTeamTargetingDisabled = formData.matchFormat === "On-Ground Branding";
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -539,6 +596,12 @@ export function IPLPlanner() {
     // Validate phone number
     if (!formData.mobile || formData.mobile.length !== 10) {
       alert("Please enter a valid 10-digit phone number");
+      return;
+    }
+    
+    // Validate media types for non-jersey branding formats
+    if (formData.matchFormat !== "Team Jersey Branding" && formData.mediaTypes.length === 0) {
+      alert("Please select at least one media type");
       return;
     }
     
@@ -654,7 +717,8 @@ export function IPLPlanner() {
           </p>
         </div>
 
-        <Card className="bg-white">
+        <div className="px-6 md:px-12 lg:px-16">
+          <Card className="bg-white max-w-6xl mx-auto">
           <CardHeader>
             <CardTitle>Campaign Configuration</CardTitle>
             <CardDescription>Contact Details</CardDescription>
@@ -756,7 +820,7 @@ export function IPLPlanner() {
                       </SelectContent>
                     </Select>
                     {isMatchCountDisabled && (
-                      <p className="text-xs text-muted-foreground mt-1">On-ground branding requires the entire season</p>
+                      <p className="text-xs text-muted-foreground mt-1">{formData.matchFormat === "Team Jersey Branding" ? "Jersey branding requires the entire season" : "On-ground branding requires the entire season"}</p>
                     )}
                   </div>
                 </div>
@@ -815,7 +879,11 @@ export function IPLPlanner() {
                     ))}
                   </div>
                   {formData.matchFormat && getAvailableMediaOptions().length === 0 && (
-                    <p className="text-xs text-muted-foreground mt-1">Select a match format first to see available media types</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {formData.matchFormat === "Team Jersey Branding" 
+                        ? "Media types not applicable for jersey branding" 
+                        : "Select a match format first to see available media types"}
+                    </p>
                   )}
                 </div>
 
@@ -880,6 +948,7 @@ export function IPLPlanner() {
             )}
           </CardContent>
         </Card>
+        </div>
       </section>
 
       {/* IPL Advertising Guide */}
