@@ -124,7 +124,7 @@ export function Footer() {
             </div>
 
             <a
-              href="https://www.google.com/maps"
+              href="https://www.google.com/maps?cid=5769108715706480825&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF&hl=en-GB&source=embed"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-[#ff1e2d] hover:underline"
