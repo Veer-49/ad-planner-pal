@@ -117,7 +117,7 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-card px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-border bg-card px-4 py-3 space-y-1 max-h-[70vh] overflow-y-auto">
           {PRIMARY_NAV.map((item) => (
             <a key={item.label} href={item.href} className="block rounded-sm p-2 text-sm hover:bg-muted">
               {item.label}
