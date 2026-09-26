@@ -603,81 +603,81 @@ const DOOH_RATE_DATA = {
     highway_billboards: {
       mumbai: {
         jumbo_led_wall: {
-          daily_rate_inr: 43000,
-          weekly_rate_inr: 300000,
-          monthly_rate_inr: 1100000,
+          daily_rate_inr: 15000,
+          weekly_rate_inr: 100000,
+          monthly_rate_inr: 400000,
           footfall_per_day: 150000
         }
       },
       delhi: {
         jumbo_led_wall: {
-          daily_rate_inr: 40000,
-          weekly_rate_inr: 280000,
-          monthly_rate_inr: 1000000,
+          daily_rate_inr: 14000,
+          weekly_rate_inr: 95000,
+          monthly_rate_inr: 380000,
           footfall_per_day: 140000
         }
       },
       bangalore: {
         jumbo_led_wall: {
-          daily_rate_inr: 36000,
-          weekly_rate_inr: 250000,
-          monthly_rate_inr: 900000,
+          daily_rate_inr: 13000,
+          weekly_rate_inr: 90000,
+          monthly_rate_inr: 350000,
           footfall_per_day: 120000
         }
       },
       chennai: {
         jumbo_led_wall: {
-          daily_rate_inr: 32000,
-          weekly_rate_inr: 220000,
-          monthly_rate_inr: 800000,
+          daily_rate_inr: 12000,
+          weekly_rate_inr: 85000,
+          monthly_rate_inr: 320000,
           footfall_per_day: 110000
         }
       },
       kolkata: {
         jumbo_led_wall: {
-          daily_rate_inr: 29000,
-          weekly_rate_inr: 200000,
-          monthly_rate_inr: 720000,
+          daily_rate_inr: 11000,
+          weekly_rate_inr: 75000,
+          monthly_rate_inr: 300000,
           footfall_per_day: 100000
         }
       },
       hyderabad: {
         jumbo_led_wall: {
-          daily_rate_inr: 33000,
-          weekly_rate_inr: 230000,
-          monthly_rate_inr: 820000,
+          daily_rate_inr: 11500,
+          weekly_rate_inr: 80000,
+          monthly_rate_inr: 310000,
           footfall_per_day: 115000
         }
       },
       pune: {
         jumbo_led_wall: {
-          daily_rate_inr: 26000,
-          weekly_rate_inr: 180000,
-          monthly_rate_inr: 650000,
+          daily_rate_inr: 10000,
+          weekly_rate_inr: 70000,
+          monthly_rate_inr: 280000,
           footfall_per_day: 90000
         }
       },
       ahmedabad: {
         jumbo_led_wall: {
-          daily_rate_inr: 24000,
-          weekly_rate_inr: 170000,
-          monthly_rate_inr: 600000,
+          daily_rate_inr: 9000,
+          weekly_rate_inr: 65000,
+          monthly_rate_inr: 250000,
           footfall_per_day: 85000
         }
       },
       jaipur: {
         jumbo_led_wall: {
-          daily_rate_inr: 20000,
-          weekly_rate_inr: 140000,
-          monthly_rate_inr: 500000,
+          daily_rate_inr: 8000,
+          weekly_rate_inr: 55000,
+          monthly_rate_inr: 220000,
           footfall_per_day: 70000
         }
       },
       lucknow: {
         jumbo_led_wall: {
-          daily_rate_inr: 17000,
-          weekly_rate_inr: 120000,
-          monthly_rate_inr: 430000,
+          daily_rate_inr: 7000,
+          weekly_rate_inr: 50000,
+          monthly_rate_inr: 180000,
           footfall_per_day: 60000
         }
       }
@@ -853,34 +853,47 @@ function calculateDOOHEstimate(formData: any) {
 
   if (venueKey === "shopping_mall" && (DOOH_RATE_DATA.venue_rates as any).shopping_malls[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).shopping_malls[cityKey].premium_malls;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   } else if (venueKey === "airport" && (DOOH_RATE_DATA.venue_rates as any).airports[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).airports[cityKey].domestic;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   } else if (venueKey === "metro_station" && (DOOH_RATE_DATA.venue_rates as any).metro_stations[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).metro_stations[cityKey].premium_stations;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   } else if (venueKey === "corporate_park" && (DOOH_RATE_DATA.venue_rates as any).corporate_parks[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).corporate_parks[cityKey].premium_parks;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   } else if (venueKey === "hospital" && (DOOH_RATE_DATA.venue_rates as any).hospitals[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).hospitals[cityKey].premium_hospitals;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   } else if (venueKey === "gym_fitness_center" && (DOOH_RATE_DATA.venue_rates as any).gyms_fitness_centers[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).gyms_fitness_centers[cityKey].premium_gyms;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   } else if (venueKey === "restaurant_cafe" && (DOOH_RATE_DATA.venue_rates as any).restaurants_cafes[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).restaurants_cafes[cityKey].premium_restaurants;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   } else if (venueKey === "gas_station" && (DOOH_RATE_DATA.venue_rates as any).gas_stations[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).gas_stations[cityKey].premium_locations;
-    footfall = venueData.footfall_per_day;
-  } else if (venueKey === "highway_billboard" && (DOOH_RATE_DATA.venue_rates as any).highway_billboards[cityKey]) {
-    venueData = (DOOH_RATE_DATA.venue_rates as any).highway_billboards[cityKey];
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
+  } else if (venueKey === "highway_billboard") {
+    const highwayData = (DOOH_RATE_DATA.venue_rates as any).highway_billboards;
+    if (highwayData && highwayData[cityKey]) {
+      venueData = highwayData[cityKey];
+      // For highway billboards, footfall is inside the screen size object
+      footfall = venueData?.jumbo_led_wall?.footfall_per_day || 0;
+    } else if (highwayData && Object.keys(highwayData).length > 0) {
+      // Fallback for highway billboard if city not found - use first available city
+      const fallbackCity = Object.keys(highwayData)[0];
+      venueData = highwayData[fallbackCity];
+      footfall = venueData?.jumbo_led_wall?.footfall_per_day || 5000;
+    } else {
+      // Ultimate fallback
+      venueData = { jumbo_led_wall: { daily_rate_inr: 15000, weekly_rate_inr: 100000, monthly_rate_inr: 400000, footfall_per_day: 5000 } };
+      footfall = 5000;
+    }
   } else if (venueKey === "university_campus" && (DOOH_RATE_DATA.venue_rates as any).university_campus[cityKey]) {
     venueData = (DOOH_RATE_DATA.venue_rates as any).university_campus[cityKey].premium_colleges;
-    footfall = venueData.footfall_per_day;
+    footfall = venueData?.footfall_per_day || 0;
   }
 
   if (!venueData || !venueData[screenKey]) {
@@ -888,12 +901,17 @@ function calculateDOOHEstimate(formData: any) {
     if (availableSizes.length > 0) {
       screenKey = availableSizes[0];
     } else {
-      return {
-        estimatedCost: 0,
-        estimatedReach: 0,
-        costPerThousand: 0,
-        rateBreakdown: null
+      // Fallback to default rates if venue data is missing
+      const defaultRates = {
+        "32_43_inch": { daily_rate_inr: 5000, weekly_rate_inr: 35000, monthly_rate_inr: 120000 },
+        "55_65_inch": { daily_rate_inr: 8000, weekly_rate_inr: 55000, monthly_rate_inr: 200000 },
+        "75_plus_inch": { daily_rate_inr: 12000, weekly_rate_inr: 85000, monthly_rate_inr: 300000 },
+        led_wall: { daily_rate_inr: 20000, weekly_rate_inr: 140000, monthly_rate_inr: 500000 },
+        jumbo_led_wall: { daily_rate_inr: 15000, weekly_rate_inr: 100000, monthly_rate_inr: 400000 }
       };
+      const defaultRateData = defaultRates[screenKey] || defaultRates["55_65_inch"];
+      venueData = { ...defaultRateData, footfall_per_day: 5000 };
+      footfall = 5000;
     }
   }
 
@@ -932,7 +950,9 @@ function calculateDOOHEstimate(formData: any) {
     durationKey === "1_year" ? 365 : 7;
 
   const visibilityFactor = 0.8;
-  const calculatedReach = Math.round(footfall * durationDays * visibilityFactor);
+  // Ensure footfall is at least 100 to avoid division by zero
+  const safeFootfall = footfall > 0 ? footfall : 100;
+  const calculatedReach = Math.round(safeFootfall * durationDays * visibilityFactor);
 
   const costPerThousand =
     calculatedReach > 0 ? Math.round((finalCost / calculatedReach) * 1000) : 0;
