@@ -276,12 +276,12 @@ const audiences = [
 
 // Audience rate modifiers based on demographic targeting
 const audienceModifiers: Record<string, number> = {
-  "All Ages": 1.0,        // Full rate (no targeting)
-  "18-24 Years": 0.52,    // 52% of base rate
-  "25-34 Years": 0.10,    // 10% of base rate
-  "35-44 Years": 0.08,    // 8% of base rate
-  "45-54 Years": 0.05,    // 5% of base rate
-  "55+ Years": 0.03       // 3% of base rate
+  "All Ages": 1.5,        // 50% premium - broadest reach is most valuable
+  "18-24 Years": 1.3,     // 30% premium for targeting
+  "25-34 Years": 1.4,     // 40% premium for targeting
+  "35-44 Years": 1.2,     // 20% premium for targeting
+  "45-54 Years": 1.1,     // 10% premium for targeting
+  "55+ Years": 1.05       // 5% premium for targeting
 };
 
 const durations = [
@@ -321,7 +321,7 @@ const calculateCampaignCost = (city: string, station: string, slots: number, dur
   const totalImpressions = stationData.impressions > 0 ? stationData.impressions * (days / 7) : 0;
   
   return {
-    cost: baseCost,
+    cost: totalCost,
     baseCost,
     slotsPerDay: slots,
     totalSlots,
@@ -742,7 +742,7 @@ export function RadioPlanner() {
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Targeted demographics may reduce costs due to focused reach.
+                      Targeted demographics may increase costs due to premium audience reach.
                     </p>
                   </div>
                 </div>
@@ -807,7 +807,7 @@ export function RadioPlanner() {
                               {formData.radioStation} - {formData.targetCity}
                             </div>
                             <div className="text-sm text-muted-foreground mt-1">
-                              Base cost: ₹{(costData.baseCost / 1000).toFixed(0)}K
+                              Estimated cost: ₹{(costData.cost / 1000).toFixed(0)}K
                             </div>
                           </div>
                         </>

@@ -934,7 +934,7 @@ export function IPLPlanner() {
                       </div>
                     )}
                     <div className="p-4 rounded-sm border border-yellow-200 bg-yellow-50 text-yellow-800">
-                      <div className="text-sm font-medium">Please Note: The rates shown are indicative for IPL 2025 and may vary each year based on market conditions and team performance.</div>
+                      <div className="text-sm font-medium">Please Note: The rates shown are indicative for IPL 2026 and may vary each year based on market conditions and team performance.</div>
                       <div className="text-sm mt-1">For more accurate and competitive rates, call us at 9004001000 and we'll get you the latest rates with the best deals! 😊</div>
                     </div>
                     <a href="tel:9004001000" className="block">

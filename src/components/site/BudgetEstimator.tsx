@@ -996,11 +996,13 @@ export function BudgetEstimator() {
     mediaTypes: [] as MediaType[],
     budget: 5000000,
     duration: 4,
+    weeklyDuration: 4,      // For Digital, TV, Print
+    monthlyDuration: 1,    // For Radio, OOH, Cinema, Airport
     locations: [] as string[],
     brandStage: "Established" as BrandStage,
     objective: "Brand Awareness" as CampaignObjective,
     targetReach: 5000000,
-    
+
     // Demographics
     ageGroup: "all" as string
   });
@@ -1020,9 +1022,14 @@ export function BudgetEstimator() {
     return formData.mediaTypes.map(mediaType => {
       const mediaData = MEDIA_BUDGET_DATA[mediaType as keyof typeof MEDIA_BUDGET_DATA];
       if (mediaData?.getBudgetRange) {
+        // Use appropriate duration based on media type
+        const duration = ['radio', 'ooh', 'cinema', 'airport'].includes(mediaType)
+          ? formData.monthlyDuration
+          : formData.weeklyDuration;
+
         // Pass ageGroup for all media types
         return mediaData.getBudgetRange(
-          formData.duration,
+          duration,
           locationKeys,
           formData.brandStage,
           formData.objective,
@@ -1031,7 +1038,7 @@ export function BudgetEstimator() {
       }
       return null;
     });
-  }, [formData.mediaTypes, formData.locations, formData.duration, formData.brandStage, formData.objective, formData.ageGroup]);
+  }, [formData.mediaTypes, formData.locations, formData.weeklyDuration, formData.monthlyDuration, formData.brandStage, formData.objective, formData.ageGroup]);
 
   // Calculate budget allocation based on media weights
   const budgetAllocation = useMemo(() => {
@@ -1134,23 +1141,14 @@ export function BudgetEstimator() {
         coverage: mediaData?.coverage
       };
     });
-  }, [formData.budget, formData.mediaTypes, formData.locations, formData.ageGroup, formData.brandStage, formData.objective, formData.duration, budgetRanges]);
+  }, [formData.budget, formData.mediaTypes, formData.locations, formData.ageGroup, formData.brandStage, formData.objective, formData.weeklyDuration, formData.monthlyDuration, budgetRanges]);
 
   const handleMediaTypeChange = (media: MediaType, checked: boolean) => {
     setFormData(prev => {
-      const newMediaTypes = checked 
+      const newMediaTypes = checked
         ? [...prev.mediaTypes, media]
         : prev.mediaTypes.filter(type => type !== media);
-      
-      // Auto-set duration to 1 month when airport, OOH, or cinema is selected
-      if ((media === 'airport' || media === 'ooh' || media === 'cinema') && checked) {
-        return {
-          ...prev,
-          mediaTypes: newMediaTypes,
-          duration: 1
-        };
-      }
-      
+
       return {
         ...prev,
         mediaTypes: newMediaTypes
@@ -1452,25 +1450,55 @@ export function BudgetEstimator() {
                   </div>
                 </div>
 
-                {/* Duration Slider */}
+                {/* Duration Sliders */}
                 <div>
-                  <div className="flex justify-between mb-2">
-                    <Label>
-                      Duration: {formData.duration} {formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? 'month' + (formData.duration > 1 ? 's' : '') : 'week' + (formData.duration > 1 ? 's' : '')}
-                    </Label>
-                  </div>
-                  <Slider
-                    min={1}
-                    max={formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? 36 : 12}
-                    step={1}
-                    value={[formData.duration]}
-                    onValueChange={([value]) => setFormData({ ...formData, duration: value })}
-                    className="w-full"
-                  />
-                  <div className="flex justify-between text-sm text-muted-foreground mt-2">
-                    <span>{formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? '1 month' : '1 week'}</span>
-                    <span>{formData.mediaTypes.includes('radio') || formData.mediaTypes.includes('airport') || formData.mediaTypes.includes('ooh') || formData.mediaTypes.includes('cinema') ? '36 months' : '12 weeks'}</span>
-                  </div>
+                  {/* Weekly Duration Slider for Digital, TV, Print */}
+                  {formData.mediaTypes.some(m => ['digital', 'tv', 'print'].includes(m)) && (
+                    <div className="mb-4">
+                      <div className="flex justify-between mb-2">
+                        <Label>
+                          Weekly Duration: {formData.weeklyDuration} week{formData.weeklyDuration > 1 ? 's' : ''}
+                          <span className="text-xs text-muted-foreground ml-2">(Digital, TV, Print)</span>
+                        </Label>
+                      </div>
+                      <Slider
+                        min={1}
+                        max={12}
+                        step={1}
+                        value={[formData.weeklyDuration]}
+                        onValueChange={([value]) => setFormData({ ...formData, weeklyDuration: value })}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-sm text-muted-foreground mt-2">
+                        <span>1 week</span>
+                        <span>12 weeks</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Monthly Duration Slider for Radio, OOH, Cinema, Airport */}
+                  {formData.mediaTypes.some(m => ['radio', 'ooh', 'cinema', 'airport'].includes(m)) && (
+                    <div>
+                      <div className="flex justify-between mb-2">
+                        <Label>
+                          Monthly Duration: {formData.monthlyDuration} month{formData.monthlyDuration > 1 ? 's' : ''}
+                          <span className="text-xs text-muted-foreground ml-2">(Radio, OOH, Cinema, Airport)</span>
+                        </Label>
+                      </div>
+                      <Slider
+                        min={1}
+                        max={36}
+                        step={1}
+                        value={[formData.monthlyDuration]}
+                        onValueChange={([value]) => setFormData({ ...formData, monthlyDuration: value })}
+                        className="w-full"
+                      />
+                      <div className="flex justify-between text-sm text-muted-foreground mt-2">
+                        <span>1 month</span>
+                        <span>36 months</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Locations */}
@@ -1623,6 +1651,16 @@ export function BudgetEstimator() {
                         <div className="mb-4">
                           <p className="text-sm font-medium text-foreground">Campaign Focus</p>
                           <p className="text-sm text-muted-foreground">{item.campaignFocus}</p>
+                        </div>
+
+                        {/* Duration */}
+                        <div className="mb-4">
+                          <p className="text-sm font-medium text-foreground">Duration</p>
+                          <p className="text-sm text-muted-foreground">
+                            {['radio', 'ooh', 'cinema', 'airport'].includes(item.media)
+                              ? `${formData.monthlyDuration} month${formData.monthlyDuration > 1 ? 's' : ''}`
+                              : `${formData.weeklyDuration} week${formData.weeklyDuration > 1 ? 's' : ''}`}
+                          </p>
                         </div>
                       </div>
                       
