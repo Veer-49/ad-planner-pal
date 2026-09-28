@@ -18,7 +18,6 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.45,
             "Lineage": 0.05,
             "Insert": 1.2,
-            "Jacket Ad": 3.25,
             "Advertorial": 2.0,
             "Obituary": 0.5
           },
@@ -71,7 +70,6 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.4,
             "Lineage": 0.08,
             "Insert": 1.15,
-            "Jacket Ad": 2.8,
             "Advertorial": 1.75,
             "Obituary": 0.55
           },
@@ -124,7 +122,6 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.06,
             "Insert": 1.2,
-            "Jacket Ad": 3.0,
             "Advertorial": 1.8,
             "Obituary": 0.5
           },
@@ -177,7 +174,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.45,
             "Lineage": 0.07,
             "Insert": 1.15,
-            "Jacket Ad": 2.75,
+
             "Advertorial": 1.7,
             "Obituary": 0.55
           },
@@ -230,7 +227,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.5,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -283,7 +280,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.4,
             "Lineage": 0.08,
             "Insert": 1.1,
-            "Jacket Ad": 2.5,
+
             "Advertorial": 1.6,
             "Obituary": 0.55
           },
@@ -336,7 +333,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.06,
             "Insert": 1.15,
-            "Jacket Ad": 2.75,
+
             "Advertorial": 1.7,
             "Obituary": 0.5
           },
@@ -389,7 +386,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.4,
             "Lineage": 0.07,
             "Insert": 1.15,
-            "Jacket Ad": 2.75,
+
             "Advertorial": 1.7,
             "Obituary": 0.55
           },
@@ -442,7 +439,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.6,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -495,7 +492,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.45,
             "Lineage": 0.06,
             "Insert": 1.15,
-            "Jacket Ad": 3.0,
+
             "Advertorial": 1.75,
             "Obituary": 0.55
           },
@@ -548,7 +545,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.5,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -601,7 +598,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.4,
             "Lineage": 0.08,
             "Insert": 1.15,
-            "Jacket Ad": 2.75,
+
             "Advertorial": 1.7,
             "Obituary": 0.55
           },
@@ -654,7 +651,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.06,
             "Insert": 1.15,
-            "Jacket Ad": 2.75,
+
             "Advertorial": 1.7,
             "Obituary": 0.5
           },
@@ -707,7 +704,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.4,
             "Lineage": 0.08,
             "Insert": 1.15,
-            "Jacket Ad": 2.6,
+
             "Advertorial": 1.6,
             "Obituary": 0.55
           },
@@ -760,7 +757,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.06,
             "Insert": 1.1,
-            "Jacket Ad": 2.6,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -813,7 +810,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.4,
             "Lineage": 0.08,
             "Insert": 1.15,
-            "Jacket Ad": 2.75,
+
             "Advertorial": 1.6,
             "Obituary": 0.55
           },
@@ -866,7 +863,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.06,
             "Insert": 1.1,
-            "Jacket Ad": 2.5,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -919,7 +916,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.4,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.6,
+
             "Advertorial": 1.6,
             "Obituary": 0.55
           },
@@ -972,7 +969,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.45,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.6,
+
             "Advertorial": 1.6,
             "Obituary": 0.55
           },
@@ -1025,7 +1022,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.06,
             "Insert": 1.1,
-            "Jacket Ad": 2.5,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -1078,7 +1075,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.45,
             "Lineage": 0.07,
             "Insert": 1.15,
-            "Jacket Ad": 2.75,
+
             "Advertorial": 1.7,
             "Obituary": 0.55
           },
@@ -1131,7 +1128,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.5,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -1184,7 +1181,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.45,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.6,
+
             "Advertorial": 1.6,
             "Obituary": 0.55
           },
@@ -1237,7 +1234,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.5,
             "Lineage": 0.06,
             "Insert": 1.1,
-            "Jacket Ad": 2.5,
+
             "Advertorial": 1.6,
             "Obituary": 0.5
           },
@@ -1290,7 +1287,7 @@ export const NEWSPAPER_RATE_DATA = {
             "Classified Display": 0.45,
             "Lineage": 0.07,
             "Insert": 1.1,
-            "Jacket Ad": 2.6,
+
             "Advertorial": 1.6,
             "Obituary": 0.55
           },
@@ -1348,7 +1345,6 @@ export const NEWSPAPER_RATE_DATA = {
         "Classified Display": 0.3,
         "Lineage": 0.07,
         "Insert": 1.0,
-        "Jacket Ad": 2.5,
         "Advertorial": 1.5,
         "Obituary": 0.3
       },
@@ -1392,6 +1388,121 @@ export const NEWSPAPER_RATE_DATA = {
         "6-10": 0.88,
         "11-20": 0.85,
         "21+": 0.8
+      },
+      "jacket_advertising": {
+        "city_base_rates": {
+        "Mumbai": 1200000,
+        "Delhi": 1200000,
+        "Bangalore": 800000,
+        "Chennai": 800000,
+        "Kolkata": 700000,
+        "Hyderabad": 700000,
+        "Pune": 500000,
+        "Ahmedabad": 500000,
+        "Jaipur": 400000,
+        "Lucknow": 400000,
+        "Chandigarh": 400000,
+        "Bhopal": 350000
+      },
+      "addon_multipliers": {
+        "None": 1.0,
+        "Premium Positioning": 1.2,
+        "Color Enhancement": 1.1,
+        "Box Border": 1.05,
+        "Logo Inclusion": 1.05,
+        "Multiple Editions": 0.9
+      },
+      "color_preference_multipliers": {
+        "Full Color": 1.0,
+        "Black & White": 0.7,
+        "Spot Color": 0.85
+      },
+      "newspaper_type_multipliers": {
+        "National Daily": 1.15,
+        "Regional Daily": 0.9,
+        "Business Daily": 1.1,
+        "Local Daily": 0.7,
+        "Sunday Supplement": 1.2,
+        "Magazine Supplement": 1.1
+      },
+      "publisher_multipliers": {
+        "Times of India": 1.4,
+        "Hindustan Times": 1.35,
+        "The Hindu": 1.3,
+        "Indian Express": 1.2,
+        "The New Indian Express": 1.15,
+        "Deccan Chronicle": 1.05,
+        "Deccan Herald": 1.05,
+        "The Telegraph": 1.15,
+        "The Statesman": 0.9,
+        "The Pioneer": 0.85,
+        "The Tribune": 1.0,
+        "Business Standard": 1.1,
+        "Economic Times": 1.3,
+        "Business Line": 1.05,
+        "Mid Day": 1.0,
+        "Mumbai Mirror": 1.0,
+        "Bangalore Mirror": 0.9,
+        "Pune Mirror": 0.85,
+        "Ahmedabad Mirror": 0.85,
+        "The Free Press Journal": 0.8,
+        "Hans India": 0.8,
+        "Dainik Jagran": 1.25,
+        "Dainik Bhaskar": 1.25,
+        "Amar Ujala": 1.15,
+        "Hindustan": 1.15,
+        "Navbharat Times": 1.1,
+        "Jansatta": 0.9,
+        "Punjab Kesari": 1.05,
+        "Rashtriya Sahara": 0.85,
+        "Dainik Navajyoti": 0.8,
+        "Dainik Tribune": 0.85,
+        "Nav Bharat": 0.9,
+        "Nai Dunia": 1.0,
+        "Rajasthan Patrika": 1.2,
+        "Patrika": 1.15,
+        "Maharashtra Times": 1.1,
+        "Loksatta": 1.05,
+        "Lokmat": 1.2,
+        "Sakal": 1.1,
+        "Pudhari": 0.95,
+        "Gujarat Samachar": 1.2,
+        "Sandesh": 1.1,
+        "Divya Bhaskar": 1.15,
+        "Gujarat Mitra": 0.8,
+        "Phulchhab": 0.75,
+        "Jai Hind": 0.75,
+        "Anandabazar Patrika": 1.3,
+        "Bartaman": 1.05,
+        "Sangbad Pratidin": 1.1,
+        "Ei Samay": 1.05,
+        "Aajkaal": 0.85,
+        "Ganashakti": 0.75,
+        "Prabhat Khabar": 1.0,
+        "Aabshar": 0.7,
+        "Azad Hind": 0.7,
+        "Eenadu": 1.25,
+        "Sakshi": 1.15,
+        "Andhra Jyothy": 1.05,
+        "Namaste Telangana": 1.0,
+        "Vaarttha": 0.75,
+        "Siasat Daily": 0.9,
+        "Munsif Daily": 0.75,
+        "Dina Thanthi": 1.2,
+        "Dinamalar": 1.15,
+        "Dinakaran": 1.1,
+        "Dina Mani": 0.95,
+        "Tamil Murasu": 0.9,
+        "Malai Malar": 0.9,
+        "Prajavani": 1.1,
+        "Vijaya Karnataka": 1.15,
+        "Kannada Prabha": 1.0,
+        "Udayavani": 1.0,
+        "Malayala Manorama": 1.25,
+        "Punjabi Tribune": 0.85,
+        "Ajit": 1.0,
+        "Jag Bani": 0.95
+      }
       }
     }
   },
@@ -1519,15 +1630,18 @@ export const NEWSPAPER_RATE_DATA = {
     "Government Tender"
   ],
   "supported_addons": [
+    "None",
     "Premium Positioning",
     "Color Enhancement",
-    "Box Border"
+    "Box Border",
+    "Logo Inclusion",
+    "Multiple Editions"
   ]
 };
 
 export const SUPPORTED_CITIES = ["Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Pune", "Ahmedabad", "Jaipur", "Lucknow", "Chandigarh", "Bhopal"];
-export const SUPPORTED_AD_TYPES = NEWSPAPER_RATE_DATA.supported_ad_types;
-export const SUPPORTED_AD_FORMATS = NEWSPAPER_RATE_DATA.supported_ad_formats;
-export const SUPPORTED_PLACEMENTS = NEWSPAPER_RATE_DATA.supported_placements;
-export const SUPPORTED_CATEGORIES = NEWSPAPER_RATE_DATA.supported_categories;
-export const SUPPORTED_ADDONS = NEWSPAPER_RATE_DATA.supported_addons;
+export const SUPPORTED_AD_TYPES = NEWSPAPER_RATE_DATA?.supported_ad_types || ["Display Ad", "Classified Display", "Lineage", "Insert", "Jacket Ad", "Advertorial", "Obituary"];
+export const SUPPORTED_AD_FORMATS = NEWSPAPER_RATE_DATA?.supported_ad_formats || ["Full Page", "Half Page", "Quarter Page", "1/8 Page", "Column cm (specify)", "Custom Size"];
+export const SUPPORTED_PLACEMENTS = NEWSPAPER_RATE_DATA?.supported_placements || ["Front Page", "Back Page", "Page 3", "Business Section", "Sports Section", "Editorial Page", "Supplement", "Any Inside Page"];
+export const SUPPORTED_CATEGORIES = NEWSPAPER_RATE_DATA?.supported_categories || ["Recruitment", "Public Notice", "Others", "Real Estate", "Education", "Government Tender"];
+export const SUPPORTED_ADDONS = NEWSPAPER_RATE_DATA?.supported_addons || ["None", "Premium Positioning", "Color Enhancement", "Box Border", "Logo Inclusion", "Multiple Editions"];

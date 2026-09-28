@@ -105,13 +105,54 @@ export function NewspaperPlanner() {
     objective: "",
     addons: [] as string[],
     customSize: { width: "", height: "" },
+    companyName: "",
     contactName: "",
     contactEmail: "",
     contactPhone: ""
   });
 
+  // Handle ad type changes with special logic
+  const handleAdTypeChange = (value: string) => {
+    let updatedFormData = { ...formData, adType: value };
+    
+    // Special handling for Lineage, Classified Display, and Jacket Ad
+    if (value === "Lineage" || value === "Classified Display" || value === "Jacket Ad") {
+      updatedFormData.adFormat = ""; // Clear ad format as it's not applicable
+    }
+    
+    setFormData(updatedFormData);
+  };
+
+  // Check if ad format should be disabled
+  const isAdFormatDisabled = () => {
+    return formData.adType === "Lineage" || formData.adType === "Classified Display" || formData.adType === "Jacket Ad";
+  };
+
+  // Get disabled message for ad format
+  const getAdFormatDisabledMessage = () => {
+    if (formData.adType === "Lineage" || formData.adType === "Classified Display") {
+      return "Ad format is not applicable for Lineage and Classified Display ads";
+    }
+    if (formData.adType === "Jacket Ad") {
+      return "Jacket Ad uses special pricing based on city, publisher, and multipliers";
+    }
+    return "";
+  };
+
+  // Check if placement should be disabled
+  const isPlacementDisabled = () => {
+    return formData.adType === "Jacket Ad";
+  };
+
+  // Get disabled message for placement
+  const getPlacementDisabledMessage = () => {
+    if (formData.adType === "Jacket Ad") {
+      return "Placement is not applicable for Jacket Ad";
+    }
+    return "";
+  };
+
   const [calculationResult, setCalculationResult] = useState<{
-    baseRate: number;
     finalCost: number;
     estimatedReach: number;
     costPerThousand: number;
@@ -133,14 +174,81 @@ export function NewspaperPlanner() {
   }, [formData.city]);
 
   const calculateAdCost = () => {
-    const { city, publisher, adType, adFormat, placement, category, addons, frequency, customSize, newspaperType } = formData;
+    const { city, publisher, adType, adFormat, placement, category, addons, frequency, customSize, newspaperType, colorPreference } = formData;
     
-    if (!city || !publisher || !adType || !adFormat) {
+    // Validation: adFormat is optional for Lineage, Classified Display, and Jacket Ad
+    // Color preference and newspaper type are required for Jacket Ad
+    const requiresAdFormat = adType !== "Lineage" && adType !== "Classified Display" && adType !== "Jacket Ad";
+    const requiresColorPreference = adType === "Jacket Ad";
+    const requiresNewspaperType = adType === "Jacket Ad";
+    if (!city || !publisher || !adType || (requiresAdFormat && !adFormat) || (requiresColorPreference && !colorPreference) || (requiresNewspaperType && !newspaperType)) {
       return;
     }
 
-    const baseRates = NEWSPAPER_RATE_DATA.newspaper_rate_data.base_rates;
-    const rateMultipliers = NEWSPAPER_RATE_DATA.newspaper_rate_data.rate_multipliers;
+    // Special handling for Jacket Ad using new jacket advertising logic
+    if (adType === "Jacket Ad") {
+      const jacketData = NEWSPAPER_RATE_DATA?.newspaper_rate_data?.rate_multipliers?.jacket_advertising;
+      if (!jacketData) {
+        console.error("Jacket advertising data not found");
+        return;
+      }
+
+      // Get city base rate
+      const cityBaseRate = jacketData.city_base_rates?.[city as keyof typeof jacketData.city_base_rates] || 0;
+      if (cityBaseRate === 0) {
+        console.error(`City base rate not found for ${city}`);
+        return;
+      }
+
+      // Get publisher multiplier
+      const publisherMultiplier = jacketData.publisher_multipliers?.[publisher as keyof typeof jacketData.publisher_multipliers] || 1.0;
+
+      // Get newspaper type multiplier
+      const typeMultiplier = jacketData.newspaper_type_multipliers?.[newspaperType as keyof typeof jacketData.newspaper_type_multipliers] || 1.0;
+
+      // Get color preference multiplier
+      const colorPrefMultiplier = jacketData.color_preference_multipliers?.[colorPreference === "color" ? "Full Color" : colorPreference === "bw" ? "Black & White" : "Spot Color"] || 1.0;
+
+      // Get add-on multipliers
+      let addOnMultiplier = 1.0;
+      if (Array.isArray(addons) && addons.length > 0) {
+        // If "None" is selected, use 1.0 multiplier
+        if (addons.includes("None")) {
+          addOnMultiplier = 1.0;
+        } else {
+          // Multiply by all selected add-ons
+          addons.forEach(addon => {
+            addOnMultiplier *= (jacketData.addon_multipliers?.[addon as keyof typeof jacketData.addon_multipliers] || 1.0);
+          });
+        }
+      }
+
+      // Calculate final cost for jacket ad
+      const finalCost = Math.round(cityBaseRate * publisherMultiplier * typeMultiplier * colorPrefMultiplier * addOnMultiplier);
+
+      // Calculate reach (use estimated circulation for jacket ads)
+      const estimatedCirculation = 500000; // Default estimated circulation for jacket ads
+      const passAlongRate = 2.8;
+      const estimatedReach = Math.round(estimatedCirculation * passAlongRate);
+
+      const costPerThousand = Math.round((finalCost / estimatedReach) * 1000);
+
+      setCalculationResult({
+        finalCost,
+        estimatedReach,
+        costPerThousand
+      });
+      return;
+    }
+
+    // Regular ad calculation logic (existing)
+    const baseRates = NEWSPAPER_RATE_DATA?.newspaper_rate_data?.base_rates || {};
+    const rateMultipliers = NEWSPAPER_RATE_DATA?.newspaper_rate_data?.rate_multipliers || {
+      ad_types: {},
+      placements: {},
+      ad_categories: {},
+      add_ons: {}
+    };
     
     // Map publisher name to key code
     const publisherCode = PUBLISHER_KEY_MAP[publisher] || publisher.replace(/\s+/g, '');
@@ -152,8 +260,12 @@ export function NewspaperPlanner() {
     
     // Fallback: if exact publisher not found, use estimated rates based on city tier
     if (!publisherData) {
-      const fallbackLogic = NEWSPAPER_RATE_DATA.calculation_logic.fallback_logic;
-      const cityTierMultiplier = fallbackLogic.city_tier_multipliers[city as keyof typeof fallbackLogic.city_tier_multipliers] || 1.0;
+      const fallbackLogic = NEWSPAPER_RATE_DATA?.calculation_logic?.fallback_logic;
+      if (!fallbackLogic) {
+        console.error("Fallback logic not found in NEWSPAPER_RATE_DATA");
+        return;
+      }
+      const cityTierMultiplier = fallbackLogic.city_tier_multipliers?.[city as keyof typeof fallbackLogic.city_tier_multipliers] || 1.0;
       
       // Get base multiplier from newspaper type
       let baseMultiplier = 0.8;
@@ -207,31 +319,39 @@ export function NewspaperPlanner() {
     
     // Step 1: Get base rate based on ad format (exact logic)
     let baseRate = 0;
-    if (adFormat === "Full Page") {
+    
+    // Special handling for Lineage and Classified Display
+    if (adType === "Lineage") {
+      baseRate = baseRatesData.column_cm_rate_display_inr * 5; // Lineage ads charged per line
+    } else if (adType === "Classified Display") {
+      baseRate = baseRatesData.quarter_page_color_inr * 0.5; // Classified display at lower rate
+    } else if (adFormat === "Full Page") {
       baseRate = baseRatesData.full_page_color_inr;
     } else if (adFormat === "Half Page") {
       baseRate = baseRatesData.half_page_color_inr;
     } else if (adFormat === "Quarter Page") {
       baseRate = baseRatesData.quarter_page_color_inr;
     } else if (adFormat === "1/8 Page") {
-      baseRate = baseRatesData.quarter_page_color_inr * (rateMultipliers.ad_formats["1/8 Page"] || 0.11);
-    } else if (adFormat === "Column cm (specify)" || adFormat.includes("Column")) {
+      baseRate = baseRatesData.quarter_page_color_inr * (rateMultipliers.ad_formats?.["1/8 Page"] || 0.11);
+    } else if (adFormat === "Column cm (specify)" || adFormat?.includes("Column")) {
       baseRate = baseRatesData.column_cm_rate_display_inr * 100; // assumes default 100 sq cm
     } else {
       baseRate = baseRatesData.full_page_color_inr; // default to full page
     }
     
     // Step 2: Apply multipliers (exact logic)
-    const adTypeMultiplier = rateMultipliers.ad_types[adType as keyof typeof rateMultipliers.ad_types] || 1.0;
+    const adTypeMultiplier = rateMultipliers.ad_types?.[adType as keyof typeof rateMultipliers.ad_types] || 1.0;
     
-    const placementMultiplier = rateMultipliers.placements[placement as keyof typeof rateMultipliers.placements] || 1.0;
+    const placementMultiplier = placement ? (rateMultipliers.placements?.[placement as keyof typeof rateMultipliers.placements] || 1.0) : 1.0;
     
-    const categoryMultiplier = category ? (rateMultipliers.ad_categories[category as keyof typeof rateMultipliers.ad_categories] || 1.0) : 1.0;
+    const categoryMultiplier = category ? (rateMultipliers.ad_categories?.[category as keyof typeof rateMultipliers.ad_categories] || 1.0) : 1.0;
     
     let addOnMultiplier = 1.0;
-    addons.forEach(addon => {
-      addOnMultiplier *= (rateMultipliers.add_ons[addon as keyof typeof rateMultipliers.add_ons] || 1.0);
-    });
+    if (Array.isArray(addons)) {
+      addons.forEach(addon => {
+        addOnMultiplier *= (rateMultipliers.add_ons?.[addon as keyof typeof rateMultipliers.add_ons] || 1.0);
+      });
+    }
     
     // Step 3: Calculate final cost (exact logic)
     const finalCost = Math.round(baseRate * adTypeMultiplier * placementMultiplier * categoryMultiplier * addOnMultiplier);
@@ -243,7 +363,6 @@ export function NewspaperPlanner() {
     const costPerThousand = Math.round((finalCost / estimatedReach) * 1000);
 
     setCalculationResult({
-      baseRate,
       finalCost,
       estimatedReach,
       costPerThousand
@@ -465,7 +584,7 @@ export function NewspaperPlanner() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Newspaper Type</Label>
+                  <Label>{formData.adType === "Jacket Ad" ? "Newspaper Type *" : "Newspaper Type"}</Label>
                   <Select value={formData.newspaperType} onValueChange={(value) => setFormData({ ...formData, newspaperType: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select newspaper type" />
@@ -476,6 +595,9 @@ export function NewspaperPlanner() {
                       ))}
                     </SelectContent>
                   </Select>
+                  {formData.adType === "Jacket Ad" && !formData.newspaperType && (
+                    <p className="text-sm text-red-500 mt-1">Newspaper type is required for Jacket Ad pricing</p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -494,7 +616,7 @@ export function NewspaperPlanner() {
               </div>
 
               <div className="flex justify-end">
-                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={!formData.city || !formData.publisher}>
+                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={!formData.city || !formData.publisher || !formData.newspaperType}>
                   Next <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
@@ -512,7 +634,7 @@ export function NewspaperPlanner() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label>Ad Type</Label>
-                  <Select value={formData.adType} onValueChange={(value) => setFormData({ ...formData, adType: value })}>
+                  <Select value={formData.adType} onValueChange={handleAdTypeChange}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select ad type" />
                     </SelectTrigger>
@@ -526,7 +648,11 @@ export function NewspaperPlanner() {
 
                 <div className="space-y-2">
                   <Label>Ad Format</Label>
-                  <Select value={formData.adFormat} onValueChange={(value) => setFormData({ ...formData, adFormat: value })}>
+                  <Select 
+                    value={formData.adFormat} 
+                    onValueChange={(value) => setFormData({ ...formData, adFormat: value })}
+                    disabled={isAdFormatDisabled()}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select ad format" />
                     </SelectTrigger>
@@ -536,6 +662,9 @@ export function NewspaperPlanner() {
                       ))}
                     </SelectContent>
                   </Select>
+                  {getAdFormatDisabledMessage() && (
+                    <p className="text-sm text-muted-foreground mt-1">{getAdFormatDisabledMessage()}</p>
+                  )}
                 </div>
 
                 {formData.adFormat === "Column cm (specify)" && (
@@ -563,7 +692,11 @@ export function NewspaperPlanner() {
 
                 <div className="space-y-2">
                   <Label>Placement</Label>
-                  <Select value={formData.placement} onValueChange={(value) => setFormData({ ...formData, placement: value })}>
+                  <Select 
+                    value={formData.placement} 
+                    onValueChange={(value) => setFormData({ ...formData, placement: value })}
+                    disabled={isPlacementDisabled()}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select placement" />
                     </SelectTrigger>
@@ -573,10 +706,13 @@ export function NewspaperPlanner() {
                       ))}
                     </SelectContent>
                   </Select>
+                  {getPlacementDisabledMessage() && (
+                    <p className="text-sm text-muted-foreground mt-1">{getPlacementDisabledMessage()}</p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Color Preference</Label>
+                  <Label>{formData.adType === "Jacket Ad" ? "Color Preference *" : "Color Preference"}</Label>
                   <Select value={formData.colorPreference} onValueChange={(value) => setFormData({ ...formData, colorPreference: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select color preference" />
@@ -587,6 +723,9 @@ export function NewspaperPlanner() {
                       ))}
                     </SelectContent>
                   </Select>
+                  {formData.adType === "Jacket Ad" && !formData.colorPreference && (
+                    <p className="text-sm text-red-500 mt-1">Color preference is required for Jacket Ad pricing</p>
+                  )}
                 </div>
 
                 <div className="space-y-2 md:col-span-2">
@@ -599,10 +738,23 @@ export function NewspaperPlanner() {
                           id={addon}
                           checked={formData.addons.includes(addon)}
                           onChange={(e) => {
-                            if (e.target.checked) {
-                              setFormData({ ...formData, addons: [...formData.addons, addon] });
+                            if (addon === "None") {
+                              // If "None" is selected, clear all other addons
+                              if (e.target.checked) {
+                                setFormData({ ...formData, addons: ["None"] });
+                              } else {
+                                setFormData({ ...formData, addons: formData.addons.filter(a => a !== "None") });
+                              }
                             } else {
-                              setFormData({ ...formData, addons: formData.addons.filter(a => a !== addon) });
+                              // If other addon is selected, remove "None" if present
+                              if (e.target.checked) {
+                                setFormData({ 
+                                  ...formData, 
+                                  addons: [...formData.addons.filter(a => a !== "None"), addon] 
+                                });
+                              } else {
+                                setFormData({ ...formData, addons: formData.addons.filter(a => a !== addon) });
+                              }
                             }
                           }}
                           className="rounded border-border"
@@ -616,7 +768,12 @@ export function NewspaperPlanner() {
 
               <div className="flex justify-between">
                 <Button variant="outline" onClick={handlePrevious}>Previous</Button>
-                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={!formData.adType || !formData.adFormat}>
+                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={
+                  !formData.adType || 
+                  (!formData.adFormat && formData.adType !== "Lineage" && formData.adType !== "Classified Display" && formData.adType !== "Jacket Ad") ||
+                  (formData.adType === "Jacket Ad" && !formData.colorPreference) ||
+                  (formData.adType === "Jacket Ad" && !formData.newspaperType)
+                }>
                   Next <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
@@ -698,30 +855,6 @@ export function NewspaperPlanner() {
                         </SelectContent>
                       </Select>
                     </div>
-
-                    <div className="space-y-2 md:col-span-2">
-                      <Label>Add-ons</Label>
-                      <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                        {SUPPORTED_ADDONS.map(addon => (
-                          <div key={addon} className="flex items-center space-x-2">
-                            <input
-                              type="checkbox"
-                              id={`step3-${addon}`}
-                              checked={formData.addons.includes(addon)}
-                              onChange={(e) => {
-                                if (e.target.checked) {
-                                  setFormData({ ...formData, addons: [...formData.addons, addon] });
-                                } else {
-                                  setFormData({ ...formData, addons: formData.addons.filter(a => a !== addon) });
-                                }
-                              }}
-                              className="rounded border-border"
-                            />
-                            <label htmlFor={`step3-${addon}`} className="text-sm">{addon}</label>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
                   </div>
                 </div>
 
@@ -730,11 +863,11 @@ export function NewspaperPlanner() {
                   <h5 className="font-semibold mb-4">Contact Details</h5>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <Label>Name *</Label>
+                      <Label>Contact Person Name *</Label>
                       <Input 
                         value={formData.contactName}
                         onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                        placeholder="Enter your name"
+                        placeholder="Enter contact person name"
                       />
                     </div>
 
@@ -748,7 +881,16 @@ export function NewspaperPlanner() {
                       />
                     </div>
 
-                    <div className="space-y-2 md:col-span-2">
+                    <div className="space-y-2">
+                      <Label>Company Name</Label>
+                      <Input 
+                        value={formData.companyName}
+                        onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                        placeholder="Enter your company name (optional)"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
                       <Label>Phone *</Label>
                       <div className="flex">
                         <div className="flex items-center px-3 bg-muted border border-r-0 border-input rounded-l-md text-sm font-medium">
@@ -779,6 +921,17 @@ export function NewspaperPlanner() {
                     alert("Please enter a valid 10-digit phone number");
                     return;
                   }
+                  // Validate jacket ad requirements
+                  if (formData.adType === "Jacket Ad") {
+                    if (!formData.colorPreference) {
+                      alert("Please select color preference for Jacket Ad");
+                      return;
+                    }
+                    if (!formData.newspaperType) {
+                      alert("Please select newspaper type for Jacket Ad");
+                      return;
+                    }
+                  }
                   calculateAdCost();
                   // Scroll to form start after calculation
                   setTimeout(() => {
@@ -802,6 +955,35 @@ export function NewspaperPlanner() {
                 <p className="text-muted-foreground mb-6">Here's your newspaper ad cost estimate</p>
               </div>
 
+              {/* Contact Summary */}
+              <Card className="bg-white">
+                <CardHeader>
+                  <CardTitle className="text-lg">Contact Information</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {formData.companyName && (
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Company Name</span>
+                        <span className="font-medium">{formData.companyName}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Contact Person</span>
+                      <span className="font-medium">{formData.contactName}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Email</span>
+                      <span className="font-medium">{formData.contactEmail}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Phone</span>
+                      <span className="font-medium">+91 {formData.contactPhone}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
               <Card className="bg-white">
                 <CardHeader>
                   <CardTitle className="text-2xl">Estimated Cost: {formatCurrency(calculationResult.finalCost)}</CardTitle>
@@ -809,10 +991,6 @@ export function NewspaperPlanner() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Base Rate</span>
-                      <span className="font-medium">{formatCurrency(calculationResult.baseRate)}</span>
-                    </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Estimated Reach</span>
                       <span className="font-medium">{formatNumber(Math.round(calculationResult.estimatedReach))} readers</span>
@@ -825,9 +1003,11 @@ export function NewspaperPlanner() {
                 </CardContent>
               </Card>
 
-              <p className="text-sm text-muted-foreground text-center">
-                Note: These rates are indicative and may vary. Please connect with our media expert to get the latest rates and exclusive offers.
-              </p>
+              <div className="bg-red-100 border border-red-200 rounded-sm p-4">
+                <p className="text-sm text-red-800 text-center">
+                  Note: Rates shown are indicative and may vary based on publication, edition, date, placement, and availability. Contact SmartAds for the latest confirmed rate and final quotation.
+                </p>
+              </div>
 
               <div className="flex justify-between">
                 <Button variant="outline" onClick={() => setCalculationResult(null)}>Back to Form</Button>

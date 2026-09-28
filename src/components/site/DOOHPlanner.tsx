@@ -902,7 +902,7 @@ function calculateDOOHEstimate(formData: any) {
       screenKey = availableSizes[0];
     } else {
       // Fallback to default rates if venue data is missing
-      const defaultRates = {
+      const defaultRates: Record<string, any> = {
         "32_43_inch": { daily_rate_inr: 5000, weekly_rate_inr: 35000, monthly_rate_inr: 120000 },
         "55_65_inch": { daily_rate_inr: 8000, weekly_rate_inr: 55000, monthly_rate_inr: 200000 },
         "75_plus_inch": { daily_rate_inr: 12000, weekly_rate_inr: 85000, monthly_rate_inr: 300000 },
