@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NEWSPAPER_RATE_DATA, SUPPORTED_CITIES, SUPPORTED_AD_TYPES, SUPPORTED_AD_FORMATS, SUPPORTED_PLACEMENTS, SUPPORTED_CATEGORIES, SUPPORTED_ADDONS } from "@/data/newspaperRates";
 
 const NEWSPAPER_TYPES = ["National Daily", "Regional Daily", "Business Daily", "Local Daily", "Sunday Supplement", "Magazine Supplement"];
-const LANGUAGES = ["English", "Hindi", "Tamil", "Telugu", "Bengali", "Marathi", "Gujarati", "Kannada", "Malayalam", "Punjabi"];
+const LANGUAGES = ["English", "Hindi", "Marathi", "Gujarati", "Bengali", "Telugu", "Tamil", "Kannada", "Malayalam", "Punjabi", "Urdu"];
 const COLOR_PREFERENCES = [
   { value: "color", label: "Full Color" },
   { value: "bw", label: "Black & White" },
@@ -27,6 +27,20 @@ const OBJECTIVES = [
   { display: "Product Promotion", description: "Promote specific products or services" },
   { display: "Lead Generation", description: "Generate leads and inquiries" }
 ];
+
+const LANGUAGE_PUBLISHERS: Record<string, string[]> = {
+  "English": ["Times of India", "Hindustan Times", "The Hindu", "Indian Express", "The New Indian Express", "Deccan Herald", "Deccan Chronicle", "The Telegraph", "The Statesman", "The Pioneer", "The Tribune", "Business Standard", "Economic Times", "Business Line", "Mid Day", "Mumbai Mirror", "Bangalore Mirror", "Pune Mirror", "Ahmedabad Mirror", "The Free Press Journal", "Hans India"],
+  "Hindi": ["Dainik Jagran", "Dainik Bhaskar", "Amar Ujala", "Hindustan", "Navbharat Times", "Jansatta", "Punjab Kesari", "Rashtriya Sahara", "Dainik Navajyoti", "Nav Bharat", "Nai Dunia", "Rajasthan Patrika", "Patrika"],
+  "Marathi": ["Maharashtra Times", "Loksatta", "Lokmat", "Sakal", "Pudhari"],
+  "Gujarati": ["Gujarat Samachar", "Sandesh", "Divya Bhaskar", "Gujarat Mitra", "Phulchhab", "Jai Hind"],
+  "Bengali": ["Anandabazar Patrika", "Bartaman", "Sangbad Pratidin", "Ei Samay", "Aajkaal", "Ganashakti"],
+  "Telugu": ["Eenadu", "Sakshi", "Andhra Jyothy", "Namaste Telangana", "Vaarttha"],
+  "Tamil": ["Dina Thanthi", "Dinamalar", "Dinakaran", "Dina Mani", "Tamil Murasu", "Malai Malar"],
+  "Kannada": ["Prajavani", "Vijaya Karnataka", "Kannada Prabha", "Udayavani"],
+  "Malayalam": ["Malayala Manorama"],
+  "Punjabi": ["Ajit", "Jag Bani", "Punjabi Tribune"],
+  "Urdu": ["Siasat Daily", "Munsif Daily", "Aabshar", "Azad Hind"]
+};
 
 const CITY_PUBLISHERS: Record<string, string[]> = {
   "Mumbai": ["Times of India", "Hindustan Times", "Indian Express", "Mid Day", "Mumbai Mirror", "Economic Times", "Business Standard", "Maharashtra Times", "Loksatta", "Lokmat", "Sakal", "Navbharat Times", "Gujarat Samachar", "Sandesh", "Divya Bhaskar", "Dina Thanthi", "Malayala Manorama"],
@@ -90,10 +104,10 @@ export function NewspaperPlanner() {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
-    city: "",
-    publisher: "",
-    newspaperType: "",
     language: "",
+    publisher: "",
+    city: "",
+    newspaperType: "",
     adType: "",
     adFormat: "",
     placement: "",
@@ -158,30 +172,30 @@ export function NewspaperPlanner() {
     costPerThousand: number;
   } | null>(null);
 
-  // Get available publishers for selected city
-  const getPublishersForCity = (city: string) => {
-    return CITY_PUBLISHERS[city] || [];
+  // Get available publishers for selected language
+  const getPublishersForLanguage = (language: string) => {
+    return LANGUAGE_PUBLISHERS[language] || [];
   };
 
-  // Reset publisher when city changes
+  // Reset publisher when language changes
   useEffect(() => {
-    if (formData.city && formData.publisher) {
-      const cityPublishers = CITY_PUBLISHERS[formData.city] || [];
-      if (!cityPublishers.includes(formData.publisher)) {
+    if (formData.language && formData.publisher) {
+      const languagePublishers = LANGUAGE_PUBLISHERS[formData.language] || [];
+      if (!languagePublishers.includes(formData.publisher)) {
         setFormData({ ...formData, publisher: "" });
       }
     }
-  }, [formData.city]);
+  }, [formData.language]);
 
   const calculateAdCost = () => {
-    const { city, publisher, adType, adFormat, placement, category, addons, frequency, customSize, newspaperType, colorPreference } = formData;
+    const { city, publisher, adType, adFormat, placement, category, addons, frequency, customSize, newspaperType, colorPreference, language } = formData;
     
     // Validation: adFormat is optional for Lineage, Classified Display, and Jacket Ad
     // Color preference and newspaper type are required for Jacket Ad
     const requiresAdFormat = adType !== "Lineage" && adType !== "Classified Display" && adType !== "Jacket Ad";
     const requiresColorPreference = adType === "Jacket Ad";
     const requiresNewspaperType = adType === "Jacket Ad";
-    if (!city || !publisher || !adType || (requiresAdFormat && !adFormat) || (requiresColorPreference && !colorPreference) || (requiresNewspaperType && !newspaperType)) {
+    if (!city || !publisher || !language || !adType || (requiresAdFormat && !adFormat) || (requiresColorPreference && !colorPreference) || (requiresNewspaperType && !newspaperType)) {
       return;
     }
 
@@ -544,20 +558,20 @@ export function NewspaperPlanner() {
           {currentStep === 1 && (
             <div className="space-y-6">
               <div>
-                <h4 className="text-xl font-semibold mb-4">Step 1: Location & Publication Details</h4>
-                <p className="text-muted-foreground mb-6">Select your target location and newspaper</p>
+                <h4 className="text-xl font-semibold mb-4">Step 1: Language & Publication Details</h4>
+                <p className="text-muted-foreground mb-6">Select your preferred language, newspaper publisher, and target location</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label>Target City/Location</Label>
-                  <Select value={formData.city} onValueChange={(value) => setFormData({ ...formData, city: value, publisher: "" })}>
+                  <Label>Language of Publication</Label>
+                  <Select value={formData.language} onValueChange={(value) => setFormData({ ...formData, language: value, publisher: "" })}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select city" />
+                      <SelectValue placeholder="Select language" />
                     </SelectTrigger>
                     <SelectContent>
-                      {SUPPORTED_CITIES.map(city => (
-                        <SelectItem key={city} value={city}>{city}</SelectItem>
+                      {LANGUAGES.map(lang => (
+                        <SelectItem key={lang} value={lang}>{lang}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -568,16 +582,30 @@ export function NewspaperPlanner() {
                   <Select 
                     value={formData.publisher} 
                     onValueChange={(value) => setFormData({ ...formData, publisher: value })}
-                    disabled={!formData.city}
+                    disabled={!formData.language}
                   >
                     <SelectTrigger>
                       <SelectValue placeholder="Select publisher" />
                     </SelectTrigger>
                     <SelectContent>
-                      {getPublishersForCity(formData.city).map(publisher => (
+                      {getPublishersForLanguage(formData.language).map(publisher => (
                         <SelectItem key={publisher} value={publisher}>
                           {publisher}
                         </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Target City/Location</Label>
+                  <Select value={formData.city} onValueChange={(value) => setFormData({ ...formData, city: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select city" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SUPPORTED_CITIES.map(city => (
+                        <SelectItem key={city} value={city}>{city}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -599,24 +627,10 @@ export function NewspaperPlanner() {
                     <p className="text-sm text-red-500 mt-1">Newspaper type is required for Jacket Ad pricing</p>
                   )}
                 </div>
-
-                <div className="space-y-2">
-                  <Label>Language of Publication</Label>
-                  <Select value={formData.language} onValueChange={(value) => setFormData({ ...formData, language: value })}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select language" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {LANGUAGES.map(lang => (
-                        <SelectItem key={lang} value={lang}>{lang}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
               </div>
 
               <div className="flex justify-end">
-                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={!formData.city || !formData.publisher || !formData.newspaperType}>
+                <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={handleNext} disabled={!formData.language || !formData.publisher || !formData.city || !formData.newspaperType}>
                   Next <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
