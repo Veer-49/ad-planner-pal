@@ -466,18 +466,17 @@ function Page() {
                         </p>
                         
                         {selectedFormat?.price && (
-                          <div className="mt-4 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
                             <div className="flex items-start gap-2">
-                              <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                              <div className="w-5 h-5 rounded-full bg-red-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <span className="text-white text-xs font-bold">!</span>
                               </div>
                               <div>
-                                <p className="text-sm font-medium text-blue-900 dark:text-blue-100">
+                                <p className="text-sm font-medium text-red-900">
                                   Please Note:
                                 </p>
-                                <p className="text-xs text-blue-700 dark:text-blue-300 mt-1">
-                                 The television advertising rates listed are indicative starting rates. Actual rates may vary based on availability, timing, and other factors.
-For precise pricing, please get in touch with us — we'd love to assist you!
+                                <p className="text-xs text-red-700 mt-1">
+                                 The television advertising rates listed are indicative starting rates. Actual rates may vary based on availability, timing, and other factors. For precise pricing, please get in touch with us — we'd love to assist you!
                                 </p>
                               </div>
                             </div>
