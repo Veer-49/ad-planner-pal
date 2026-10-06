@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
+import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
 const cities = [
   "Mumbai", "Delhi", "Bangalore", "Kolkata", "Chennai", "Hyderabad", "Ahmedabad", "Surat", "Pune"
@@ -996,11 +997,24 @@ export function CTVPlanner() {
                           <span className="font-medium text-red-900">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.
                         </p>
                       </div>
-                      <a href="tel:9004001000" className="block">
-                        <Button className="w-full" variant="outline">
-                          Call 9004001000 for Detailed Plan
-                        </Button>
-                      </a>
+                      <div className="flex gap-4">
+                        <DownloadEstimatePdfButton
+                          toolType="ctv"
+                          formData={{
+                            ...formData,
+                            budget: formData.budget[0]
+                          }}
+                          estimates={estimate}
+                          buttonText="Download PDF"
+                          size="lg"
+                          className="flex-1"
+                        />
+                        <a href="tel:9004001000" className="flex-1">
+                          <Button className="w-full" variant="outline">
+                            Call 9004001000 for Detailed Plan
+                          </Button>
+                        </a>
+                      </div>
                     </>
                   )}
                 </div>

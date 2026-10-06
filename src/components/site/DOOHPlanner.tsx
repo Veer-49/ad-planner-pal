@@ -10,6 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
+import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
 const cities = [
   "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Pune", "Ahmedabad", "Jaipur", "Lucknow"
@@ -1589,10 +1590,20 @@ export function DOOHPlanner() {
               </Card>
             </div>
 
-            <div className="text-center mt-6">
+            <div className="text-center mt-6 flex gap-4 justify-center">
               <Button onClick={() => setShowEstimate(false)} variant="outline">
                 Modify Campaign Parameters
               </Button>
+              <DownloadEstimatePdfButton
+                toolType="dooh"
+                formData={{
+                  ...formData,
+                  locations: formData.targetCities
+                }}
+                estimates={estimate}
+                buttonText="Download PDF"
+                size="lg"
+              />
             </div>
           </div>
           </div>

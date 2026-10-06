@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
 // Helper function to format numbers with Indian numbering system
 const formatNumber = (num: number | undefined): string => {
@@ -1744,6 +1745,37 @@ export function BudgetEstimator() {
                   })}
                 </div>
               )}
+
+              {/* Download PDF Button */}
+              <div className="mt-6">
+                <DownloadEstimatePdfButton
+                  toolType="budget"
+                  formData={{
+                    budgetMediaTypes: formData.mediaTypes,
+                    budgetAgeGroup: formData.ageGroup,
+                    budgetDuration: `${formData.weeklyDuration} weeks / ${formData.monthlyDuration} months`,
+                    name: formData.name,
+                    email: formData.email,
+                    phone: formData.phone,
+                    company: formData.company,
+                    locations: formData.locations,
+                    weeklyDuration: formData.weeklyDuration,
+                    monthlyDuration: formData.monthlyDuration,
+                    brandStage: formData.brandStage,
+                    objective: formData.objective,
+                    targetReach: formData.targetReach,
+                    budget: formData.budget
+                  }}
+                  estimates={{
+                    budgetAllocation,
+                    budgetRanges: budgetRanges.filter(r => r !== null).map(r => ({ description: r.description })),
+                    budget: formData.budget
+                  }}
+                  buttonText="Download Budget Estimate PDF"
+                  size="lg"
+                  className="w-full"
+                />
+              </div>
             </div>
           </div>
           </div>

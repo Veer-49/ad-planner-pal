@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
+import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
 const matchFormats = [
   "TV (Star Sports)", "Digital OTT (JioCinema/Hotstar)", "Both TV & Digital", "On-Ground Branding", "Team Jersey Branding"
@@ -937,11 +938,21 @@ export function IPLPlanner() {
                       <div className="text-sm font-medium">Please Note: The rates shown are indicative for IPL 2026 and may vary each year based on market conditions and team performance.</div>
                       <div className="text-sm mt-1">For more accurate and competitive rates, call us at 9004001000 and we'll get you the latest rates with the best deals! 😊</div>
                     </div>
-                    <a href="tel:9004001000" className="block">
-                      <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
-                        Call 9004001000 for Detailed Plan
-                      </Button>
-                    </a>
+                    <div className="flex gap-4">
+                      <DownloadEstimatePdfButton
+                        toolType="ipl"
+                        formData={formData}
+                        estimates={estimate}
+                        buttonText="Download PDF"
+                        size="lg"
+                        className="flex-1"
+                      />
+                      <a href="tel:9004001000" className="flex-1">
+                        <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
+                          Call 9004001000 for Detailed Plan
+                        </Button>
+                      </a>
+                    </div>
                   </>
                 )}
               </div>

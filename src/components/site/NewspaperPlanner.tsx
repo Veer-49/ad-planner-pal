@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NEWSPAPER_RATE_DATA, SUPPORTED_CITIES, SUPPORTED_AD_TYPES, SUPPORTED_AD_FORMATS, SUPPORTED_PLACEMENTS, SUPPORTED_CATEGORIES, SUPPORTED_ADDONS } from "@/data/newspaperRates";
+import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
 const NEWSPAPER_TYPES = ["National Daily", "Regional Daily", "Business Daily", "Local Daily", "Sunday Supplement", "Magazine Supplement"];
 const LANGUAGES = ["English", "Hindi", "Marathi", "Gujarati", "Bengali", "Telugu", "Tamil", "Kannada", "Malayalam", "Punjabi", "Urdu"];
@@ -1023,8 +1024,15 @@ export function NewspaperPlanner() {
                 </p>
               </div>
 
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <Button variant="outline" onClick={() => setCalculationResult(null)}>Back to Form</Button>
+                <DownloadEstimatePdfButton
+                  toolType="newspaper"
+                  formData={formData}
+                  estimates={calculationResult}
+                  buttonText="Download PDF"
+                  size="lg"
+                />
                 <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => { setCalculationResult(null); setCurrentStep(1); }}>Start Over</Button>
               </div>
             </div>

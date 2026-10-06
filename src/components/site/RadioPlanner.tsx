@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
+import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
 const cities = [
   "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Pune", "Hyderabad", "Ahmedabad", "Surat", "Jaipur",
@@ -810,6 +811,27 @@ export function RadioPlanner() {
                               Estimated cost: ₹{(costData.cost / 1000).toFixed(0)}K
                             </div>
                           </div>
+
+                          <div className="flex gap-4">
+                            <DownloadEstimatePdfButton
+                              toolType="radio"
+                              formData={{
+                                ...formData,
+                                budget: costData.cost
+                              }}
+                              estimates={{
+                                radioEstimatedReach: costData.impressions
+                              }}
+                              buttonText="Download PDF"
+                              size="lg"
+                              className="flex-1"
+                            />
+                            <a href="tel:9004001000" className="flex-1">
+                              <Button className="w-full" variant="outline">
+                                Call 9004001000 for Detailed Plan
+                              </Button>
+                            </a>
+                          </div>
                         </>
                       );
                     })()
@@ -845,11 +867,6 @@ export function RadioPlanner() {
                       <span className="font-medium text-red-900">Note:</span> These rates are approximate estimates and may vary based on specific factors including location, time slots, seasonality, and current market conditions. For accurate rate quotations and exclusive offers, please contact our media experts directly.
                     </p>
                   </div>
-                  <a href="tel:9004001000" className="block">
-                    <Button className="w-full" variant="outline">
-                      Call 9004001000 for Detailed Plan
-                    </Button>
-                  </a>
                 </div>
               ) : (
                 <div className="flex items-center justify-center h-64 text-center">

@@ -12,6 +12,7 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
+import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
 const channels = [
   { id: 'display' as const, name: 'Display', icon: Monitor, description: "Banner and rich media ads" },
@@ -774,6 +775,20 @@ export function ProgrammaticPlanner() {
                 <p className="text-sm text-amber-800">
                   <strong>Note:</strong> These estimates are based on industry benchmarks and historical data. Actual performance may vary based on market conditions, creative quality, and campaign execution.
                 </p>
+              </div>
+
+              <div className="mt-4 flex gap-4">
+                <DownloadEstimatePdfButton
+                  toolType="programmatic"
+                  formData={{
+                    ...formData,
+                    budget: formData.budget[0]
+                  }}
+                  estimates={results}
+                  buttonText="Download PDF"
+                  size="lg"
+                  className="flex-1"
+                />
               </div>
             </CardContent>
           </Card>
