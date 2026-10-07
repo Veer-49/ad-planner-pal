@@ -6,6 +6,8 @@ import { NewspaperPlanner } from "@/components/site/NewspaperPlanner";
 export const Route = createFileRoute("/newspaper-planner")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Newspaper Planner — SmartAds Tools" },
       { name: "description", content: "Plan newspaper advertising campaigns with instant rate estimates and expert guidance." },
       { property: "og:title", content: "Newspaper Planner — SmartAds Tools" },

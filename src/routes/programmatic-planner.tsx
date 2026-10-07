@@ -6,6 +6,8 @@ import { ProgrammaticPlanner } from "@/components/site/ProgrammaticPlanner";
 export const Route = createFileRoute("/programmatic-planner")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Programmatic Planner — SmartAds Tools" },
       { name: "description", content: "AI-powered programmatic media planning with data-driven insights for omnichannel campaigns." },
       { property: "og:title", content: "Programmatic Planner — SmartAds Tools" },
