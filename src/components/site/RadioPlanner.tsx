@@ -820,7 +820,8 @@ export function RadioPlanner() {
                                 budget: costData.cost
                               }}
                               estimates={{
-                                radioEstimatedReach: costData.impressions
+                                radioEstimatedReach: costData.impressions,
+                                totalSlots: costData.totalSlots
                               }}
                               buttonText="Download PDF"
                               size="lg"

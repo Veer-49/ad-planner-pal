@@ -1028,7 +1028,13 @@ export function NewspaperPlanner() {
                 <Button variant="outline" onClick={() => setCalculationResult(null)}>Back to Form</Button>
                 <DownloadEstimatePdfButton
                   toolType="newspaper"
-                  formData={formData}
+                  formData={{
+                    ...formData,
+                    fullName: formData.contactName,
+                    email: formData.contactEmail,
+                    phone: formData.contactPhone,
+                    company: formData.companyName
+                  }}
                   estimates={calculationResult}
                   buttonText="Download PDF"
                   size="lg"

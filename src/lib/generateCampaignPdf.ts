@@ -15,8 +15,11 @@ import html2canvas from 'html2canvas-pro';
 export interface CampaignFormData {
   name?: string;
   fullName?: string;
+  contactName?: string;
   email?: string;
+  contactEmail?: string;
   phone?: string;
+  contactPhone?: string;
   mobile?: string;
   company?: string;
   companyName?: string;
@@ -124,6 +127,7 @@ export interface CampaignEstimates {
   campaignSummary?: any;
   budget?: number;
   radioEstimatedReach?: number;
+  totalSlots?: number;
 }
 
 export async function generateCampaignPdf(
@@ -170,7 +174,7 @@ export async function generateCampaignPdf(
     pdf.text('We Promote Your Brand...!!', pageWidth / 2, pageHeight / 2 + 10, { align: 'center' });
   }
 
-  // Page 2: Estimate Content
+  // Page 2: Estimate Content (may span multiple pages)
   pdf.addPage();
   const container = document.createElement("div");
   container.style.cssText =
@@ -194,21 +198,19 @@ export async function generateCampaignPdf(
     const imgWidth = pageWidth - 20;
     const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
-    // Scale to fit on one page
-    const maxHeight = pageHeight - 20;
-    let scaledHeight = imgHeight;
-    let scaledWidth = imgWidth;
+    // Add content to PDF with proper pagination
+    let heightLeft = imgHeight;
+    let position = 10;
 
-    if (scaledHeight > maxHeight) {
-      const scale = maxHeight / scaledHeight;
-      scaledHeight = maxHeight;
-      scaledWidth = imgWidth * scale;
+    pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight;
+
+    while (heightLeft > 0) {
+      position = heightLeft - imgHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
     }
-
-    const imgX = (pageWidth - scaledWidth) / 2;
-    const imgY = 10;
-
-    pdf.addImage(imgData, 'PNG', imgX, imgY, scaledWidth, scaledHeight);
   } finally {
     // Clean up
     document.body.removeChild(container);
@@ -267,10 +269,10 @@ function buildHtml(
   est: CampaignEstimates,
   generatedOn: string
 ) {
-  const name = esc(fd.fullName || fd.name || "");
-  const email = esc(fd.email || "");
-  const mobile = esc(fd.mobile || fd.phone || "");
-  const company = esc(fd.company || fd.companyName || "");
+  const name = esc(fd.contactName || fd.fullName || fd.name || "");
+  const email = esc(fd.contactEmail || fd.email || "");
+  const mobile = esc(fd.contactPhone || fd.mobile || fd.phone || "");
+  const company = esc(fd.companyName || fd.company || "");
   const toolTitle = getToolTitle(toolType);
 
   return `<!DOCTYPE html>
@@ -291,6 +293,13 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
   background: #ffffff; padding: 40px 40px 40px;
 }
 
+/* Section with label and content - prevent breaking */
+.sec-wrapper {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 24px;
+}
+
 /* Section label */
 .sec-label {
   font-size: 12px; font-weight: 800; color: #1e293b;
@@ -305,6 +314,8 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
   border: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0,0,0,.05);
   padding: 20px 24px; margin-bottom: 16px;
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 
 /* 2-col detail grid */
@@ -323,11 +334,13 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 .chip-red  { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
 
 /* Hero cards */
-.hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; page-break-inside: avoid; break-inside: avoid; }
 .hero-card {
   background: #ffffff; border-radius: 8px;
   border: 1px solid #e2e8f0; padding: 24px;
   box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 .hero-card.h-red  { border-top: 4px solid #dc2626; }
 .hero-card.h-blue { border-top: 4px solid #2563eb; }
@@ -341,6 +354,8 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
   border: 1px solid #e2e8f0; overflow: hidden;
   margin-bottom: 16px;
   box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 .breakdown-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .breakdown-wrap thead th {
@@ -368,6 +383,16 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
   border-radius: 8px; padding: 12px 16px;
   font-size: 10px; color: #92400e; line-height: 1.6;
   margin-top: 20px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.note-yellow {
+  background: #fef9c3; border: 1px solid #fde047;
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 10px; color: #854d0e; line-height: 1.6;
+  margin-top: 20px;
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 </style>
 </head>
@@ -377,21 +402,25 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 <div class="content">
 
   <!-- Contact Details -->
-  <div class="sec-label">Contact Details</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Full Name</label><span>${name}</span></div>
-      <div class="d-item"><label>Email</label><span>${email}</span></div>
-      <div class="d-item"><label>Mobile</label><span>+91 ${mobile}</span></div>
-      <div class="d-item"><label>Company</label><span>${company || "—"}</span></div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Contact Details</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>Full Name</label><span>${name}</span></div>
+        <div class="d-item"><label>Email</label><span>${email}</span></div>
+        <div class="d-item"><label>Mobile</label><span>+91 ${mobile}</span></div>
+        <div class="d-item"><label>Company</label><span>${company || "—"}</span></div>
+      </div>
     </div>
   </div>
 
   ${buildToolSpecificSection(toolType, fd, est)}
 
   <!-- Note -->
-  <div class="note">
-    <strong>Please Note:</strong> ${getToolSpecificNote(toolType)} For accurate quotes call <strong>+91 9004001000</strong>.
+  <div class="sec-wrapper">
+    <div class="${toolType === 'ipl' ? 'note-yellow' : 'note'}">
+      <strong>Please Note:</strong> ${getToolSpecificNote(toolType)} For accurate quotes call <strong>+91 9004001000</strong>.
+    </div>
   </div>
 
 </div>
@@ -437,7 +466,7 @@ function getToolSpecificNote(toolType: string): string {
     case "programmatic":
       return "These estimates are based on industry benchmarks and historical data. Actual performance may vary based on market conditions, creative quality, and campaign execution.";
     case "ipl":
-      return "The rates shown are indicative for IPL 2026 and may vary each year based on market conditions and team performance.";
+      return "The rates shown are indicative for IPL 2026 and may vary each year based on market conditions and team performance. For more accurate and competitive rates, call us at 9004001000 and we'll get you the latest rates with the best deals!";
     case "budget":
       return "Budget allocations shown are based on industry benchmarks and historical data. Actual spend may vary based on specific requirements, timing, and negotiated rates.";
     default:
@@ -459,37 +488,43 @@ function buildNewspaperSection(fd: CampaignFormData, est: CampaignEstimates): st
 
   return `
   <!-- Campaign Configuration -->
-  <div class="sec-label">Campaign Configuration</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Publisher</label><span>${publisher}</span></div>
-      <div class="d-item"><label>Language</label><span>${language}</span></div>
-      <div class="d-item"><label>Newspaper Type</label><span>${newspaperType}</span></div>
-      <div class="d-item"><label>Ad Type</label><span>${adType}</span></div>
-      <div class="d-item"><label>Ad Format</label><span>${adFormat || "—"}</span></div>
-      <div class="d-item"><label>Category</label><span>${category || "—"}</span></div>
-      <div class="d-item"><label>Color Preference</label><span>${colorPref || "—"}</span></div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Configuration</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>Publisher</label><span>${publisher}</span></div>
+        <div class="d-item"><label>Language</label><span>${language}</span></div>
+        <div class="d-item"><label>Newspaper Type</label><span>${newspaperType}</span></div>
+        <div class="d-item"><label>Ad Type</label><span>${adType}</span></div>
+        <div class="d-item"><label>Ad Format</label><span>${adFormat || "—"}</span></div>
+        <div class="d-item"><label>Category</label><span>${category || "—"}</span></div>
+        <div class="d-item"><label>Color Preference</label><span>${colorPref || "—"}</span></div>
+      </div>
     </div>
   </div>
 
   <!-- Estimates -->
-  <div class="sec-label">Campaign Estimates</div>
-  <div class="hero-row">
-    <div class="hero-card h-red">
-      <div class="hero-lbl">Total Cost</div>
-      <div class="hero-val red">${finalCost}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Estimates</div>
+    <div class="hero-row">
+      <div class="hero-card h-red">
+        <div class="hero-lbl">Estimated Cost</div>
+        <div class="hero-val red">${finalCost}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Estimated Reach</div>
+        <div class="hero-val">${reach} readers</div>
+      </div>
     </div>
-    <div class="hero-card h-blue">
-      <div class="hero-lbl">Estimated Reach</div>
-      <div class="hero-val">${reach}</div>
+
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>Cost Per Thousand (CPT)</label><span>${cpt}</span></div>
+      </div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Cost Per Thousand (CPT)</label><span>${cpt}</span></div>
-    </div>
-  </div>`;
+  ${buildBreakdownTable(est.breakdown)}`;
 }
 
 function buildRadioSection(fd: CampaignFormData, est: CampaignEstimates): string {
@@ -500,32 +535,69 @@ function buildRadioSection(fd: CampaignFormData, est: CampaignEstimates): string
   const audience = esc(fd.audience || "");
   const budget = fd.budget ? `₹${fd.budget.toLocaleString("en-IN")}` : "—";
   const reach = est.radioEstimatedReach ? est.radioEstimatedReach.toLocaleString("en-IN") : "—";
+  const totalSlots = est.totalSlots || slots * 30; // Approximate based on duration
+  const impressions = est.radioEstimatedReach || 0;
 
   return `
   <!-- Campaign Configuration -->
-  <div class="sec-label">Campaign Configuration</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>City</label><span>${targetCity}</span></div>
-      <div class="d-item"><label>Radio Station</label><span>${radioStation}</span></div>
-      <div class="d-item"><label>Duration</label><span>${duration}</span></div>
-      <div class="d-item"><label>Slots Per Day</label><span>${slots}</span></div>
-      <div class="d-item d-full"><label>Target Audience</label><span>${audience}</span></div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Configuration</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>City</label><span>${targetCity}</span></div>
+        <div class="d-item"><label>Radio Station</label><span>${radioStation}</span></div>
+        <div class="d-item"><label>Duration</label><span>${duration}</span></div>
+        <div class="d-item"><label>Slots Per Day</label><span>${slots}</span></div>
+        <div class="d-item d-full"><label>Target Audience</label><span>${audience}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected Station & City -->
+  <div class="sec-wrapper">
+    <div class="sec-label">Selected Station & City</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item d-full"><label>Station & City</label><span>${radioStation} - ${targetCity}</span></div>
+        <div class="d-item d-full"><label>Estimated Cost</label><span>${budget}</span></div>
+      </div>
     </div>
   </div>
 
   <!-- Estimates -->
-  <div class="sec-label">Campaign Estimates</div>
-  <div class="hero-row">
-    <div class="hero-card h-red">
-      <div class="hero-lbl">Budget</div>
-      <div class="hero-val red">${budget}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Estimates</div>
+    <div class="hero-row">
+      <div class="hero-card h-red">
+        <div class="hero-lbl">Estimated Cost</div>
+        <div class="hero-val red">${budget}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Total Slots</div>
+        <div class="hero-val">${totalSlots}</div>
+      </div>
     </div>
-    <div class="hero-card h-blue">
-      <div class="hero-lbl">Estimated Reach</div>
-      <div class="hero-val">${reach}</div>
+
+    <div class="hero-row">
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Slots Per Day</div>
+        <div class="hero-val">${slots}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Campaign Duration</div>
+        <div class="hero-val">${duration}</div>
+      </div>
     </div>
-  </div>`;
+
+    ${impressions > 0 ? `
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item d-full"><label>Total Campaign Impressions</label><span>${impressions >= 1000000 ? (impressions / 1000000).toFixed(1) + 'M' : (impressions / 1000).toFixed(0) + 'K'}</span></div>
+      </div>
+    </div>` : ''}
+  </div>
+
+  ${buildBreakdownTable(est.breakdown)}`;
 }
 
 function buildCTVSection(fd: CampaignFormData, est: CampaignEstimates): string {
@@ -542,39 +614,49 @@ function buildCTVSection(fd: CampaignFormData, est: CampaignEstimates): string {
 
   return `
   <!-- Campaign Configuration -->
-  <div class="sec-label">Campaign Configuration</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item d-full"><label>Target Cities</label>${chips(cities, "chip-blue", "Not selected")}</div>
-      <div class="d-item d-full"><label>Platforms</label>${chips(platforms, "chip-red", "Not selected")}</div>
-      <div class="d-item"><label>Duration</label><span>${duration}</span></div>
-      <div class="d-item"><label>Objective</label><span>${objective}</span></div>
-      <div class="d-item"><label>Age Group</label><span>${ageGroup}</span></div>
-      <div class="d-item"><label>Gender</label><span>${gender}</span></div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Configuration</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item d-full"><label>Target Cities</label>${chips(cities, "chip-blue", "Not selected")}</div>
+        <div class="d-item d-full"><label>Platforms</label>${chips(platforms, "chip-red", "Not selected")}</div>
+        <div class="d-item"><label>Duration</label><span>${duration}</span></div>
+        <div class="d-item"><label>Objective</label><span>${objective}</span></div>
+        <div class="d-item"><label>Age Group</label><span>${ageGroup}</span></div>
+        <div class="d-item"><label>Gender</label><span>${gender}</span></div>
+      </div>
     </div>
   </div>
 
   <!-- Estimates -->
-  <div class="sec-label">Campaign Estimates</div>
-  <div class="hero-row">
-    <div class="hero-card h-red">
-      <div class="hero-lbl">Budget</div>
-      <div class="hero-val red">${budget}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Estimates</div>
+    <div class="hero-row">
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Estimated Impressions</div>
+        <div class="hero-val">${impressions}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Estimated Reach</div>
+        <div class="hero-val">${reach}</div>
+      </div>
     </div>
-    <div class="hero-card h-blue">
-      <div class="hero-lbl">Estimated Reach</div>
-      <div class="hero-val">${reach}</div>
+
+    <div class="hero-row">
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Average CPM</div>
+        <div class="hero-val">${cpm}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Completion Rate</div>
+        <div class="hero-val">85-95%</div>
+      </div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Estimated Impressions</label><span>${impressions}</span></div>
-      <div class="d-item"><label>Average CPM</label><span>${cpm}</span></div>
-    </div>
-  </div>
+  ${buildPlatformBreakdown(est.platformBreakdown, cities.length)}
 
-  ${buildPlatformBreakdown(est.platformBreakdown)}`;
+  ${buildCityPlatformBreakdown(est.cityPlatformBreakdown, cities)}`;
 }
 
 function buildDOOHSection(fd: CampaignFormData, est: CampaignEstimates): string {
@@ -589,35 +671,41 @@ function buildDOOHSection(fd: CampaignFormData, est: CampaignEstimates): string 
 
   return `
   <!-- Campaign Configuration -->
-  <div class="sec-label">Campaign Configuration</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item d-full"><label>Cities</label>${chips(cities, "chip-blue", "Not selected")}</div>
-      <div class="d-item"><label>Venue Type</label><span>${venueType}</span></div>
-      <div class="d-item"><label>Screen Type</label><span>${screenType}</span></div>
-      <div class="d-item"><label>Screen Size</label><span>${screenSize}</span></div>
-      <div class="d-item"><label>Duration</label><span>${duration}</span></div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Configuration</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item d-full"><label>Cities</label>${chips(cities, "chip-blue", "Not selected")}</div>
+        <div class="d-item"><label>Venue Type</label><span>${venueType}</span></div>
+        <div class="d-item"><label>Screen Type</label><span>${screenType}</span></div>
+        <div class="d-item"><label>Screen Size</label><span>${screenSize}</span></div>
+        <div class="d-item"><label>Duration</label><span>${duration}</span></div>
+      </div>
     </div>
   </div>
 
   <!-- Estimates -->
-  <div class="sec-label">Campaign Estimates</div>
-  <div class="hero-row">
-    <div class="hero-card h-red">
-      <div class="hero-lbl">Campaign Cost</div>
-      <div class="hero-val red">${cost}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Estimates</div>
+    <div class="hero-row">
+      <div class="hero-card h-red">
+        <div class="hero-lbl">Campaign Cost</div>
+        <div class="hero-val red">${cost}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Estimated Reach</div>
+        <div class="hero-val">${reach}</div>
+      </div>
     </div>
-    <div class="hero-card h-blue">
-      <div class="hero-lbl">Estimated Reach</div>
-      <div class="hero-val">${reach}</div>
+
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>Cost Per Thousand (CPT)</label><span>${cpt}</span></div>
+      </div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Cost Per Thousand (CPT)</label><span>${cpt}</span></div>
-    </div>
-  </div>`;
+  ${buildBreakdownTable(est.breakdown)}`;
 }
 
 function buildProgrammaticSection(fd: CampaignFormData, est: CampaignEstimates): string {
@@ -635,36 +723,40 @@ function buildProgrammaticSection(fd: CampaignFormData, est: CampaignEstimates):
 
   return `
   <!-- Campaign Configuration -->
-  <div class="sec-label">Campaign Configuration</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Location</label><span>${location}</span></div>
-      <div class="d-item d-full"><label>Channels</label>${chips(channels, "chip-red", "Not selected")}</div>
-      <div class="d-item"><label>Duration</label><span>${duration}</span></div>
-      <div class="d-item"><label>Age Group</label><span>${ageGroup}</span></div>
-      <div class="d-item"><label>Gender</label><span>${gender}</span></div>
-      <div class="d-item d-full"><label>Interests</label>${chips(interests, "chip-blue", "Not specified")}</div>
-      <div class="d-item d-full"><label>Audience Segments</label>${chips(segments, "chip-blue", "Not specified")}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Configuration</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>Location</label><span>${location}</span></div>
+        <div class="d-item d-full"><label>Channels</label>${chips(channels, "chip-red", "Not selected")}</div>
+        <div class="d-item"><label>Duration</label><span>${duration}</span></div>
+        <div class="d-item"><label>Age Group</label><span>${ageGroup}</span></div>
+        <div class="d-item"><label>Gender</label><span>${gender}</span></div>
+        <div class="d-item d-full"><label>Interests</label>${chips(interests, "chip-blue", "Not specified")}</div>
+        <div class="d-item d-full"><label>Audience Segments</label>${chips(segments, "chip-blue", "Not specified")}</div>
+      </div>
     </div>
   </div>
 
   <!-- Estimates -->
-  <div class="sec-label">Campaign Estimates</div>
-  <div class="hero-row">
-    <div class="hero-card h-red">
-      <div class="hero-lbl">Budget</div>
-      <div class="hero-val red">${budget}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Estimates</div>
+    <div class="hero-row">
+      <div class="hero-card h-red">
+        <div class="hero-lbl">Budget</div>
+        <div class="hero-val red">${budget}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Estimated Reach</div>
+        <div class="hero-val">${reach}</div>
+      </div>
     </div>
-    <div class="hero-card h-blue">
-      <div class="hero-lbl">Estimated Reach</div>
-      <div class="hero-val">${reach}</div>
-    </div>
-  </div>
 
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Total Impressions</label><span>${impressions}</span></div>
-      <div class="d-item"><label>Average CPM</label><span>${cpm}</span></div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>Total Impressions</label><span>${impressions}</span></div>
+        <div class="d-item"><label>Average CPM</label><span>${cpm}</span></div>
+      </div>
     </div>
   </div>
 
@@ -682,31 +774,35 @@ function buildIPLSection(fd: CampaignFormData, est: CampaignEstimates): string {
 
   return `
   <!-- Campaign Configuration -->
-  <div class="sec-label">Campaign Configuration</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item"><label>Match Format</label><span>${matchFormat}</span></div>
-      <div class="d-item"><label>Number of Matches</label><span>${matchCount}</span></div>
-      <div class="d-item"><label>Campaign Objective</label><span>${objective}</span></div>
-      <div class="d-item d-full"><label>Target Teams</label>${chips(teams, "chip-blue", "All Teams")}</div>
-      <div class="d-item d-full"><label>Media Types & Ad Formats</label>${chips(mediaTypes, "chip-red", "Not Selected")}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Configuration</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item"><label>Match Format</label><span>${matchFormat}</span></div>
+        <div class="d-item"><label>Number of Matches</label><span>${matchCount}</span></div>
+        <div class="d-item"><label>Campaign Objective</label><span>${objective}</span></div>
+        <div class="d-item d-full"><label>Target Teams</label>${chips(teams, "chip-blue", "All Teams")}</div>
+        <div class="d-item d-full"><label>Media Types & Ad Formats</label>${chips(mediaTypes, "chip-red", "Not Selected")}</div>
+      </div>
     </div>
   </div>
 
   <!-- Estimates -->
-  <div class="sec-label">Campaign Estimates</div>
-  <div class="hero-row">
-    <div class="hero-card h-red">
-      <div class="hero-lbl">Estimated Budget</div>
-      <div class="hero-val red">${budget}</div>
-    </div>
-    <div class="hero-card h-blue">
-      <div class="hero-lbl">Estimated Reach</div>
-      <div class="hero-val">${reach}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Estimates</div>
+    <div class="hero-row">
+      <div class="hero-card h-red">
+        <div class="hero-lbl">Estimated Budget</div>
+        <div class="hero-val red">${budget}</div>
+      </div>
+      <div class="hero-card h-blue">
+        <div class="hero-lbl">Estimated Reach</div>
+        <div class="hero-val">${reach}</div>
+      </div>
     </div>
   </div>
 
-  ${buildBreakdownTable(est.breakdown)}`;
+  ${buildBudgetBreakdown(est.breakdown)}`;
 }
 
 function buildBudgetSection(fd: CampaignFormData, est: CampaignEstimates): string {
@@ -722,26 +818,30 @@ function buildBudgetSection(fd: CampaignFormData, est: CampaignEstimates): strin
 
   return `
   <!-- Campaign Configuration -->
-  <div class="sec-label">Campaign Configuration</div>
-  <div class="card">
-    <div class="d-grid">
-      <div class="d-item d-full"><label>Media Types</label>${chips(mediaTypes, "chip-red", "Not selected")}</div>
-      <div class="d-item d-full"><label>Target Locations</label>${chips(locations, "chip-blue", "Not selected")}</div>
-      <div class="d-item"><label>Weekly Duration</label><span>${weeklyDuration} weeks</span></div>
-      <div class="d-item"><label>Monthly Duration</label><span>${monthlyDuration} months</span></div>
-      <div class="d-item"><label>Brand Stage</label><span>${brandStage}</span></div>
-      <div class="d-item"><label>Campaign Objective</label><span>${objective}</span></div>
-      <div class="d-item"><label>Target Reach</label><span>${targetReach}</span></div>
-      <div class="d-item"><label>Age Group</label><span>${ageGroup}</span></div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Configuration</div>
+    <div class="card">
+      <div class="d-grid">
+        <div class="d-item d-full"><label>Media Types</label>${chips(mediaTypes, "chip-red", "Not selected")}</div>
+        <div class="d-item d-full"><label>Target Locations</label>${chips(locations, "chip-blue", "Not selected")}</div>
+        <div class="d-item"><label>Weekly Duration</label><span>${weeklyDuration} weeks</span></div>
+        <div class="d-item"><label>Monthly Duration</label><span>${monthlyDuration} months</span></div>
+        <div class="d-item"><label>Brand Stage</label><span>${brandStage}</span></div>
+        <div class="d-item"><label>Campaign Objective</label><span>${objective}</span></div>
+        <div class="d-item"><label>Target Reach</label><span>${targetReach}</span></div>
+        <div class="d-item"><label>Age Group</label><span>${ageGroup}</span></div>
+      </div>
     </div>
   </div>
 
   <!-- Estimates -->
-  <div class="sec-label">Campaign Estimates</div>
-  <div class="hero-row">
-    <div class="hero-card h-red">
-      <div class="hero-lbl">Total Budget</div>
-      <div class="hero-val red">${budget}</div>
+  <div class="sec-wrapper">
+    <div class="sec-label">Campaign Estimates</div>
+    <div class="hero-row">
+      <div class="hero-card h-red">
+        <div class="hero-lbl">Total Budget</div>
+        <div class="hero-val red">${budget}</div>
+      </div>
     </div>
   </div>
 
@@ -806,29 +906,71 @@ function buildBreakdownTable(breakdown?: Array<any>): string {
     .join("");
 
   return `
-  <div class="breakdown-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Media Type</th>
-          <th>Ad Format</th>
-          <th>Matches</th>
-          <th>Reach</th>
-          <th>Cost</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-      <tfoot>
-        <tr>
-          <td colspan="4">Total Estimated Budget</td>
-          <td>${crFmt(totalCost)}</td>
-        </tr>
-      </tfoot>
-    </table>
+  <div class="sec-wrapper">
+    <div class="breakdown-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Media Type</th>
+            <th>Ad Format</th>
+            <th>Matches</th>
+            <th>Reach</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Total Estimated Budget</td>
+            <td>${crFmt(totalCost)}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   </div>`;
 }
 
-function buildPlatformBreakdown(platformBreakdown?: Array<any>): string {
+/** Build budget breakdown as shown in IPL UI */
+function buildBudgetBreakdown(breakdown?: Array<any>): string {
+  if (!breakdown || breakdown.length === 0) return "";
+
+  const totalCost = breakdown.reduce((s, x) => s + (x.cost || 0), 0);
+  const crFmt = (v: number) => `₹${(v / 1_00_00_000).toFixed(2)}Cr`;
+
+  const rows = breakdown
+    .map(
+      (b) => `
+      <tr>
+        <td>
+          <div class="td-main">${esc(b.mediaType)}</div>
+          <div class="td-sub">${esc(b.format)}</div>
+        </td>
+        <td>
+          <div class="td-sub">${crFmt(b.cost)}</div>
+          <div class="td-sub">Reach: ${(b.reach || 0).toLocaleString()}</div>
+        </td>
+      </tr>`
+    )
+    .join("");
+
+  return `
+  <div class="sec-wrapper">
+    <div class="sec-label">Budget Breakdown</div>
+    <div class="breakdown-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Media Type</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function buildPlatformBreakdown(platformBreakdown?: Array<any>, cityCount?: number): string {
   if (!platformBreakdown || platformBreakdown.length === 0) return "";
 
   const rows = platformBreakdown
@@ -836,29 +978,30 @@ function buildPlatformBreakdown(platformBreakdown?: Array<any>): string {
       (pb) => `
       <tr>
         <td><div class="td-main">${esc(pb.platform)}</div></td>
-        <td>${pb.finalCPM ? `₹${pb.finalCPM}` : "—"}</td>
-        <td>${pb.platformBudget ? `₹${pb.platformBudget.toLocaleString("en-IN")}` : "—"}</td>
-        <td>${pb.platformImpressions ? pb.platformImpressions.toLocaleString("en-IN") : "—"}</td>
-        <td>${pb.platformReach ? pb.platformReach.toLocaleString("en-IN") : "—"}</td>
+        <td>
+          <div class="td-sub">Estimated CPM: ₹${pb.finalCPM?.toLocaleString() || '0'}</div>
+          <div class="td-sub">Estimated Budget: ₹${pb.platformBudget?.toLocaleString() || '0'}</div>
+          <div class="td-sub">Estimated Impressions: ${pb.platformImpressions?.toLocaleString() || '0'}</div>
+          <div class="td-sub">Estimated Reach: ${pb.platformReach?.toLocaleString() || '0'}</div>
+        </td>
       </tr>`
     )
     .join("");
 
   return `
-  <div class="sec-label">Platform Breakdown</div>
-  <div class="breakdown-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Platform</th>
-          <th>CPM</th>
-          <th>Budget</th>
-          <th>Impressions</th>
-          <th>Reach</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
+  <div class="sec-wrapper">
+    <div class="sec-label">Platform Breakdown (Across ${cityCount || 0} Cities)</div>
+    <div class="breakdown-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
   </div>`;
 }
 
@@ -881,22 +1024,24 @@ function buildChannelBreakdown(channelBreakdown?: Array<any>): string {
     .join("");
 
   return `
-  <div class="sec-label">Channel Breakdown</div>
-  <div class="breakdown-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Channel</th>
-          <th>CPM</th>
-          <th>Impressions</th>
-          <th>Reach</th>
-          <th>Allocation</th>
-          <th>CTR</th>
-          <th>Conversions</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
+  <div class="sec-wrapper">
+    <div class="sec-label">Channel Breakdown</div>
+    <div class="breakdown-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>CPM</th>
+            <th>Impressions</th>
+            <th>Reach</th>
+            <th>Allocation</th>
+            <th>CTR</th>
+            <th>Conversions</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
   </div>`;
 }
 
@@ -917,19 +1062,65 @@ function buildBudgetAllocation(budgetAllocation?: Array<any>): string {
     .join("");
 
   return `
-  <div class="sec-label">Budget Allocation</div>
-  <div class="breakdown-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Media</th>
-          <th>Allocation</th>
-          <th>Reach</th>
-          <th>CPM</th>
-          <th>Suggested Spend</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
+  <div class="sec-wrapper">
+    <div class="sec-label">Budget Allocation</div>
+    <div class="breakdown-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Media</th>
+            <th>Allocation</th>
+            <th>Reach</th>
+            <th>CPM</th>
+            <th>Suggested Spend</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function buildCityPlatformBreakdown(cityPlatformBreakdown?: Array<any>, cities?: string[]): string {
+  if (!cityPlatformBreakdown || cityPlatformBreakdown.length === 0 || !cities || cities.length === 0) return "";
+
+  const citySections = cities.map(city => {
+    const cityData = cityPlatformBreakdown.filter((cp: any) => cp.city === city);
+    if (cityData.length === 0) return '';
+
+    const platformRows = cityData.map((cp: any) => `
+      <tr>
+        <td><div class="td-main">${esc(cp.platform)}</div><div class="td-sub">Estimated CPM: ₹${cp.cpm}</div></td>
+        <td>
+          <div class="td-sub">Budget: ₹${cp.allocatedBudget?.toLocaleString() || '0'}</div>
+          <div class="td-sub">${cp.impressions?.toLocaleString() || '0'} impressions / ${cp.estimatedGrossReach?.toLocaleString() || '0'} reach</div>
+        </td>
+      </tr>
+    `).join('');
+
+    return `
+      <div class="sec-wrapper">
+        <div class="card" style="margin-bottom: 16px;">
+          <div style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 12px; border-left: 4px solid #dc2626; padding-left: 12px;">${esc(city)}</div>
+          <div class="breakdown-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>${platformRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+  <div class="sec-wrapper">
+    <div class="sec-label">Detailed Estimates</div>
+    ${citySections}
   </div>`;
 }
