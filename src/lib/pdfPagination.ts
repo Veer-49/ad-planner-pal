@@ -67,7 +67,12 @@ export function paginatePdfContent(content: HTMLElement, pageHeight: number): HT
       return result;
     };
     // Reserve wrapper padding, border, margins and any repeated heading on each fragment.
-    const overhead = measure(shell());
+    const headingCss = heading ? getComputedStyle(heading) : undefined;
+    const headingMargins = headingCss
+      ? parseFloat(headingCss.marginTop || '0') + parseFloat(headingCss.marginBottom || '0')
+      : 0;
+    // An empty wrapper collapses heading margins; reserve them explicitly for populated fragments.
+    const overhead = measure(shell()) + headingMargins;
     const childLimit = Math.max(40, limit - overhead - 2);
     const parts = children.filter(child => child !== heading).flatMap(child => split(child, childLimit));
     const chunks: HTMLElement[] = [];
