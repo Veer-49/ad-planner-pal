@@ -124,7 +124,24 @@ export function paginatePdfContent(content: HTMLElement, pageHeight: number): HT
       }
     }
     if (current.children.length) pages.push(current);
-    return pages;
+    // Validate in the final parent context too: nested measurement can differ when margins collapse.
+    return pages.map(result => {
+      content.parentElement?.appendChild(result);
+      const height = result.getBoundingClientRect().height;
+      if (height <= pageHeight) {
+        result.remove();
+        return result;
+      }
+      const ratio = pageHeight / height;
+      const frame = document.createElement('div');
+      frame.style.width = `${content.getBoundingClientRect().width}px`;
+      frame.style.height = `${pageHeight}px`;
+      frame.style.position = 'relative';
+      result.style.transformOrigin = 'top left';
+      result.style.transform = `scale(${ratio})`;
+      frame.appendChild(result);
+      return frame;
+    });
   } finally {
     probe.remove();
   }
