@@ -11,6 +11,7 @@
 
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas-pro';
+import { paginatePdfContent } from './pdfPagination';
 
 export interface CampaignFormData {
   name?: string;
@@ -174,8 +175,7 @@ export async function generateCampaignPdf(
     pdf.text('We Promote Your Brand...!!', pageWidth / 2, pageHeight / 2 + 10, { align: 'center' });
   }
 
-  // Page 2: Estimate Content (may span multiple pages)
-  pdf.addPage();
+  // Middle pages: lay out whole sections before capturing each page separately.
   const container = document.createElement("div");
   container.style.cssText =
     "position:fixed;top:-9999px;left:-9999px;width:794px;height:auto;background:#f8fafc;";
@@ -183,40 +183,32 @@ export async function generateCampaignPdf(
   document.body.appendChild(container);
 
   try {
-    // Wait for content to render
-    await new Promise(resolve => setTimeout(resolve, 100));
-
-    // Use html2canvas to capture the content
-    const canvas = await html2canvas(container, {
-      scale: 2,
-      useCORS: true,
-      logging: false,
-      windowWidth: 794,
-    });
-
-    const imgData = canvas.toDataURL('image/png');
+    await document.fonts.ready;
+    const content = container.querySelector<HTMLElement>('.content');
+    if (!content) throw new Error('Estimate content is missing');
     const imgWidth = pageWidth - 20;
-    const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-    // Add content to PDF with proper pagination
-    let heightLeft = imgHeight;
-    let position = 10;
-
-    pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
-    heightLeft -= pageHeight;
-
-    while (heightLeft > 0) {
-      position = heightLeft - imgHeight;
+    const pageHeightPx = Math.floor((pageHeight - 20) * 794 / imgWidth);
+    const pages = paginatePdfContent(content, pageHeightPx);
+    content.remove();
+    for (const page of pages) {
+      container.appendChild(page);
+      const canvas = await html2canvas(page, {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        windowWidth: 794,
+      });
       pdf.addPage();
-      pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
+      const imgHeight = canvas.height * imgWidth / canvas.width;
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 10, 10, imgWidth, imgHeight);
+      page.remove();
     }
   } finally {
     // Clean up
     document.body.removeChild(container);
   }
 
-  // Page 3: Thank You Image (Full Page)
+  // Last page: always a separate, fixed thank-you page.
   pdf.addPage();
   try {
     const thankYouImg = await loadImage('/thankyou.png');
@@ -322,6 +314,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 .d-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
 .d-item label { display: block; font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
 .d-item span  { font-size: 13px; font-weight: 600; color: #1e293b; }
+.d-item { min-width: 0; overflow-wrap: anywhere; }
 .d-full { grid-column: 1 / -1; }
 
 /* Chips */

@@ -6,6 +6,8 @@ import { DOOHPlanner } from "@/components/site/DOOHPlanner";
 export const Route = createFileRoute("/dooh-planner")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "DOOH Planner — SmartAds Tools" },
       { name: "description", content: "Plan & Estimate Your DOOH Campaign in Minutes. SmartAds DOOH Planner lets you target by city, venue, screen type, and more." },
       { property: "og:title", content: "DOOH Planner — SmartAds Tools" },

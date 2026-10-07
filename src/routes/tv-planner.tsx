@@ -13,6 +13,8 @@ import { ArrowLeft } from "lucide-react";
 export const Route = createFileRoute("/tv-planner")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "TV Advertising Tool — SmartAds Tools" },
       { name: "description", content: "Master Indian TV advertising formats with interactive visualizer and comprehensive format guide." },
       { property: "og:title", content: "TV Advertising Tool — SmartAds Tools" },

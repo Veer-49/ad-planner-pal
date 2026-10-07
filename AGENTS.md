@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Shared estimate PDFs paginate measured DOM blocks before rendering each page, keeping cards intact and repeating headers for oversized tables; screenshot slicing cannot honor page-break rules.

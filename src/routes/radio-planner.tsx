@@ -6,6 +6,8 @@ import { RadioPlanner } from "@/components/site/RadioPlanner";
 export const Route = createFileRoute("/radio-planner")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Radio Planner — SmartAds Tools" },
       { name: "description", content: "Plan optimized radio campaigns in minutes, powered by AI and industry experts." },
       { property: "og:title", content: "Radio Planner — SmartAds Tools" },
