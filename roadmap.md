@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Fix shared PDF pagination: intact estimate cards/rows, repeated table headings, fixed cover and closing pages; verify multi-location downloads.
+- [x] Fix shared PDF pagination: intact estimate cards/rows, repeated table headings, fixed cover and closing pages; verified real four-city CTV download, oversized tables, all seven PDF generators, and clean build.
 
 - [x] Apply the light sky-blue, white, and SmartAds red token system globally.
 - [x] Replace serif and monospace styling with Roboto across all pages.
