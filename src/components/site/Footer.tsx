@@ -1,23 +1,24 @@
 import { MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function Footer() {
   return (
     <footer
       id="contact"
-      className="w-full bg-[#C4E3EB] text-black"
+      className="w-full bg-[var(--footer-background)] text-foreground"
     >
-      <div className="mx-auto max-w-[1280px] px-9 py-5">
-        <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.95fr_1.1fr]">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-[1.15fr_0.95fr_1.1fr] xl:gap-0">
 
           {/* ================= LEFT : SMART STUDIO ================= */}
-          <div className="pr-12 md:border-r md:border-white/50">
+          <div className="min-w-0 md:pr-6 md:border-r md:border-background/50 xl:pr-10">
             <h3 className="text-[18px] font-semibold tracking-wide">
               SMART STUDIO
             </h3>
 
             <div className="mt-1 mb-3 h-[2px] w-full bg-[#ff1e2d]" />
 
-            <div className="grid grid-cols-2 gap-x-10">
+            <div className="grid grid-cols-2 gap-x-4">
               <ul className="space-y-[6px] text-[14px] leading-[1.45]">
                 <li>
                   <a href="https://smartads.in/" className="hover:text-[#ff1e2d]">
@@ -102,14 +103,14 @@ export function Footer() {
           </div>
 
           {/* ================= MIDDLE : GET IN TOUCH ================= */}
-          <div className="px-12 md:border-r md:border-white/50">
+          <div className="min-w-0 xl:px-8 xl:border-r xl:border-background/50">
             <h3 className="text-[18px] font-semibold tracking-wide">
               GET IN TOUCH
             </h3>
 
             <div className="mt-1 mb-3 h-[2px] w-[220px] max-w-full bg-[#ff1e2d]" />
 
-            <div className="space-y-0 text-[14px] leading-[1.45]">
+            <div className="space-y-1 break-words text-[14px] leading-[1.45]">
               <p>CALL: +91 900 400 1000</p>
               <p>Landline: +91 22 4567 0088</p>
               <p>Email: support@smartads.in</p>
@@ -135,7 +136,7 @@ export function Footer() {
           </div>
 
           {/* ================= RIGHT : NEWSLETTER ================= */}
-          <div className="pl-12">
+          <div className="min-w-0 md:col-span-2 xl:col-span-1 xl:pl-8">
             <h3 className="text-[18px] font-semibold tracking-wide">
               NEWSLETTER SIGNUP
             </h3>
@@ -148,19 +149,20 @@ export function Footer() {
               update with the latest news from us.
             </p>
 
-            <div className="mt-8 flex h-[29px] w-full max-w-[420px]">
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] w-full max-w-[420px] gap-2">
               <input
                 type="email"
                 placeholder="your.address@email.com"
-                className="min-w-0 flex-1 border border-[#ff1e2d] bg-white px-3 text-[13px] text-black outline-none placeholder:text-gray-500"
+                aria-label="Newsletter email"
+                className="min-h-11 min-w-0 w-full border border-primary bg-background px-3 text-base text-foreground outline-none placeholder:text-muted-foreground"
               />
 
-              <button
+              <Button
                 type="button"
-                className="w-[73px] bg-[#ff1e2d] text-[12px] font-semibold text-white hover:bg-[#e81726]"
+                className="shrink-0 px-3 text-xs"
               >
                 JOIN US
-              </button>
+              </Button>
             </div>
 
             <p className="mt-3 text-[14px] font-semibold">
@@ -172,7 +174,7 @@ export function Footer() {
 
       {/* ================= COPYRIGHT ================= */}
       <div className="border-t border-white/40">
-        <div className="mx-auto max-w-[1280px] px-9 py-3">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
           <p className="text-[11px]">
             © {new Date().getFullYear()} SmartAds. All rights reserved.
           </p>
