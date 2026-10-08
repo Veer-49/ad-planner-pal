@@ -1505,7 +1505,7 @@ export function BudgetEstimator() {
                 {/* Locations */}
                 <div>
                   <Label>Select Locations</Label>
-                  <div className="grid grid-cols-3 gap-4 mt-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-2">
                     {locations.map((location) => (
                       <div key={location} className="flex items-center space-x-2">
                         <Checkbox
@@ -1794,7 +1794,7 @@ export function BudgetEstimator() {
           </div>
 
           <Tabs defaultValue="tips" className="w-full">
-            <TabsList className="grid w-full grid-cols-4 max-w-4xl mx-auto">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 max-w-4xl mx-auto">
               <TabsTrigger value="tips">Tips</TabsTrigger>
               <TabsTrigger value="media-costs">Media Costs</TabsTrigger>
               <TabsTrigger value="glossary">Glossary</TabsTrigger>

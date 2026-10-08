@@ -7,5 +7,5 @@
 - [x] Redesign the shared header, footer, homepage sections, cards, buttons, and tool-page headings.
 - [x] Restyle existing forms, filters, panels, and tables globally without changing behavior or data.
 - [x] Fix the existing route type error and complete required page metadata.
-- [ ] Verify desktop and mobile layouts and confirm a clean build.
+- [ ] Verify all pages at phone, tablet, laptop and wide-desktop widths; fix overflow, crowded controls, menus and forms; confirm a clean build.
 - [x] Add tailored preview content and two-step enquiry forms to the three upcoming tools.

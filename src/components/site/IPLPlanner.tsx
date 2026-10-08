@@ -938,7 +938,7 @@ export function IPLPlanner() {
                       <div className="text-sm font-medium">Please Note: The rates shown are indicative for IPL 2026 and may vary each year based on market conditions and team performance.</div>
                       <div className="text-sm mt-1">For more accurate and competitive rates, call us at 9004001000 and we'll get you the latest rates with the best deals! 😊</div>
                     </div>
-                    <div className="flex gap-4">
+                    <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
                       <DownloadEstimatePdfButton
                         toolType="ipl"
                         formData={formData}

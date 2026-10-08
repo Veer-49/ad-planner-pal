@@ -1551,7 +1551,7 @@ export function DOOHPlanner() {
             <Card className="mb-4 bg-white bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
               <CardContent className="pt-8 pb-8 text-center">
                 <div className="text-sm text-muted-foreground mb-2 uppercase tracking-wider">Final Campaign Cost</div>
-                <div className="text-5xl font-bold text-primary mb-2">₹{estimate.estimatedCost.toLocaleString()}</div>
+                <div className="text-3xl sm:text-4xl lg:text-5xl break-words font-bold text-primary mb-2">₹{estimate.estimatedCost.toLocaleString()}</div>
                 <div className="text-sm text-muted-foreground">Estimated total investment for your DOOH campaign</div>
               </CardContent>
             </Card>
@@ -1590,7 +1590,7 @@ export function DOOHPlanner() {
               </Card>
             </div>
 
-            <div className="text-center mt-6 flex gap-4 justify-center">
+            <div className="text-center mt-6 grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
               <Button onClick={() => setShowEstimate(false)} variant="outline">
                 Modify Campaign Parameters
               </Button>

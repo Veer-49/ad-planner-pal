@@ -277,17 +277,17 @@ export function UpcomingToolExperience({ kind }: { kind: ToolKind }) {
           </div>
 
           <div id="preview" className="scroll-mt-24 overflow-hidden rounded-lg border border-border bg-card shadow-md">
-            <div className="flex items-center justify-between border-b border-border bg-smartads-blue-soft px-5 py-4 md:px-7">
-              <div>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-smartads-blue-soft px-5 py-4 md:px-7">
+              <div className="min-w-0">
                 <p className="text-sm font-bold uppercase text-foreground">{config.previewTitle}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{config.previewSubtitle}</p>
               </div>
-              <span className="rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary">Preview</span>
+              <span className="shrink-0 rounded-full bg-background px-3 py-1 text-xs font-semibold text-primary">Preview</span>
             </div>
             <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
               <div className="border-b border-border p-5 md:border-b-0 md:border-r md:p-7">
                 {config.previewRows.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between border-b border-border py-3 last:border-0">
+                  <div key={row.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border py-3 last:border-0">
                     <span className="text-sm text-muted-foreground">{row.label}</span>
                     <span className="text-sm font-semibold">{row.value}</span>
                   </div>
@@ -301,7 +301,7 @@ export function UpcomingToolExperience({ kind }: { kind: ToolKind }) {
                     </div>
                   ))}
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {config.stats.map((stat) => (
                     <div key={stat.label} className="border-t-2 border-primary pt-3">
                       <div className="text-lg font-bold text-foreground md:text-xl">{stat.value}</div>
