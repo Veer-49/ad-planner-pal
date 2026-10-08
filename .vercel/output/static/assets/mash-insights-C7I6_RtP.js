@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./button-FFV6VbHw.js";import{o as n}from"./index-B5aVToKs.js";import{t as r}from"./UpcomingToolExperience-C_XJWOC_.js";var i=n();function a(){return(0,i.jsxs)(`div`,{className:`flex min-h-screen flex-col`,children:[(0,i.jsx)(t,{}),(0,i.jsx)(`main`,{className:`flex-1`,children:(0,i.jsx)(r,{kind:`insights`})}),(0,i.jsx)(e,{})]})}export{a as component};
