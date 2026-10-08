@@ -175,10 +175,17 @@ export async function generateCampaignPdf(
     pdf.text('We Promote Your Brand...!!', pageWidth / 2, pageHeight / 2 + 10, { align: 'center' });
   }
 
+  let bgImg: HTMLImageElement | null = null;
+  try {
+    bgImg = await loadImage('/pdf-bg.png');
+  } catch (error) {
+    console.warn('Could not load pdf-bg image:', error);
+  }
+
   // Middle pages: lay out whole sections before capturing each page separately.
   const container = document.createElement("div");
   container.style.cssText =
-    "position:fixed;top:-9999px;left:-9999px;width:794px;height:auto;background:#f8fafc;";
+    "position:fixed;top:-9999px;left:-9999px;width:794px;height:auto;background:transparent;";
   container.innerHTML = html;
   document.body.appendChild(container);
 
@@ -186,8 +193,8 @@ export async function generateCampaignPdf(
     await document.fonts.ready;
     const content = container.querySelector<HTMLElement>('.content');
     if (!content) throw new Error('Estimate content is missing');
-    const imgWidth = pageWidth - 20;
-    const pageHeightPx = Math.floor((pageHeight - 20) * 794 / imgWidth);
+    const imgWidth = pageWidth;
+    const pageHeightPx = Math.floor(pageHeight * 794 / pageWidth);
     const pages = paginatePdfContent(content, pageHeightPx);
     content.remove();
     for (const page of pages) {
@@ -196,11 +203,14 @@ export async function generateCampaignPdf(
         scale: 2,
         useCORS: true,
         logging: false,
+        backgroundColor: null,
         windowWidth: 794,
       });
       pdf.addPage();
-      const imgHeight = canvas.height * imgWidth / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 10, 10, imgWidth, imgHeight);
+      if (bgImg) {
+        pdf.addImage(bgImg.src, 'PNG', 0, 0, pageWidth, pageHeight);
+      }
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, pageWidth, pageHeight);
       page.remove();
     }
   } finally {
@@ -282,7 +292,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 ════════════════════════ */
 .content {
   width: 794px; min-height: 1123px;
-  background: #ffffff; padding: 40px 40px 40px;
+  background: transparent; padding: 130px 48px 140px 48px;
 }
 
 /* Section with label and content - prevent breaking */
@@ -294,17 +304,17 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 
 /* Section label */
 .sec-label {
-  font-size: 12px; font-weight: 800; color: #1e293b;
+  font-size: 13px; font-weight: 800; color: #0f172a;
   text-transform: uppercase; letter-spacing: 1px;
-  margin: 20px 0 12px; border-left: 4px solid #dc2626;
+  margin: 16px 0 12px; border-left: 4px solid #dc2626;
   padding-left: 12px;
 }
 
 /* Card */
 .card {
-  background: #ffffff; border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  background: rgba(255, 255, 255, 0.95); border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   padding: 20px 24px; margin-bottom: 16px;
   page-break-inside: avoid;
   break-inside: avoid;
@@ -312,8 +322,8 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 
 /* 2-col detail grid */
 .d-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
-.d-item label { display: block; font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-.d-item span  { font-size: 13px; font-weight: 600; color: #1e293b; }
+.d-item label { display: block; font-size: 10px; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.d-item span  { font-size: 13px; font-weight: 700; color: #0f172a; }
 .d-item { min-width: 0; overflow-wrap: anywhere; }
 .d-full { grid-column: 1 / -1; }
 
@@ -329,42 +339,42 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 /* Hero cards */
 .hero-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; page-break-inside: avoid; break-inside: avoid; }
 .hero-card {
-  background: #ffffff; border-radius: 8px;
-  border: 1px solid #e2e8f0; padding: 24px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  background: rgba(255, 255, 255, 0.95); border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.9); padding: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   page-break-inside: avoid;
   break-inside: avoid;
 }
 .hero-card.h-red  { border-top: 4px solid #dc2626; }
 .hero-card.h-blue { border-top: 4px solid #2563eb; }
-.hero-lbl  { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.hero-lbl  { font-size: 11px; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
 .hero-val  { font-size: 32px; font-weight: 900; color: #0f172a; }
 .hero-val.red { color: #dc2626; }
 
 /* Breakdown table */
 .breakdown-wrap {
-  background: #ffffff; border-radius: 8px;
-  border: 1px solid #e2e8f0; overflow: hidden;
+  background: rgba(255, 255, 255, 0.95); border-radius: 10px;
+  border: 1px solid rgba(226, 232, 240, 0.9); overflow: hidden;
   margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
   page-break-inside: avoid;
   break-inside: avoid;
 }
 .breakdown-wrap table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .breakdown-wrap thead th {
-  background: #f8fafc; color: #64748b;
-  text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px;
+  background: rgba(248, 250, 252, 0.95); color: #334155;
+  text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
   padding: 12px 16px; text-align: left;
   border-bottom: 2px solid #e2e8f0;
 }
 .breakdown-wrap thead th:last-child { text-align: right; }
-.breakdown-wrap tbody td { padding: 12px 16px; color: #1e293b; border-bottom: 1px solid #f1f5f9; }
+.breakdown-wrap tbody td { padding: 12px 16px; color: #0f172a; border-bottom: 1px solid #f1f5f9; }
 .breakdown-wrap tbody td:last-child { text-align: right; }
 .breakdown-wrap tbody tr:last-child td { border-bottom: none; }
-.td-main { font-weight: 700; }
-.td-sub  { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+.td-main { font-weight: 700; color: #0f172a; }
+.td-sub  { font-size: 10px; color: #64748b; margin-top: 2px; }
 .breakdown-wrap tfoot td {
-  padding: 14px 16px; background: #f8fafc;
+  padding: 14px 16px; background: rgba(248, 250, 252, 0.95);
   font-weight: 800; font-size: 13px;
   border-top: 2px solid #e2e8f0; color: #0f172a;
 }
@@ -372,20 +382,19 @@ body { font-family: 'Segoe UI', Arial, sans-serif; -webkit-print-color-adjust: e
 
 /* Note */
 .note {
-  background: #fffbeb; border: 1px solid #fcd34d;
-  border-radius: 8px; padding: 12px 16px;
+  background: rgba(255, 251, 235, 0.95); border: 1px solid #fcd34d;
+  border-radius: 10px; padding: 14px 18px;
   font-size: 10px; color: #92400e; line-height: 1.6;
-  margin-top: 20px;
+  margin-top: 16px;
   page-break-inside: avoid;
   break-inside: avoid;
 }
 .note-yellow {
-  background: #fef9c3; border: 1px solid #fde047;
-  border-radius: 8px; padding: 12px 16px;
+  background: rgba(254, 249, 195, 0.95); border: 1px solid #fde047;
+  border-radius: 10px; padding: 14px 18px;
   font-size: 10px; color: #854d0e; line-height: 1.6;
-  margin-top: 20px;
+  margin-top: 16px;
   page-break-inside: avoid;
-  break-inside: avoid;
 }
 </style>
 </head>
