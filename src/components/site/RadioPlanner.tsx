@@ -812,7 +812,7 @@ export function RadioPlanner() {
                             </div>
                           </div>
 
-                          <div className="flex gap-4">
+                          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
                             <DownloadEstimatePdfButton
                               toolType="radio"
                               formData={{

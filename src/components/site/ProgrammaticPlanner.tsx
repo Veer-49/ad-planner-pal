@@ -810,7 +810,7 @@ export function ProgrammaticPlanner() {
           </div>
 
           <Tabs defaultValue="articles" className="w-full">
-            <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 mb-4">
+            <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-1 sm:grid-cols-3 mb-4">
               <TabsTrigger value="articles">Articles & Guides</TabsTrigger>
               <TabsTrigger value="tips">Practical Tips</TabsTrigger>
               <TabsTrigger value="faqs">FAQs & Glossary</TabsTrigger>

@@ -603,17 +603,17 @@ export function CTVPlanner() {
               </Button>
 
               {/* Stats */}
-              <div className="grid grid-cols-3 gap-8 mt-16">
+              <div className="grid grid-cols-3 gap-3 mt-10 lg:gap-8 lg:mt-16">
                 <div className="text-center">
-                  <div className="font-display text-5xl font-bold text-primary mb-2">300M+</div>
+                  <div className="font-display text-2xl lg:text-4xl xl:text-5xl font-bold text-primary mb-2">300M+</div>
                   <div className="text-muted-foreground">CTV Viewers</div>
                 </div>
                 <div className="text-center">
-                  <div className="font-display text-5xl font-bold text-primary mb-2">85%</div>
+                  <div className="font-display text-2xl lg:text-4xl xl:text-5xl font-bold text-primary mb-2">85%</div>
                   <div className="text-muted-foreground">Completion Rate</div>
                 </div>
                 <div className="text-center">
-                  <div className="font-display text-5xl font-bold text-primary mb-2">3x</div>
+                  <div className="font-display text-2xl lg:text-4xl xl:text-5xl font-bold text-primary mb-2">3x</div>
                   <div className="text-muted-foreground">Better ROI</div>
                 </div>
               </div>
@@ -997,7 +997,7 @@ export function CTVPlanner() {
                           <span className="font-medium text-red-900">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.
                         </p>
                       </div>
-                      <div className="flex gap-4">
+                      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
                         <DownloadEstimatePdfButton
                           toolType="ctv"
                           formData={{

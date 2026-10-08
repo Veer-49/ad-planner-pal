@@ -1056,7 +1056,7 @@ export function NewspaperPlanner() {
           </div>
 
           <Tabs defaultValue="scheduling">
-            <TabsList className="grid w-full grid-cols-4 max-w-4xl mx-auto">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 max-w-4xl mx-auto">
               <TabsTrigger value="scheduling">Scheduling</TabsTrigger>
               <TabsTrigger value="budget">Budget</TabsTrigger>
               <TabsTrigger value="tracking">Tracking</TabsTrigger>

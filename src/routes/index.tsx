@@ -68,7 +68,7 @@ function HomePage() {
             <div className="overflow-hidden rounded-lg border border-background/70 bg-background shadow-md">
               <img src={heroImage} alt="SmartAds team planning campaigns across Indian media channels" width={1200} height={900} className="aspect-[4/3] h-auto w-full object-cover" />
             </div>
-            <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-border bg-background shadow-sm md:col-span-2 md:grid-cols-4">
+            <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-border bg-background shadow-sm lg:col-span-2 md:grid-cols-4">
               {[
                 ["800+", "Brands planned"],
                 ["11", "Live planners"],
@@ -145,7 +145,7 @@ function HomePage() {
                 From brief to media plan in four simple steps
               </h2>
             </div>
-            <div className="grid gap-4 md:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { n: "01", i: Radar, t: "Pick a channel", d: "Choose the medium you want to plan for." },
                 { n: "02", i: Zap, t: "Enter the brief", d: "Budget, audience, geography, timing." },
