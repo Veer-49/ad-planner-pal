@@ -838,7 +838,7 @@ function buildBudgetSection(fd: CampaignFormData, est: CampaignEstimates): strin
     </div>
   </div>
 
-  ${buildBudgetAllocation(est.budgetAllocation)}`;
+  ${buildBudgetAllocation(est.budgetAllocation, est.budgetRanges, fd)}`;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1038,40 +1038,166 @@ function buildChannelBreakdown(channelBreakdown?: Array<any>): string {
   </div>`;
 }
 
-function buildBudgetAllocation(budgetAllocation?: Array<any>): string {
+const PLATFORM_NOTICES: Record<string, { title: string; content: string | string[] }> = {
+  digital: {
+    title: "Digital Media Rates Notice",
+    content: "The digital media rates and reach estimates provided are indicative and subject to change based on market conditions, audience targeting parameters, and campaign specifications. For precise pricing and a customized media plan tailored to your specific requirements, we recommend consulting with our digital media experts."
+  },
+  radio: {
+    title: "Note on Radio Rates",
+    content: "The rates provided are indicative and may vary based on factors such as prime-time slots, choice of popular stations, campaign duration, and frequency. For a customized media plan with exact pricing, please consult with our media planning team who can provide tailored recommendations based on your specific campaign requirements and objectives."
+  },
+  ooh: {
+    title: "Note on DOOH Rates",
+    content: "The DOOH rates provided are indicative and may vary based on factors such as location, screen size, visibility, duration, and market conditions. For precise budget planning and to get the most accurate rates, please consult with our DOOH media planning experts."
+  },
+  print: {
+    title: "Important Note on Print Rates",
+    content: [
+      "The rates shown are weekly rates and may vary based on:",
+      "Ad type & format",
+      "Category & placement",
+      "Publisher & circulation",
+      "Market conditions",
+      "Campaign duration",
+      "Brand name",
+      "For exact rates and special corporate discounts, our media experts are ready to assist you."
+    ]
+  },
+  tv: {
+    title: "Note on TV Rates",
+    content: "The rates provided are indicative and may vary based on factors such as number of slots, duration (in seconds), time of airing, channel selection, and other market conditions. For precise budget planning and to get the most accurate rates, we recommend consulting with our media planning experts."
+  },
+  airport: {
+    title: "Airport Advertising Notice",
+    content: [
+      "Note: These rates are indicative and may vary based on various factors such as:",
+      "Airport location and terminal",
+      "Display size and location within the airport",
+      "Campaign duration and timing",
+      "Seasonal demand and availability",
+      "For exact rates and availability, please contact our expert team."
+    ]
+  },
+  cinema: {
+    title: "Cinema Advertising Notice",
+    content: [
+      "The rates shown are monthly rates based on 72 plays per day per screen and may vary based on:",
+      "Theater location and type (multiplex vs single screen)",
+      "Screen size and placement within the theater",
+      "Movie release timing and footfall",
+      "Campaign duration and frequency",
+      "Seasonal demand and blockbuster releases",
+      "For exact rates and optimal screen selection, please consult our cinema advertising experts."
+    ]
+  }
+};
+
+function buildBudgetAllocation(
+  budgetAllocation?: Array<any>,
+  budgetRanges?: Array<any>,
+  fd?: CampaignFormData
+): string {
   if (!budgetAllocation || budgetAllocation.length === 0) return "";
 
-  const rows = budgetAllocation
-    .map(
-      (ba) => `
-      <tr>
-        <td><div class="td-main">${esc(ba.media)}</div></td>
-        <td>${ba.allocation}%</td>
-        <td>${ba.estimatedReach ? ba.estimatedReach.toLocaleString("en-IN") : "—"}</td>
-        <td>${ba.costPerThousand ? `₹${ba.costPerThousand}` : "—"}</td>
-        <td>${ba.suggestedSpend ? `₹${ba.suggestedSpend.toLocaleString("en-IN")}` : "—"}</td>
-      </tr>`
-    )
+  const cardsHtml = budgetAllocation
+    .map((ba, index) => {
+      const media = (ba.media || "").toLowerCase();
+      const mediaName = esc(ba.media ? ba.media.charAt(0).toUpperCase() + ba.media.slice(1) : "");
+      const isMonthly = ['radio', 'ooh', 'cinema', 'airport'].includes(media);
+      const durationVal = isMonthly ? (fd?.monthlyDuration || 1) : (fd?.weeklyDuration || 1);
+      const durationUnit = isMonthly ? `month${durationVal > 1 ? 's' : ''}` : `week${durationVal > 1 ? 's' : ''}`;
+      const durationStr = `${durationVal} ${durationUnit}`;
+      const focus = esc(ba.campaignFocus || "Performance & Awareness");
+
+      const rangeObj = budgetRanges?.[index];
+      const rangeDesc = esc(
+        rangeObj?.description ||
+        rangeObj?.totalDescription ||
+        (fd?.locations && fd.locations.length === 0 ? "Select a location" : "Market estimate")
+      );
+
+      const spend = ba.suggestedSpend ? `₹${Math.round(ba.suggestedSpend).toLocaleString("en-IN")}` : "—";
+      const alloc = ba.allocation ? `${ba.allocation}%` : "—";
+      const cpm = ba.costPerThousand ? `₹${Math.round(ba.costPerThousand).toLocaleString("en-IN")}` : "—";
+      const reach = ba.estimatedReach ? ba.estimatedReach.toLocaleString("en-IN") : "—";
+      const roi = ba.roi ? `${ba.roi}x` : "—";
+
+      return `
+      <div class="card" style="margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+          <div style="font-size: 15px; font-weight: 700; color: #0f172a;">
+            <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #2563eb; margin-right: 8px;"></span>
+            ${mediaName}
+          </div>
+          <div style="font-size: 11px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 12px; border: 1px solid #bfdbfe;">
+            ${alloc} of budget
+          </div>
+        </div>
+
+        <div class="d-grid" style="grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-bottom: 14px;">
+          <div class="d-item">
+            <label>Campaign Focus</label>
+            <span>${focus}</span>
+          </div>
+          <div class="d-item">
+            <label>Duration</label>
+            <span>${durationStr}</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px;">
+            <div style="font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Estimated Cost Range</div>
+            <div style="font-size: 12px; font-weight: 700; color: #0f172a;">${rangeDesc}</div>
+          </div>
+
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px;">
+            <div style="font-size: 9px; font-weight: 700; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Suggested Spend</div>
+            <div style="font-size: 13px; font-weight: 800; color: #2563eb;">${spend}</div>
+            <div style="font-size: 9px; color: #3b82f6; margin-top: 2px;">${alloc} allocation</div>
+          </div>
+
+          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 10px;">
+            <div style="font-size: 9px; font-weight: 700; color: #15803d; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">CPM &amp; Reach</div>
+            <div style="font-size: 12px; font-weight: 700; color: #166534;">${cpm} CPM</div>
+            <div style="font-size: 9px; color: #16a34a; margin-top: 2px;">Reach: ${reach} (ROI: ${roi})</div>
+          </div>
+        </div>
+      </div>`;
+    })
+    .join("");
+
+  const selectedMedia = fd?.budgetMediaTypes || budgetAllocation.map(ba => (ba.media || "").toLowerCase());
+  const noticesHtml = selectedMedia
+    .map(m => {
+      const key = m.toLowerCase();
+      const notice = PLATFORM_NOTICES[key];
+      if (!notice) return "";
+
+      const contentHtml = Array.isArray(notice.content)
+        ? `<ul style="margin-top: 4px; padding-left: 16px; font-size: 10px; color: #854d0e;">${notice.content.map(li => `<li>${esc(li)}</li>`).join("")}</ul>`
+        : `<p style="margin-top: 4px; font-size: 10px; color: #854d0e;">${esc(notice.content)}</p>`;
+
+      return `
+      <div class="note-yellow" style="margin-bottom: 12px;">
+        <strong style="color: #854d0e;">${esc(notice.title)}</strong>
+        ${contentHtml}
+      </div>`;
+    })
     .join("");
 
   return `
   <div class="sec-wrapper">
-    <div class="sec-label">Budget Allocation</div>
-    <div class="breakdown-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Media</th>
-            <th>Allocation</th>
-            <th>Reach</th>
-            <th>CPM</th>
-            <th>Suggested Spend</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-  </div>`;
+    <div class="sec-label">Budget Allocation Results</div>
+    ${cardsHtml}
+  </div>
+
+  ${noticesHtml ? `
+  <div class="sec-wrapper">
+    <div class="sec-label">Platform-Specific Notes</div>
+    ${noticesHtml}
+  </div>` : ""}`;
 }
 
 function buildCityPlatformBreakdown(cityPlatformBreakdown?: Array<any>, cities?: string[]): string {

@@ -15,9 +15,22 @@ export function paginatePdfContent(content: HTMLElement, pageHeight: number): HT
   };
   const copy = (node: HTMLElement) => node.cloneNode(true) as HTMLElement;
 
+  const isAvoidBreak = (el: HTMLElement) => {
+    if (el.matches('.card, .hero-card, .hero-row, .sec-wrapper, .breakdown-wrap, .note, .note-yellow')) {
+      return true;
+    }
+    const css = getComputedStyle(el);
+    return css.breakInside === 'avoid' || css.pageBreakInside === 'avoid' || el.style.breakInside === 'avoid' || el.style.pageBreakInside === 'avoid';
+  };
+
   function split(node: HTMLElement, limit: number): HTMLElement[] {
     const whole = copy(node);
-    if (measure(whole) <= limit) return [whole];
+    const height = measure(whole);
+
+    if (height <= limit) return [whole];
+
+    // Keep cards and break-avoiding elements intact if they fit within a single page capacity
+    if (height <= capacity && isAvoidBreak(node)) return [whole];
 
     if (node.tagName === 'TABLE') {
       const table = node as HTMLTableElement;
