@@ -462,7 +462,7 @@ function getToolSpecificNote(toolType: string): string {
     case "radio":
       return "These rates are approximate estimates and may vary based on specific factors including location, time slots, seasonality, and current market conditions. For accurate rate quotations and exclusive offers, please contact our media experts directly.";
     case "ctv":
-      return "These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.";
+      return "These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. For precise planning, please consult with our media experts.";
     case "dooh":
       return "Rates shown are indicative and may vary based on location, screen type, and duration. Actual rates are subject to negotiation and volume commitments.";
     case "programmatic":
@@ -484,9 +484,9 @@ function buildNewspaperSection(fd: CampaignFormData, est: CampaignEstimates): st
   const category = esc(fd.category || "");
   const language = esc(fd.language || "");
   const colorPref = esc(fd.colorPreference || "");
-  const finalCost = est.finalCost ? `₹${est.finalCost.toLocaleString("en-IN")}` : "—";
-  const reach = est.estimatedReach ? est.estimatedReach.toLocaleString("en-IN") : "—";
-  const cpt = est.costPerThousand ? `₹${est.costPerThousand.toLocaleString("en-IN")}` : "—";
+  const finalCost = formatRupees(est.finalCost);
+  const reach = formatEstimateNumber(est.estimatedReach);
+  const cpt = formatRupees(est.costPerThousand);
 
   return `
   <!-- Campaign Configuration -->
@@ -535,10 +535,12 @@ function buildRadioSection(fd: CampaignFormData, est: CampaignEstimates): string
   const duration = esc(fd.duration || "");
   const slots = fd.slots || 0;
   const audience = esc(fd.audience || "");
-  const budget = fd.budget ? `₹${fd.budget.toLocaleString("en-IN")}` : "—";
-  const reach = est.radioEstimatedReach ? est.radioEstimatedReach.toLocaleString("en-IN") : "—";
+  const budget = formatRupees(fd.budget);
   const totalSlots = est.totalSlots || slots * 30; // Approximate based on duration
   const impressions = est.radioEstimatedReach || 0;
+  const costPerSlot = totalSlots > 0 && typeof fd.budget === "number"
+    ? formatRupees(fd.budget / totalSlots, 2)
+    : "—";
 
   return `
   <!-- Campaign Configuration -->
@@ -562,6 +564,7 @@ function buildRadioSection(fd: CampaignFormData, est: CampaignEstimates): string
       <div class="d-grid">
         <div class="d-item d-full"><label>Station & City</label><span>${radioStation} - ${targetCity}</span></div>
         <div class="d-item d-full"><label>Estimated Cost</label><span>${budget}</span></div>
+        <div class="d-item d-full"><label>Average Cost Per Slot</label><span>${costPerSlot}</span></div>
       </div>
     </div>
   </div>
@@ -609,10 +612,10 @@ function buildCTVSection(fd: CampaignFormData, est: CampaignEstimates): string {
   const ageGroup = esc(fd.ageGroup || "");
   const gender = esc(fd.gender || "");
   const objective = esc(fd.objective || "");
-  const budget = est.budget ? `₹${est.budget.toLocaleString("en-IN")}` : "—";
-  const impressions = est.totalImpressions ? est.totalImpressions.toLocaleString("en-IN") : "—";
-  const reach = est.estimatedReach ? est.estimatedReach.toLocaleString("en-IN") : "—";
-  const cpm = est.estimatedCPM ? `₹${est.estimatedCPM}` : "—";
+  const budget = formatRupees(est.budget ?? fd.budget);
+  const impressions = formatEstimateNumber(est.totalImpressions ?? est.estimatedImpressions);
+  const reach = formatEstimateNumber(est.estimatedReach);
+  const cpm = formatRupees(est.estimatedCPM);
 
   return `
   <!-- Campaign Configuration -->
@@ -634,6 +637,10 @@ function buildCTVSection(fd: CampaignFormData, est: CampaignEstimates): string {
   <div class="sec-wrapper">
     <div class="sec-label">Campaign Estimates</div>
     <div class="hero-row">
+      <div class="hero-card h-red">
+        <div class="hero-lbl">Campaign Budget</div>
+        <div class="hero-val red">${budget}</div>
+      </div>
       <div class="hero-card h-blue">
         <div class="hero-lbl">Estimated Impressions</div>
         <div class="hero-val">${impressions}</div>
@@ -667,9 +674,9 @@ function buildDOOHSection(fd: CampaignFormData, est: CampaignEstimates): string 
   const screenType = esc(fd.screenType || "");
   const screenSize = esc(fd.screenSize || "");
   const duration = esc(fd.duration || "");
-  const cost = est.estimatedCost ? `₹${est.estimatedCost.toLocaleString("en-IN")}` : "—";
-  const reach = est.estimatedReach ? est.estimatedReach.toLocaleString("en-IN") : "—";
-  const cpt = est.costPerThousand ? `₹${est.costPerThousand}` : "—";
+  const cost = formatRupees(est.estimatedCost);
+  const reach = formatEstimateNumber(est.estimatedReach);
+  const cpt = formatRupees(est.costPerThousand);
 
   return `
   <!-- Campaign Configuration -->
@@ -718,10 +725,12 @@ function buildProgrammaticSection(fd: CampaignFormData, est: CampaignEstimates):
   const gender = esc(fd.gender || "");
   const interests = fd.interests || [];
   const segments = fd.audienceSegments || [];
-  const budget = fd.budget ? `₹${fd.budget.toLocaleString("en-IN")}` : "—";
-  const impressions = est.totalImpressions ? est.totalImpressions.toLocaleString("en-IN") : "—";
-  const reach = est.totalReach ? est.totalReach.toLocaleString("en-IN") : "—";
-  const cpm = est.avgCPM ? `₹${est.avgCPM.toFixed(2)}` : "—";
+  const budget = formatRupees(fd.budget);
+  const impressions = formatEstimateNumber(est.totalImpressions);
+  const reach = formatEstimateNumber(est.totalReach);
+  const cpm = typeof est.avgCPM === "number" && Number.isFinite(est.avgCPM)
+    ? formatRupees(est.avgCPM, 2)
+    : "—";
 
   return `
   <!-- Campaign Configuration -->
@@ -885,6 +894,21 @@ function chips(arr: string[], cls: string, fallback: string): string {
     arr.map((x) => `<span class="chip ${cls}">${esc(x)}</span>`).join("") +
     `</div>`
   );
+}
+
+function formatEstimateNumber(value?: number): string {
+  return typeof value === "number" && Number.isFinite(value)
+    ? value.toLocaleString("en-IN")
+    : "—";
+}
+
+function formatRupees(value?: number, decimalPlaces = 0): string {
+  return typeof value === "number" && Number.isFinite(value)
+    ? `₹${value.toLocaleString("en-IN", {
+        minimumFractionDigits: decimalPlaces,
+        maximumFractionDigits: decimalPlaces,
+      })}`
+    : "—";
 }
 
 /** Build the breakdown table HTML (returns empty string if no data) */

@@ -994,7 +994,7 @@ export function CTVPlanner() {
                       )}
                       <div className="p-4 rounded-sm border border-red-200 bg-red-50">
                         <p className="text-xs text-red-800">
-                          <span className="font-medium text-red-900">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. Reach is calculated as 60% of impressions. For precise planning, please consult with our media experts.
+                          <span className="font-medium text-red-900">Note:</span> These are approximate estimates based on current market data and may vary based on actual campaign execution, seasonality, and market conditions. For precise planning, please consult with our media experts.
                         </p>
                       </div>
                       <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
