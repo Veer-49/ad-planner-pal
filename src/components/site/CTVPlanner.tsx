@@ -637,7 +637,7 @@ export function CTVPlanner() {
           <h3 className="font-display text-2xl tracking-tight mb-6">SmartAds CTV Dashboard</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div ref={activeCampaigns.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
                   {Math.round(activeCampaigns.count)}
                 </div>
@@ -645,7 +645,7 @@ export function CTVPlanner() {
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div ref={totalImpressions.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
                   {totalImpressions.count.toFixed(1)}M
                 </div>
@@ -653,7 +653,7 @@ export function CTVPlanner() {
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div ref={completionRate.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
                   {Math.round(completionRate.count)}%
                 </div>
@@ -661,7 +661,7 @@ export function CTVPlanner() {
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div ref={roas.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
                   {roas.count.toFixed(1)}x
                 </div>
@@ -1066,40 +1066,36 @@ export function CTVPlanner() {
           </div>
         </div>
 
-        {/* SmartAds CTV Dashboard - White Background */}
+        {/* CTV Key Benefits - White Background */}
         <div className="px-6 md:px-12 lg:px-16 py-6">
-          <h4 className="font-display text-2xl tracking-tight mb-3">SmartAds CTV Dashboard</h4>
-          <div className="grid md:grid-cols-4 gap-6">
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <div ref={activeCampaigns.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                  {Math.round(activeCampaigns.count)}
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">Active Campaigns</div>
+          <h4 className="font-display text-2xl tracking-tight mb-3">Key Benefits of CTV Advertising</h4>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card>
+              <CardContent className="p-6 text-center">
+                <Monitor className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">Big Screen Impact</h4>
+                <p className="text-sm text-muted-foreground">Premium viewing experience on large screens with high-quality video</p>
               </CardContent>
             </Card>
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <div ref={totalImpressions.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                  {totalImpressions.count.toFixed(1)}M
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">Total Impressions</div>
+            <Card>
+              <CardContent className="p-6 text-center">
+                <Target className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">Precise Targeting</h4>
+                <p className="text-sm text-muted-foreground">Advanced audience targeting based on demographics, interests, and behavior</p>
               </CardContent>
             </Card>
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <div ref={completionRate.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                  {Math.round(completionRate.count)}%
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">Completion Rate</div>
+            <Card>
+              <CardContent className="p-6 text-center">
+                <BarChart3 className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">Real-Time Analytics</h4>
+                <p className="text-sm text-muted-foreground">Track performance with detailed metrics and campaign optimization</p>
               </CardContent>
             </Card>
-            <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <div ref={roas.ref} className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
-                  {roas.count.toFixed(1)}x
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">ROAS</div>
+            <Card>
+              <CardContent className="p-6 text-center">
+                <TrendingUp className="h-10 w-10 mx-auto mb-4 text-primary" />
+                <h4 className="font-semibold mb-2">High Engagement</h4>
+                <p className="text-sm text-muted-foreground">85-95% completion rates compared to traditional TV and digital video</p>
               </CardContent>
             </Card>
           </div>
@@ -1110,29 +1106,29 @@ export function CTVPlanner() {
           <h4 className="font-display text-2xl tracking-tight mb-3">Why CTV Advertising?</h4>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <Card>
-              <CardContent className="pt-6">
-                <Target className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Target className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Premium viewing environment</h4>
                 <p className="text-sm text-muted-foreground">Undivided attention on the big screen</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="pt-6">
-                <Zap className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Zap className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Advanced targeting</h4>
                 <p className="text-sm text-muted-foreground">Beyond traditional TV demographics</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="pt-6">
-                <BarChart3 className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <BarChart3 className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Real-time optimization</h4>
                 <p className="text-sm text-muted-foreground">Detailed analytics and campaign adjustments</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="pt-6">
-                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <TrendingUp className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Higher completion rates</h4>
                 <p className="text-sm text-muted-foreground">Compared to mobile/desktop video</p>
               </CardContent>
@@ -1148,29 +1144,29 @@ export function CTVPlanner() {
           </p>
           <div className="grid md:grid-cols-2 gap-8">
             <Card>
-              <CardContent className="pt-6">
-                <Monitor className="h-10 w-10 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Monitor className="h-10 w-10 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Big Screen Experience</h4>
                 <p className="text-sm text-muted-foreground">Leverage the premium viewing experience of large screens with digital precision targeting</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="pt-6">
-                <Target className="h-10 w-10 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Target className="h-10 w-10 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Precise Targeting</h4>
                 <p className="text-sm text-muted-foreground">Combine traditional TV reach with digital advertising's targeting capabilities</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="pt-6">
-                <Users className="h-10 w-10 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Users className="h-10 w-10 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Engaged Audience</h4>
                 <p className="text-sm text-muted-foreground">Reach highly engaged viewers in a lean-back, premium viewing environment</p>
               </CardContent>
             </Card>
             <Card>
-              <CardContent className="pt-6">
-                <TrendingUp className="h-10 w-10 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <TrendingUp className="h-10 w-10 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Growing Market</h4>
                 <p className="text-sm text-muted-foreground">Tap into India's rapidly expanding CTV market with 300+ million viewers</p>
               </CardContent>
@@ -1340,29 +1336,29 @@ export function CTVPlanner() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Award className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Award className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">10+ Years CTV Experience</h4>
                 <p className="text-sm text-muted-foreground">Our team has managed CTV campaigns across India, understanding every nuance of connected TV advertising.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Target className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Target className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Customized Strategy</h4>
                 <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Globe className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Globe className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Direct Media Access</h4>
                 <p className="text-sm text-muted-foreground">Leverage our direct relationships with CTV platforms for better rates and placements.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <TrendingUp className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Negotiated Rates</h4>
                 <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
               </CardContent>
@@ -1370,7 +1366,7 @@ export function CTVPlanner() {
           </div>
 
           <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
-            <CardContent className="pt-6">
+            <CardContent className="pt-6 text-center">
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
                   <h4 className="font-display text-xl tracking-tight mb-4">What You'll Get:</h4>

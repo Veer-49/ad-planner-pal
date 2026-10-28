@@ -1100,7 +1100,7 @@ export function DOOHPlanner() {
               { title: "Smart Analytics", desc: "Real-time campaign insights", icon: BarChart3 }
             ].map((item, index) => (
               <Card key={index} className="bg-white hover:shadow-lg transition-all duration-300">
-                <CardContent className="pt-6">
+                <CardContent className="pt-6 text-center">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                     <item.icon className="h-6 w-6 text-primary" />
                   </div>
@@ -1658,29 +1658,29 @@ export function DOOHPlanner() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
               <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-6">
-                  <Award className="h-8 w-8 text-primary mb-4" />
+                <CardContent className="pt-6 text-center">
+                  <Award className="h-8 w-8 text-primary mb-4 mx-auto" />
                   <h4 className="font-semibold mb-2">10+ Years Experience</h4>
                   <p className="text-sm text-muted-foreground">Our team has managed DOOH campaigns since the inception, understanding every nuance of the ecosystem.</p>
                 </CardContent>
               </Card>
               <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-6">
-                  <Target className="h-8 w-8 text-primary mb-4" />
+                <CardContent className="pt-6 text-center">
+                  <Target className="h-8 w-8 text-primary mb-4 mx-auto" />
                   <h4 className="font-semibold mb-2">Customized Strategy</h4>
                   <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
                 </CardContent>
               </Card>
               <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-6">
-                  <Globe className="h-8 w-8 text-primary mb-4" />
+                <CardContent className="pt-6 text-center">
+                  <Globe className="h-8 w-8 text-primary mb-4 mx-auto" />
                   <h4 className="font-semibold mb-2">Direct Media Access</h4>
                   <p className="text-sm text-muted-foreground">Leverage our direct relationships with DOOH media owners and venue partners across India.</p>
                 </CardContent>
               </Card>
               <Card className="bg-white hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-6">
-                  <TrendingUp className="h-8 w-8 text-primary mb-4" />
+                <CardContent className="pt-6 text-center">
+                  <TrendingUp className="h-8 w-8 text-primary mb-4 mx-auto" />
                   <h4 className="font-semibold mb-2">Negotiated Rates</h4>
                   <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
                 </CardContent>
@@ -1688,7 +1688,7 @@ export function DOOHPlanner() {
             </div>
 
             <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
-              <CardContent className="p-6">
+              <CardContent className="p-6 text-center">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <h4 className="font-semibold mb-4">What You'll Get:</h4>

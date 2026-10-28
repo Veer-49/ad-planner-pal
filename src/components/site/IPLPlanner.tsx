@@ -652,25 +652,25 @@ export function IPLPlanner() {
           <h3 className="font-display text-2xl tracking-tight mb-6">SmartAds IPL Dashboard</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">₹6,700Cr</div>
                 <div className="text-sm text-muted-foreground mt-1">Total Ad Spend</div>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">550M+</div>
                 <div className="text-sm text-muted-foreground mt-1">Total Viewers</div>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">74</div>
                 <div className="text-sm text-muted-foreground mt-1">Matches</div>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
+              <CardContent className="pt-6 text-center">
                 <div className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">3.5x</div>
                 <div className="text-sm text-muted-foreground mt-1">Avg ROI</div>
               </CardContent>
@@ -1265,29 +1265,29 @@ export function IPLPlanner() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Award className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Award className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">10+ Years IPL Experience</h4>
                 <p className="text-sm text-muted-foreground">Our team has managed IPL campaigns since the league's inception, understanding every nuance of the ecosystem.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Target className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Target className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Customized Strategy</h4>
                 <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Globe className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Globe className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Direct Media Access</h4>
                 <p className="text-sm text-muted-foreground">Leverage our direct relationships with Star Sports, JioCinema, and other IPL media partners.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <TrendingUp className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Negotiated Rates</h4>
                 <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
               </CardContent>
@@ -1295,7 +1295,7 @@ export function IPLPlanner() {
           </div>
 
           <Card className="bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
-            <CardContent className="pt-6">
+            <CardContent className="pt-6 text-center">
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
                   <h4 className="font-display text-xl tracking-tight mb-4">What You'll Get:</h4>

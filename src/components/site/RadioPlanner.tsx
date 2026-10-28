@@ -946,29 +946,29 @@ export function RadioPlanner() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Award className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Award className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">10+ Years Radio Experience</h4>
                 <p className="text-sm text-muted-foreground">Our team has managed radio campaigns across India, understanding every nuance of the medium.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Target className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Target className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Customized Strategy</h4>
                 <p className="text-sm text-muted-foreground">Get tailored recommendations based on your brand, budget, and campaign objectives.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <Globe className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <Globe className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Direct Media Access</h4>
                 <p className="text-sm text-muted-foreground">Leverage our direct relationships with radio stations across India for better rates.</p>
               </CardContent>
             </Card>
             <Card className="group hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="pt-6">
-                <TrendingUp className="h-8 w-8 text-primary mb-4" />
+              <CardContent className="pt-6 text-center">
+                <TrendingUp className="h-8 w-8 text-primary mb-4 mx-auto" />
                 <h4 className="font-semibold mb-2">Negotiated Rates</h4>
                 <p className="text-sm text-muted-foreground">Access volume discounts and preferential rates that individual advertisers can't secure.</p>
               </CardContent>
