@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Calculator, Sparkles, Zap, BookOpen, HelpCircle, ArrowRight, Check, TrendingUp, Target, BarChart3, DollarSign, Users, Clock, Phone, Award, Globe } from "lucide-react";
+import { Calculator, Sparkles, Zap, BookOpen, HelpCircle, ArrowRight, Check, TrendingUp, Target, BarChart3, DollarSign, Users, Phone, Award, Globe } from "lucide-react";
 import toolBudgetImage from "@/assets/tool-budget.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
