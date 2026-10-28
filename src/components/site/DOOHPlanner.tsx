@@ -1,14 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Monitor, Play, Users, TrendingUp, ArrowRight, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Search, Clock, Award, MapPin, ArrowLeft, Building, Plane, Train, Building2, Dumbbell, Hospital, Utensils, Fuel, GraduationCap, AlertCircle, User, Phone, Check } from "lucide-react";
+import { Monitor, TrendingUp, ArrowRight, ChevronRight, Target, BarChart3, Globe, Smartphone, Clock, Award, MapPin, Train, Building2, AlertCircle, User, Phone, Check } from "lucide-react";
 import toolDoohImage from "@/assets/tool-dooh.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
 import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 

@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { Target, BarChart3, Zap, Check, HelpCircle, Calendar, Brain, Clock, Monitor, Volume2, FileText, ArrowLeft, Play, User, Award, Globe, TrendingUp, Phone } from "lucide-react";
+import { Target, BarChart3, Zap, Check, HelpCircle, Brain, Clock, Monitor, Volume2, FileText, Play, User, Globe, TrendingUp, Phone } from "lucide-react";
 import toolProgrammaticImage from "@/assets/tool-programmatic.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

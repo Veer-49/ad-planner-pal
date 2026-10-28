@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Tv, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Monitor, Radio, ArrowLeft, Phone, Award } from "lucide-react";
+import { Play, Users, TrendingUp, ArrowRight, Check, Target, Zap, BarChart3, Globe, Smartphone, Monitor, Radio, ArrowLeft, Phone, Award } from "lucide-react";
 import toolCtvImage from "@/assets/tool-ctv.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

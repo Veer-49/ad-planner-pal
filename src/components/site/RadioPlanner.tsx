@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Radio, Play, Users, TrendingUp, ArrowRight, Check, ChevronRight, Target, Zap, BarChart3, Shield, Globe, Smartphone, Monitor, Search, Clock, Award, Headphones, Download, MapPin, ArrowLeft, Phone } from "lucide-react";
+import { Radio, Play, Users, TrendingUp, ArrowRight, Check, Target, Zap, BarChart3, Shield, Globe, Clock, Award, MapPin, ArrowLeft, Phone } from "lucide-react";
 import toolRadioImage from "@/assets/tool-radio.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
 import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
 
