@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Newspaper, ArrowRight, Check, Zap, Calendar, TrendingUp, Shield, Target, DollarSign, Phone, Users, Calculator, BarChart3, Award, Globe } from "lucide-react";
-import toolNewspaperImage from "@/assets/tool-newspaper.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

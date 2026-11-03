@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "@tanstack/react-router";
 import { Radio, Play, Users, TrendingUp, ArrowRight, Check, Target, Zap, BarChart3, Shield, Globe, Clock, Award, MapPin, ArrowLeft, Phone } from "lucide-react";
 import toolRadioImage from "@/assets/tool-radio.jpg";
 import { Button } from "@/components/ui/button";
@@ -1031,11 +1030,9 @@ export function RadioPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <Link to="/">
-          <Button variant="outline" className="gap-2">
-            Back to All Tools <ArrowLeft className="h-4 w-4" />
-          </Button>
-        </Link>
+        <Button variant="outline" className="gap-2">
+          Back to All Tools <ArrowLeft className="h-4 w-4" />
+        </Button>
       </section>
     </div>
   );

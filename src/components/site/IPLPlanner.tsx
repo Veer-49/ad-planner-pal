@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
 import { Monitor, Users, TrendingUp, ArrowRight, Check, Target, Globe, Smartphone, Tv, MapPin, Award, HelpCircle, Phone } from "lucide-react";
-import toolIplImage from "@/assets/tool-ipl.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

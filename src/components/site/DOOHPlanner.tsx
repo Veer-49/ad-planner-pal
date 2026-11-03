@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "@tanstack/react-router";
 import { Monitor, TrendingUp, ArrowRight, ChevronRight, Target, BarChart3, Globe, Smartphone, Clock, Award, MapPin, Train, Building2, AlertCircle, User, Phone, Check } from "lucide-react";
 import toolDoohImage from "@/assets/tool-dooh.jpg";
 import { Button } from "@/components/ui/button";

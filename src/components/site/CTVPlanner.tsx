@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "@tanstack/react-router";
 import { Play, Users, TrendingUp, ArrowRight, Check, Target, Zap, BarChart3, Globe, Smartphone, Monitor, Radio, ArrowLeft, Phone, Award } from "lucide-react";
 import toolCtvImage from "@/assets/tool-ctv.jpg";
 import { Button } from "@/components/ui/button";
@@ -1421,11 +1420,9 @@ export function CTVPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <Link to="/">
-          <Button variant="outline" className="gap-2">
-            Back to All Tools <ArrowLeft className="h-4 w-4" />
-          </Button>
-        </Link>
+        <Button variant="outline" className="gap-2">
+          Back to All Tools <ArrowLeft className="h-4 w-4" />
+        </Button>
       </section>
     </div>
   );
