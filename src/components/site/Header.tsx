@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Phone, Menu, X, ArrowUpRight } from "lucide-react";
+import { Phone, Menu, X, ArrowUpRight, ArrowLeft } from "lucide-react";
 import { TOOLS, getTool } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
 import { Button } from "@/components/ui/button";
@@ -39,13 +39,29 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-smartads-blue shadow-sm backdrop-blur">
-      <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] max-w-7xl items-center gap-3 px-4 py-3 xl:flex xl:gap-6">
-        <div className="flex min-w-0 flex-col items-start gap-1 xl:shrink-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <div className="flex min-w-0 flex-col items-start gap-1 shrink-0">
           <a href="#">
-            <img src="/smartadslogo.webp" alt="SmartAds" className="h-auto w-40 sm:w-48" />
+            <img src="/smartadslogo.webp" alt="SmartAds" className="h-auto w-28 sm:w-32 md:w-40" />
           </a>
 
-          {/* Dynamic Breadcrumb */}
+          {/* Mobile Breadcrumb */}
+          <div className="flex max-w-full text-xs font-semibold uppercase text-muted-foreground sm:hidden items-center gap-1.5">
+            {activeToolObj ? (
+              <>
+                <a href="#" className="flex items-center gap-1 hover:text-primary transition-colors">
+                  <ArrowLeft className="h-3 w-3" />
+                  Tools
+                </a>
+                <span>/</span>
+                <span className="text-foreground font-bold truncate max-w-[120px]">{activeToolObj.name}</span>
+              </>
+            ) : (
+              <span className="text-foreground">Tools</span>
+            )}
+          </div>
+
+          {/* Desktop Breadcrumb */}
           <div className="hidden max-w-full text-xs font-semibold uppercase text-muted-foreground sm:flex items-center gap-1.5">
             <a href="https://smartads.in/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
               SmartAds
@@ -123,7 +139,12 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
       {mobileOpen && (
         <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden border-t border-border bg-card px-4 py-3 space-y-1 max-h-[calc(100dvh-6rem)] overflow-y-auto">
           {PRIMARY_NAV.map((item) => (
-            <a key={item.label} href={item.href} className="block rounded-sm p-3 text-sm hover:bg-muted">
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-md p-2.5 text-sm font-medium hover:bg-muted text-foreground"
+            >
               {item.label}
             </a>
           ))}
@@ -134,7 +155,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
                 key={tool.slug}
                 href={`#${tool.slug}`}
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-sm p-3 text-sm hover:bg-muted"
+                className="block rounded-md p-2.5 text-sm font-medium hover:bg-muted text-foreground"
               >
                 {tool.name}
               </a>

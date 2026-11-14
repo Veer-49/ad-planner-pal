@@ -482,7 +482,7 @@ export function TVPlanner() {
                 Choosing the Right TV Advertising Format
               </h3>
             </div>
-            <div className="overflow-x-auto">
+            <div className="table-scroll">
               <table className="w-full border-collapse border border-primary/20">
                 <thead>
                   <tr className="border-b bg-primary/5">

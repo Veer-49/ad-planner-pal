@@ -97,6 +97,11 @@
   thead { background: var(--secondary); }
   tbody tr { background: var(--card); }
   tbody tr:hover { background: var(--smartads-blue-soft); }
+  /* Horizontal scroll wrapper for tables on mobile */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (min-width: 768px) {
+    .table-scroll { overflow-x: visible; }
+  }
   ::selection {
     background-color: var(--primary);
     color: var(--primary-foreground);
@@ -108,6 +113,12 @@
   main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
     font-size: 16px;
     min-height: 44px;
+  }
+  main :where(input[type="checkbox"], input[type="radio"]) {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
   }
   main :where(.text-5xl, .text-6xl, .text-7xl) { font-size: 2.25rem; line-height: 1.15; }
 }
