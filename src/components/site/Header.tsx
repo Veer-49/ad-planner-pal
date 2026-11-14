@@ -11,9 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const ACTIVE_PLANNERS = TOOLS.filter(tool =>
-  ["ctv-planner", "budget-estimator", "dooh-planner", "ipl-budget-estimator", "newspaper-planner", "programmatic-planner", "radio-planner"].includes(tool.slug)
-);
+const ACTIVE_PLANNERS = TOOLS;
 
 const PRIMARY_NAV = [
   { label: "About", href: "https://smartads.in/about-us" },

@@ -10,11 +10,25 @@ import { IPLPlanner } from "./components/site/IPLPlanner";
 import { NewspaperPlanner } from "./components/site/NewspaperPlanner";
 import { ProgrammaticPlanner } from "./components/site/ProgrammaticPlanner";
 import { RadioPlanner } from "./components/site/RadioPlanner";
+import { TVPlanner } from "./components/site/TVPlanner";
 import { UpcomingToolExperience } from "./components/site/UpcomingToolExperience";
-import { getTool } from "./lib/tools";
 import "./styles.css";
 
+// Wrappers for the upcoming tools
+function InfluencerTool() {
+  return <UpcomingToolExperience kind="influencer" />;
+}
+
+function MashInsights() {
+  return <UpcomingToolExperience kind="insights" />;
+}
+
+function CompetitionBenchmarking() {
+  return <UpcomingToolExperience kind="benchmarking" />;
+}
+
 const TOOLS_MAP: Record<string, React.ComponentType> = {
+  // 7 Core Planners
   "ctv-planner": CTVPlanner,
   "budget-estimator": BudgetEstimator,
   "dooh-planner": DOOHPlanner,
@@ -22,6 +36,14 @@ const TOOLS_MAP: Record<string, React.ComponentType> = {
   "newspaper-planner": NewspaperPlanner,
   "programmatic-planner": ProgrammaticPlanner,
   "radio-planner": RadioPlanner,
+
+  // 3 Upcoming Experience Tools (with form & brief)
+  "influencer-planner": InfluencerTool,
+  "mash-insights": MashInsights,
+  "competition-benchmarking": CompetitionBenchmarking,
+
+  // TV Planner
+  "tv-planner": TVPlanner,
 };
 
 function App() {
@@ -39,21 +61,15 @@ function App() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  let content: React.ReactNode;
-  if (!activeTool || activeTool === "home" || activeTool === "tools") {
-    content = <HomePage />;
-  } else if (TOOLS_MAP[activeTool]) {
-    const ActiveComponent = TOOLS_MAP[activeTool];
-    content = <ActiveComponent />;
-  } else {
-    const tool = getTool(activeTool);
-    content = tool ? <UpcomingToolExperience tool={tool} /> : <HomePage />;
-  }
+  // If on homepage or tool slug doesn't exist, render HomePage
+  const ActiveComponent = TOOLS_MAP[activeTool];
 
   return (
     <div className="min-h-screen bg-background flex flex-col justify-between">
-      <Header />
-      <main className="flex-1">{content}</main>
+      <Header activeTool={activeTool} />
+      <main className="flex-1">
+        {ActiveComponent ? <ActiveComponent /> : <HomePage />}
+      </main>
       <Footer />
     </div>
   );
