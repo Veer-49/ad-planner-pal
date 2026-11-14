@@ -30,13 +30,13 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-smartads-blue shadow-sm backdrop-blur">
       <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] max-w-7xl items-center gap-3 px-4 py-3 xl:flex xl:gap-6">
         <div className="flex min-w-0 flex-col items-start gap-1 xl:shrink-0">
-          <a href="https://smartads.in/">
+          <a href="#">
             <img src="/smartadslogo.webp" alt="SmartAds" className="h-auto w-40 sm:w-48" />
           </a>
           <div className="hidden max-w-full text-xs font-semibold uppercase text-muted-foreground sm:block">
-            <a href="https://smartads.in/" className="hover:text-primary">SmartAds</a>
+            <a href="https://smartads.in/" target="_blank" rel="noreferrer" className="hover:text-primary">SmartAds</a>
             <span> / </span>
-            <span className="text-foreground">Tools</span>
+            <a href="#" className="text-foreground hover:text-primary">Tools</a>
           </div>
         </div>
 

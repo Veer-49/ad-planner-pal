@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
@@ -398,7 +397,7 @@ export function UpcomingToolExperience({ kind }: { kind: ToolKind }) {
       </section>
 
       <div className="border-t border-border bg-muted py-8 text-center">
-        <Link to="/"><Button variant="outline"><ArrowLeft /> Back to All Tools</Button></Link>
+        <a href="#"><Button variant="outline"><ArrowLeft /> Back to All Tools</Button></a>
       </div>
     </div>
   );

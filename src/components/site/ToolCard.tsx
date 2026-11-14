@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import type { Tool, ToolBadge } from "@/lib/tools";
 import { ArrowUpRight } from "lucide-react";
 
@@ -13,8 +12,8 @@ const BADGE_STYLES: Record<ToolBadge, string> = {
 export function ToolCard({ tool, index }: { tool: Tool; index?: number }) {
   const Icon = tool.icon;
   return (
-    <Link
-      to={tool.route}
+    <a
+      href={`#${tool.slug}`}
       className="group relative flex flex-col rounded-lg border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
     >
       <div
@@ -52,6 +51,6 @@ export function ToolCard({ tool, index }: { tool: Tool; index?: number }) {
         <span className="text-sm font-semibold text-primary">Explore tool</span>
         <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
       </div>
-    </Link>
+    </a>
   );
 }
