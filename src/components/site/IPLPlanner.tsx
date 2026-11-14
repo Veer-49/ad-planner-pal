@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Separator } from "@/components/ui/separator";
 import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
+import toolIplImage from "@/assets/tool-ipl.jpg";
 
 const matchFormats = [
   "TV (Star Sports)", "Digital OTT (JioCinema/Hotstar)", "Both TV & Digital", "On-Ground Branding", "Team Jersey Branding"

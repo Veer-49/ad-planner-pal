@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
+import toolBudgetImage from "@/assets/tool-budget.jpg";
 
 // Helper function to format numbers with Indian numbering system
 const formatNumber = (num: number | undefined): string => {

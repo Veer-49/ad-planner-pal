@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NEWSPAPER_RATE_DATA, SUPPORTED_CITIES, SUPPORTED_AD_TYPES, SUPPORTED_AD_FORMATS, SUPPORTED_PLACEMENTS, SUPPORTED_CATEGORIES, SUPPORTED_ADDONS } from "@/data/newspaperRates";
 import { DownloadEstimatePdfButton } from "@/components/DownloadEstimatePdfButton";
+import toolNewspaperImage from "@/assets/tool-newspaper.jpg";
 
 const NEWSPAPER_TYPES = ["National Daily", "Regional Daily", "Business Daily", "Local Daily", "Sunday Supplement", "Magazine Supplement"];
 const LANGUAGES = ["English", "Hindi", "Marathi", "Gujarati", "Bengali", "Telugu", "Tamil", "Kannada", "Malayalam", "Punjabi", "Urdu"];
