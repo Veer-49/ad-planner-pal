@@ -9,7 +9,7 @@ import { IPLPlanner } from "./components/site/IPLPlanner";
 import { NewspaperPlanner } from "./components/site/NewspaperPlanner";
 import { ProgrammaticPlanner } from "./components/site/ProgrammaticPlanner";
 import { RadioPlanner } from "./components/site/RadioPlanner";
-import "./index.css";
+import "./styles.css";
 
 function App() {
   return (
