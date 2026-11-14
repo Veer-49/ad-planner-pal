@@ -14,21 +14,7 @@ import { TVPlanner } from "./components/site/TVPlanner";
 import { UpcomingToolExperience } from "./components/site/UpcomingToolExperience";
 import "./styles.css";
 
-// Wrappers for the upcoming tools
-function InfluencerTool() {
-  return <UpcomingToolExperience kind="influencer" />;
-}
-
-function MashInsights() {
-  return <UpcomingToolExperience kind="insights" />;
-}
-
-function CompetitionBenchmarking() {
-  return <UpcomingToolExperience kind="benchmarking" />;
-}
-
 const TOOLS_MAP: Record<string, React.ComponentType> = {
-  // 7 Core Planners
   "ctv-planner": CTVPlanner,
   "budget-estimator": BudgetEstimator,
   "dooh-planner": DOOHPlanner,
@@ -36,14 +22,10 @@ const TOOLS_MAP: Record<string, React.ComponentType> = {
   "newspaper-planner": NewspaperPlanner,
   "programmatic-planner": ProgrammaticPlanner,
   "radio-planner": RadioPlanner,
-
-  // 3 Upcoming Experience Tools (with form & brief)
-  "influencer-planner": InfluencerTool,
-  "mash-insights": MashInsights,
-  "competition-benchmarking": CompetitionBenchmarking,
-
-  // TV Planner
   "tv-planner": TVPlanner,
+  "influencer-planner": () => <UpcomingToolExperience kind="influencer" />,
+  "mash-insights": () => <UpcomingToolExperience kind="insights" />,
+  "competition-benchmarking": () => <UpcomingToolExperience kind="benchmarking" />,
 };
 
 function App() {
