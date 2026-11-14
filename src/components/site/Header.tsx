@@ -3,6 +3,18 @@ import { Phone, Menu, X, ArrowUpRight } from "lucide-react";
 import { TOOLS } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+// Filter to only show the 7 active planners
+const ACTIVE_PLANNERS = TOOLS.filter(tool =>
+  ["ctv-planner", "budget-estimator", "dooh-planner", "ipl-budget-estimator", "newspaper-planner", "programmatic-planner", "radio-planner"].includes(tool.slug)
+);
 
 const PRIMARY_NAV = [
   { label: "About", href: "https://smartads.in/about-us" },
@@ -28,7 +40,7 @@ export function Header() {
           </div>
         </div>
 
-        <nav className="hidden xl:flex shrink-0 items-center gap-1 text-xs font-semibold uppercase text-foreground/85">
+        <nav className="hidden lg:flex shrink-0 items-center gap-1 text-xs font-semibold uppercase text-foreground/85">
           {PRIMARY_NAV.map((item) => (
             <a
               key={item.label}
@@ -38,6 +50,18 @@ export function Header() {
               {item.label}
             </a>
           ))}
+          <Select onValueChange={(value) => (window.location.hash = value)}>
+            <SelectTrigger className="w-[140px] rounded-full h-9 text-xs font-semibold uppercase">
+              <SelectValue placeholder="Tools" />
+            </SelectTrigger>
+            <SelectContent>
+              {ACTIVE_PLANNERS.map((tool) => (
+                <SelectItem key={tool.slug} value={tool.slug}>
+                  {tool.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -57,7 +81,7 @@ export function Header() {
           <Button
             variant="outline"
             size="icon"
-            className="xl:hidden"
+            className="lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Menu"
             aria-expanded={mobileOpen}
@@ -69,12 +93,20 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="xl:hidden border-t border-border bg-card px-4 py-3 space-y-1 max-h-[calc(100dvh-6rem)] overflow-y-auto">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden border-t border-border bg-card px-4 py-3 space-y-1 max-h-[calc(100dvh-6rem)] overflow-y-auto">
           {PRIMARY_NAV.map((item) => (
             <a key={item.label} href={item.href} className="block rounded-sm p-3 text-sm hover:bg-muted">
               {item.label}
             </a>
           ))}
+          <div className="border-t border-border my-2 pt-2">
+            <div className="text-xs font-semibold uppercase text-muted-foreground px-3 py-1">Tools</div>
+            {ACTIVE_PLANNERS.map((tool) => (
+              <a key={tool.slug} href={`#${tool.slug}`} className="block rounded-sm p-3 text-sm hover:bg-muted">
+                {tool.name}
+              </a>
+            ))}
+          </div>
           <div className="flex gap-3 py-2 sm:hidden">
             <Button asChild variant="outline"><a href="tel:+919004001000"><Phone /> Call us</a></Button>
             <ContactModal><Button>Get Quote <ArrowUpRight /></Button></ContactModal>
