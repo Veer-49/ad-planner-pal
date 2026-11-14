@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Phone, Menu, X, ArrowUpRight } from "lucide-react";
-import { TOOLS } from "@/lib/tools";
+import { TOOLS, getTool } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +11,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-// Filter to only show the 7 active planners
 const ACTIVE_PLANNERS = TOOLS.filter(tool =>
   ["ctv-planner", "budget-estimator", "dooh-planner", "ipl-budget-estimator", "newspaper-planner", "programmatic-planner", "radio-planner"].includes(tool.slug)
 );
@@ -23,8 +22,22 @@ const PRIMARY_NAV = [
   { label: "Contact", href: "https://smartads.in/contact-us" },
 ];
 
-export function Header() {
+export function Header({ activeTool: initialTool }: { activeTool?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [currentTool, setCurrentTool] = useState(initialTool || "");
+
+  // Keep breadcrumb in sync with hash changes
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash.replace("#", "").split("?")[0];
+      setCurrentTool(hash);
+    };
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  const activeToolObj = getTool(currentTool);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-smartads-blue shadow-sm backdrop-blur">
@@ -33,10 +46,24 @@ export function Header() {
           <a href="#">
             <img src="/smartadslogo.webp" alt="SmartAds" className="h-auto w-40 sm:w-48" />
           </a>
-          <div className="hidden max-w-full text-xs font-semibold uppercase text-muted-foreground sm:block">
-            <a href="https://smartads.in/" target="_blank" rel="noreferrer" className="hover:text-primary">SmartAds</a>
-            <span> / </span>
-            <a href="#" className="text-foreground hover:text-primary">Tools</a>
+
+          {/* Dynamic Breadcrumb */}
+          <div className="hidden max-w-full text-xs font-semibold uppercase text-muted-foreground sm:flex items-center gap-1.5">
+            <a href="https://smartads.in/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
+              SmartAds
+            </a>
+            <span>/</span>
+            {activeToolObj ? (
+              <>
+                <a href="#" className="hover:text-primary transition-colors">
+                  Tools
+                </a>
+                <span>/</span>
+                <span className="text-foreground font-bold">{activeToolObj.name}</span>
+              </>
+            ) : (
+              <span className="text-foreground">Tools</span>
+            )}
           </div>
         </div>
 
@@ -50,7 +77,10 @@ export function Header() {
               {item.label}
             </a>
           ))}
-          <Select onValueChange={(value) => (window.location.hash = value)}>
+          <Select
+            value={currentTool || undefined}
+            onValueChange={(value) => (window.location.hash = value)}
+          >
             <SelectTrigger className="w-[140px] rounded-full h-9 text-xs font-semibold uppercase">
               <SelectValue placeholder="Tools" />
             </SelectTrigger>
@@ -102,7 +132,12 @@ export function Header() {
           <div className="border-t border-border my-2 pt-2">
             <div className="text-xs font-semibold uppercase text-muted-foreground px-3 py-1">Tools</div>
             {ACTIVE_PLANNERS.map((tool) => (
-              <a key={tool.slug} href={`#${tool.slug}`} className="block rounded-sm p-3 text-sm hover:bg-muted">
+              <a
+                key={tool.slug}
+                href={`#${tool.slug}`}
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-sm p-3 text-sm hover:bg-muted"
+              >
                 {tool.name}
               </a>
             ))}

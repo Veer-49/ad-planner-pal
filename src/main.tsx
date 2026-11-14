@@ -39,39 +39,15 @@ function App() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  // Determine which component to display
   let content: React.ReactNode;
   if (!activeTool || activeTool === "home" || activeTool === "tools") {
     content = <HomePage />;
   } else if (TOOLS_MAP[activeTool]) {
     const ActiveComponent = TOOLS_MAP[activeTool];
-    content = (
-      <div>
-        <div className="bg-smartads-blue/40 border-b border-border py-2 px-4">
-          <div className="max-w-7xl mx-auto text-xs font-semibold">
-            <a href="#" className="text-primary hover:underline">← Back to all tools</a>
-          </div>
-        </div>
-        <ActiveComponent />
-      </div>
-    );
+    content = <ActiveComponent />;
   } else {
-    // For upcoming tools like influencer, mash-insights, competition-benchmarking, tv-planner
     const tool = getTool(activeTool);
-    if (tool) {
-      content = (
-        <div>
-          <div className="bg-smartads-blue/40 border-b border-border py-2 px-4">
-            <div className="max-w-7xl mx-auto text-xs font-semibold">
-              <a href="#" className="text-primary hover:underline">← Back to all tools</a>
-            </div>
-          </div>
-          <UpcomingToolExperience tool={tool} />
-        </div>
-      );
-    } else {
-      content = <HomePage />;
-    }
+    content = tool ? <UpcomingToolExperience tool={tool} /> : <HomePage />;
   }
 
   return (
