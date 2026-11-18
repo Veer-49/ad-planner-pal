@@ -122,13 +122,13 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
           {/* Menu Icon */}
           <button
             type="button"
-            className="ml-5 flex h-[32px] w-[32px] shrink-0 items-center justify-center bg-transparent text-white hover:bg-white/10"
+            className="ml-5 flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
-            {mobileOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+            {mobileOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
           </button>
         </div>
       </div>
