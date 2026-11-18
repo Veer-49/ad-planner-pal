@@ -76,7 +76,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             <a
               key={item.label}
               href={item.href}
-              className="text-[20px] font-bold text-black transition-colors hover:text-primary"
+              className="text-[20px] font-bold text-white transition-colors hover:text-primary"
             >
               {item.label}
             </a>
@@ -164,7 +164,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
                   />
                 </span>
               )}
-              <span className={`flex items-center justify-center font-bold text-foreground ${
+              <span className={`flex items-center justify-center font-bold text-black ${
                 isScrolled ? 'h-[30px] text-[14px]' : 'h-[25px] text-[15px]'
               }`}>
                 {label}
