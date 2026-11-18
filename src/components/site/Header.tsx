@@ -76,7 +76,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             <a
               key={item.label}
               href={item.href}
-              className="text-[20px] font-bold text-white transition-colors hover:text-primary"
+              className="text-[20px] font-bold text-black transition-colors hover:text-primary"
             >
               {item.label}
             </a>
@@ -87,7 +87,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
           <a
             href="tel:+919004001000"
             aria-label="Call SmartAds at +91 900 400 1000"
-            className="hidden items-center gap-2 text-[13px] font-bold text-white md:flex"
+            className="hidden items-center gap-2 text-[13px] font-bold text-black md:flex"
           >
             <Phone className="h-4 w-4" />
             <span>+91 900 400 1000</span>
