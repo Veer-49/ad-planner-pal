@@ -35,6 +35,7 @@ const SERVICE_NAV = [
 export function Header({ activeTool: initialTool }: { activeTool?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [currentTool, setCurrentTool] = useState(initialTool || "");
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleHash = () => {
@@ -45,6 +46,15 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
     handleHash();
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 100);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const activeTool = getTool(currentTool);
@@ -127,7 +137,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
       )}
 
       {/* Services Navigation Bar */}
-      <nav aria-label="SmartAds services" className="border-t border-border/70 bg-background">
+      <nav aria-label="SmartAds services" className="border-t border-border/70 bg-background transition-all duration-300">
         <div className="mx-auto flex max-w-7xl overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:px-6">
           {SERVICE_NAV.map(({ label, href, icon, redIcon }) => (
             <a
@@ -135,22 +145,28 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
               href={`https://smartads.in/services/${href}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex min-w-[108px] flex-1 flex-col items-center justify-center gap-1 border-r border-border px-2 py-2 text-center last:border-r-0 hover:bg-smartads-blue-soft"
+              className={`group relative flex flex-1 flex-col items-center justify-center gap-1 border-r border-border px-2 py-2 text-center last:border-r-0 hover:bg-smartads-blue-soft transition-all duration-300 ${
+                isScrolled ? 'min-w-[100px] py-1' : 'min-w-[108px] py-2'
+              }`}
             >
-              <span className="relative flex h-[60px] w-[60px] items-center justify-center">
-                <img
-                  src={icon}
-                  alt={`${label} icon`}
-                  className="absolute inset-0 h-[60px] w-[60px] object-contain transition-opacity duration-150"
-                />
-                <img
-                  src={redIcon}
-                  alt={`${label} icon`}
-                  className="absolute inset-0 h-[60px] w-[60px] object-contain opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="h-[25px] flex items-center justify-center text-[15px] font-bold text-foreground">
+              {!isScrolled && (
+                <span className="relative flex h-[60px] w-[60px] items-center justify-center">
+                  <img
+                    src={icon}
+                    alt={`${label} icon`}
+                    className="absolute inset-0 h-[60px] w-[60px] object-contain transition-opacity duration-150"
+                  />
+                  <img
+                    src={redIcon}
+                    alt={`${label} icon`}
+                    className="absolute inset-0 h-[60px] w-[60px] object-contain opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </span>
+              )}
+              <span className={`flex items-center justify-center font-bold text-foreground ${
+                isScrolled ? 'h-[30px] text-[14px]' : 'h-[25px] text-[15px]'
+              }`}>
                 {label}
               </span>
               <span className="flex h-[15px] w-[100px] items-center justify-center">
