@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { Phone, Menu, X, ArrowUpRight, ArrowLeft, Search, LogOut, Heart, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Phone, Menu, X, ArrowUpRight, ArrowLeft, Search, LogOut, Heart, ChevronDown, ArrowUpRight as ExternalLink } from "lucide-react";
 import { TOOLS, getTool } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,6 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [currentTool, setCurrentTool] = useState(initialTool || "");
   const [searchOpen, setSearchOpen] = useState(false);
-  const servicesRef = useRef<HTMLDivElement>(null);
 
   // Keep breadcrumb in sync with hash changes
   useEffect(() => {
@@ -53,18 +52,8 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
 
   const activeToolObj = getTool(currentTool);
 
-  const scrollServices = (direction: "left" | "right") => {
-    if (servicesRef.current) {
-      const scrollAmount = 200;
-      servicesRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-[#f5f7fa] shadow-sm">
       {/* Main Header */}
       <div className="border-b border-gray-200">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
@@ -73,9 +62,12 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             <a href="https://smartads.in/" target="_blank" rel="noreferrer" className="shrink-0">
               <img src="/smartadslogo.webp" alt="SmartAds Logo" className="h-auto w-32 md:w-40" />
             </a>
+            <div className="hidden md:block text-xs text-gray-500 italic">
+              we promote your brand...
+            </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1 ml-4">
               {PRIMARY_NAV.map((item) => (
                 <a
                   key={item.label}
@@ -93,7 +85,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             {/* Search Icon */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="hidden md:flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors"
+              className="hidden md:flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 transition-colors"
               aria-label="Search"
             >
               <Search className="h-5 w-5 text-gray-600" />
@@ -108,21 +100,21 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             </a>
 
             {/* Login Button */}
-            <button className="hidden lg:flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded transition-colors">
+            <button className="hidden lg:flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 rounded transition-colors">
               <LogOut className="h-4 w-4" />
               <span>LOGIN</span>
             </button>
 
             {/* Favorites Icon */}
-            <button className="hidden lg:flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors" aria-label="Favorites">
+            <button className="hidden lg:flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 transition-colors" aria-label="Favorites">
               <Heart className="h-5 w-5 text-gray-600" />
             </button>
 
             {/* Free Quote Button */}
             <ContactModal>
-              <Button className="hidden sm:flex flex-col items-center justify-center h-12 px-4 bg-orange-500 hover:bg-orange-600 text-white font-bold">
-                <span className="text-xs">FREE</span>
-                <span>QUOTE</span>
+              <Button className="hidden sm:flex flex-col items-center justify-center h-12 px-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded">
+                <span className="text-xs leading-tight">FREE</span>
+                <span className="text-xs leading-tight">QUOTE</span>
               </Button>
             </ContactModal>
 
@@ -141,7 +133,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
         </div>
 
         {/* Mobile Only Header */}
-        <div className="md:hidden flex items-center justify-between px-4 py-2 border-t border-gray-100">
+        <div className="md:hidden flex items-center justify-between px-4 py-2 border-t border-gray-200">
           <button
             onClick={() => setSearchOpen(!searchOpen)}
             className="flex items-center justify-center w-10 h-10"
@@ -150,9 +142,9 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             <Search className="h-5 w-5 text-gray-600" />
           </button>
           <ContactModal>
-            <Button className="flex flex-col items-center justify-center h-10 px-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs">
-              <span>FREE</span>
-              <span>QUOTE</span>
+            <Button className="flex flex-col items-center justify-center h-10 px-3 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded">
+              <span className="text-xs leading-tight">FREE</span>
+              <span className="text-xs leading-tight">QUOTE</span>
             </Button>
           </ContactModal>
           <Button
@@ -166,54 +158,43 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
         </div>
       </div>
 
-      {/* Services Navigation Bar */}
-      <div className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto max-w-7xl px-4 py-3">
-          <div className="flex items-center gap-2">
-            {/* Scroll Left Button */}
-            <button
-              onClick={() => scrollServices("left")}
-              className="hidden md:flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 transition-colors shrink-0"
-              aria-label="Scroll services left"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-
-            {/* Services Container */}
-            <div
-              ref={servicesRef}
-              className="flex items-center gap-4 overflow-x-auto scrollbar-hide scroll-smooth py-2"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {SERVICES.map((service) => (
-                <a
-                  key={service.name}
-                  href={service.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-1 shrink-0 group"
-                >
-                  <div className="w-14 h-14 rounded-full bg-white border-2 border-gray-200 group-hover:border-orange-500 transition-colors flex items-center justify-center overflow-hidden">
+      {/* Services Navigation Bar - Grid Layout */}
+      <div className="border-b border-gray-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-6">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-6">
+            {SERVICES.map((service) => (
+              <a
+                key={service.name}
+                href={service.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-2 group"
+              >
+                <div className="relative">
+                  <div className="w-16 h-16 rounded-full bg-white border-2 border-blue-200 group-hover:border-red-500 transition-colors flex items-center justify-center overflow-hidden">
                     {/* Placeholder for service icons - replace with actual images */}
-                    <span className="text-xs font-bold text-gray-600 group-hover:text-orange-500">
+                    <span className="text-sm font-bold text-gray-600 group-hover:text-red-500">
                       {service.name.substring(0, 2).toUpperCase()}
                     </span>
                   </div>
-                  <span className="text-xs font-bold text-gray-700 group-hover:text-orange-500 transition-colors">
+                  {/* Arrow indicator in top right */}
+                  <div className="absolute -top-1 -right-1">
+                    <ExternalLink className="h-4 w-4 text-gray-400 group-hover:text-red-500" />
+                  </div>
+                </div>
+                <div className="flex flex-col items-center gap-1 w-full">
+                  <span className="text-sm font-bold text-gray-700 group-hover:text-red-500 transition-colors text-center">
                     {service.name}
                   </span>
-                </a>
-              ))}
-            </div>
-
-            {/* Scroll Right Button */}
-            <button
-              onClick={() => scrollServices("right")}
-              className="hidden md:flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 transition-colors shrink-0"
-              aria-label="Scroll services right"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
+                  {/* Horizontal line with chevron */}
+                  <div className="flex items-center gap-1 w-full">
+                    <div className="flex-1 h-px bg-gray-300"></div>
+                    <ChevronDown className="h-3 w-3 text-gray-400 group-hover:text-red-500" />
+                    <div className="flex-1 h-px bg-gray-300"></div>
+                  </div>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -223,7 +204,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="lg:hidden border-t border-gray-200 bg-white px-4 py-4 space-y-2 max-h-[calc(100dvh-200px)] overflow-y-auto"
+          className="lg:hidden border-t border-gray-200 bg-white px-4 py-4 space-y-2 max-h-[calc(100dvh-300px)] overflow-y-auto"
         >
           {PRIMARY_NAV.map((item) => (
             <a
@@ -269,7 +250,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             <input
               type="text"
               placeholder="Search..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
               autoFocus
             />
           </div>
