@@ -120,17 +120,16 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
           </ContactModal>
 
           {/* Menu Icon */}
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-9 w-9 border-0 bg-white text-smartads-blue lg:hidden"
+          <button
+            type="button"
+            className="ml-5 flex h-[26px] w-[26px] shrink-0 items-center justify-center bg-transparent text-white lg:hidden"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+          </button>
         </div>
       </div>
 
