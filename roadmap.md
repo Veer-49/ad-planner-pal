@@ -9,3 +9,4 @@
 - [x] Fix the existing route type error and complete required page metadata.
 - [ ] Verify all pages at phone, tablet, laptop and wide-desktop widths; fix overflow, crowded controls, menus and forms; confirm a clean build.
 - [x] Add tailored preview content and two-step enquiry forms to the three upcoming tools.
+- [x] Build one responsive SmartAds header with breadcrumb, mobile menu, quote action, and services strip from the supplied reference; verified desktop, tablet, and phone layouts plus tool navigation.
