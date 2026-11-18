@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Search, LogIn, Heart } from "lucide-react";
 import { TOOLS, getTool } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
 import { Button } from "@/components/ui/button";
@@ -83,20 +83,43 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex h-[81px] items-center justify-end gap-3 bg-[#ADC9DA] px-8 lg:gap-4 lg:px-8">
+          {/* Search Icon */}
+          <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white">
+            <Search className="h-5 w-5 text-smartads-blue" />
+          </div>
+
+          {/* Phone Number */}
           <a
             href="tel:+919004001000"
             aria-label="Call SmartAds at +91 900 400 1000"
-            className="hidden items-center gap-2 text-[13px] font-bold text-black md:flex"
+            className="hidden items-center gap-2 text-[13px] font-bold text-white md:flex"
           >
             <Phone className="h-4 w-4" />
             <span>+91 900 400 1000</span>
           </a>
+
+          {/* Login Icon + Text */}
+          <div className="hidden items-center gap-2 md:flex">
+            <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white">
+              <LogIn className="h-5 w-5 text-smartads-blue" />
+            </div>
+            <span className="text-[13px] font-bold text-white">LOGIN</span>
+          </div>
+
+          {/* Heart Icon */}
+          <div className="hidden h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white md:flex">
+            <Heart className="h-5 w-5 text-smartads-blue" />
+          </div>
+
+          {/* Free Quote Button */}
           <ContactModal>
-            <Button className="rounded-[15px] bg-[#f3313e] px-3 py-2 text-[14px] font-black text-white shadow-md hover:bg-red-700">
+            <Button className="rounded-[13px] bg-[#f32f38] px-4 py-2 text-[13px] font-extrabold text-white shadow-[0_4px_6px_rgba(0,0,0,0.35)] hover:bg-red-700">
               FREE<br />QUOTE
             </Button>
           </ContactModal>
+
+          {/* Menu Icon */}
           <Button
             variant="outline"
             size="icon"
