@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Monitor, TrendingUp, ArrowRight, ChevronRight, Target, BarChart3, Globe, Smartphone, Clock, Award, MapPin, Train, Building2, AlertCircle, User, Phone, Check } from "lucide-react";
+import { Monitor, TrendingUp, ArrowRight, ArrowLeft, ChevronRight, Target, BarChart3, Globe, Smartphone, Clock, Award, MapPin, Train, Building2, AlertCircle, User, Phone, Check } from "lucide-react";
 import toolDoohImage from "@/assets/tool-dooh.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1735,6 +1735,15 @@ export function DOOHPlanner() {
             </Card>
           </div>
         </div>
+      </section>
+
+      {/* Back to All Tools */}
+      <section className="text-center py-4">
+        <a href="#">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
+        </a>
       </section>
     </div>
   );

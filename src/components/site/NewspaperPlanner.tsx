@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Newspaper, ArrowRight, Check, Zap, Calendar, TrendingUp, Shield, Target, DollarSign, Phone, Users, Calculator, BarChart3, Award, Globe } from "lucide-react";
+import { Newspaper, ArrowRight, ArrowLeft, Check, Zap, Calendar, TrendingUp, Shield, Target, DollarSign, Phone, Users, Calculator, BarChart3, Award, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -1560,6 +1560,15 @@ export function NewspaperPlanner() {
             </Card>
           </div>
         </div>
+      </section>
+
+      {/* Back to All Tools */}
+      <section className="text-center py-4">
+        <a href="#">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
+        </a>
       </section>
     </div>
   );

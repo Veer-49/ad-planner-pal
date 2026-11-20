@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Monitor, Users, TrendingUp, ArrowRight, Check, Target, Globe, Smartphone, Tv, MapPin, Award, HelpCircle, Phone } from "lucide-react";
+import { Monitor, Users, TrendingUp, ArrowRight, ArrowLeft, Check, Target, Globe, Smartphone, Tv, MapPin, Award, HelpCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -1346,6 +1346,15 @@ export function IPLPlanner() {
             </CardContent>
           </Card>
         </div>
+      </section>
+
+      {/* Back to All Tools */}
+      <section className="text-center py-4">
+        <a href="#">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
+        </a>
       </section>
     </div>
   );

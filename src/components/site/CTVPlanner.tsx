@@ -1420,9 +1420,11 @@ export function CTVPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <Button variant="outline" className="gap-2">
-          Back to All Tools <ArrowLeft className="h-4 w-4" />
-        </Button>
+        <a href="#">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
+        </a>
       </section>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Target, BarChart3, Zap, Check, HelpCircle, Brain, Clock, Monitor, Volume2, FileText, Play, User, Globe, TrendingUp, Phone } from "lucide-react";
+import { Target, BarChart3, Zap, Check, HelpCircle, Brain, Clock, Monitor, Volume2, FileText, Play, User, Globe, TrendingUp, Phone, ArrowLeft } from "lucide-react";
 import toolProgrammaticImage from "@/assets/tool-programmatic.jpg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1053,6 +1053,15 @@ export function ProgrammaticPlanner() {
             </Card>
           </div>
         </div>
+      </section>
+
+      {/* Back to All Tools */}
+      <section className="text-center py-4">
+        <a href="#">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
+        </a>
       </section>
     </div>
   );

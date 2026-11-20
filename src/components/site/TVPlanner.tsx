@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Tv, Play, Clock, Eye, TrendingUp, Zap, ArrowRight, Users, Target, Award, Globe, Phone, Check } from "lucide-react";
+import { Tv, Play, Clock, Eye, TrendingUp, Zap, ArrowRight, ArrowLeft, Users, Target, Award, Globe, Phone, Check } from "lucide-react";
 import toolTvImage from "@/assets/tool-tv.jpg";
 
 export function TVPlanner() {
@@ -649,6 +649,15 @@ export function TVPlanner() {
             </Card>
           </div>
         </div>
+      </section>
+
+      {/* Back to All Tools */}
+      <section className="text-center py-4">
+        <a href="#">
+          <Button variant="outline" className="gap-2">
+            Back to All Tools <ArrowLeft className="h-4 w-4" />
+          </Button>
+        </a>
       </section>
     </div>
   );
