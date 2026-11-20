@@ -1,5 +1,28 @@
-import { MapPin } from "lucide-react";
+import { BadgeCheck, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const USEFUL_LINKS = [
+  { label: "Airport Advertising", href: "/services/airport/airport-advertising" },
+  { label: "Akasa Air Advertising", href: "/services/airline/akasa-air-advertising" },
+  { label: "Alive Magazine Advertising", href: "/services/magazine/alive-magazine-advertising" },
+  { label: "Fitsair Airline Advertising", href: "/services/airline/fitsair-airline-advertising" },
+  { label: "Gomantak Newspaper Advertising", href: "/services/newspaper/gomantak-newspaper-advertising" },
+  { label: "Jagran Prakashan Network Radio Advertising", href: "/services/radio/jagran-prakashan-network-radio-advertising" },
+  { label: "Kite Branding", href: "/services/traditional/kite-branding" },
+  { label: "NY Cinema Advertising", href: "/services/cinema/ny-cinema-advertising" },
+  { label: "O Heraldo Newspaper Advertising", href: "/services/newspaper/o-heraldo-newspaper-advertising" },
+  { label: "Petrol Pump Hoarding Advertising", href: "/services/outdoor/petrol-pump-hoarding-advertising" },
+  { label: "Puthiya Thalaimurai News TV Advertising", href: "/services/television/puthiya-thalaimurai-news-tv-advertising" },
+  { label: "Reputation and Visibility Planning", href: "/services/media-production/reputation-and-visibility-planning" },
+  { label: "Cable Car Ropeway Advertising", href: "/services/traditional/cable-car-ropeway-advertising" },
+  { label: "SME and Startup Digital Advertising", href: "/services/digital/sme-and-startup-digital-advertising" },
+  { label: "Suman Saurabh Magazine Advertising", href: "/services/magazine/suman-saurabh-magazine-advertising" },
+  { label: "Technology Digital Advertising", href: "/services/digital/technology-digital-advertising" },
+  { label: "Top FM Advertising", href: "/services/radio/top-fm-advertising" },
+  { label: "UFO Cinema Advertising", href: "/services/cinema/ufo-cinema-advertising" },
+  { label: "Wall Painting Advertising", href: "/services/outdoor/wall-painting-advertising" },
+  { label: "Zee Delhi NCR News TV Advertising", href: "/services/television/zee-delhi-ncr-news-tv-advertising" },
+];
 
 export function Footer() {
   return (
@@ -171,6 +194,33 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      <section aria-labelledby="useful-links-heading" className="border-y border-border bg-background">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+          <div className="mb-5 flex items-center gap-2 text-primary">
+            <span aria-hidden="true" className="h-px flex-1 bg-primary" />
+            <h2 id="useful-links-heading" className="text-sm font-bold tracking-normal text-primary">
+              USEFUL LINKS
+            </h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-primary" />
+          </div>
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
+            {USEFUL_LINKS.map((link) => (
+              <li key={link.href} className="flex min-w-0 items-start gap-2 text-[13px] leading-5">
+                <BadgeCheck aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                <a
+                  href={`https://smartads.in${link.href}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-w-0 break-words text-foreground transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ================= COPYRIGHT ================= */}
       <div className="border-t border-white/40">
