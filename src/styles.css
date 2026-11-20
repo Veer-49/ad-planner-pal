@@ -64,7 +64,7 @@
   --smartads-red-dark: oklch(0.55 0.22 25);
   --smartads-blue: #ADC9DA;
   --smartads-blue-dark: oklch(0.39 0.035 242);
-  --smartads-blue-soft: oklch(0.94 0.025 225);
+  --smartads-blue-soft: #ADC9DA;
   --smartads-gold: oklch(0.75 0.14 75);
   --surface: oklch(0.985 0.006 225);
   --shadow-sm: 0 2px 10px color-mix(in oklab, var(--foreground) 8%, transparent);
