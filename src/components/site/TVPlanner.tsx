@@ -304,10 +304,10 @@ export function TVPlanner() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+              <h2 className="font-display text-[32px] md:text-[40px] tracking-tight text-foreground mb-6">
                 Master Indian TV Advertising Formats
               </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mb-8">
+              <p className="text-[15px] text-muted-foreground max-w-3xl mb-8">
                 Television in India offers a complex ecosystem of advertising formats beyond the standard commercial. From aggressive "L-Bands" to subtle "Laptop Branding," use this interactive guide to visualize and understand every format available.
               </p>
               <Button size="lg" className="gap-2 bg-red-600 hover:bg-red-700 text-white" onClick={() => document.getElementById('tv-form')?.scrollIntoView({ behavior: 'smooth' })}>
@@ -332,7 +332,7 @@ export function TVPlanner() {
         <div className="px-4 md:px-6 lg:px-8 py-6">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-6">
-              <h3 className="font-display text-2xl tracking-tight">Why Choose TV Advertising?</h3>
+              <h3 className="font-display text-[24px] tracking-tight">Why Choose TV Advertising?</h3>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
@@ -359,8 +359,8 @@ export function TVPlanner() {
       <div className="px-4 md:px-6 lg:px-8 py-8 bg-smartads-blue" id="tv-form">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-6">
-              <h3 className="font-display text-2xl tracking-tight">Ad Format Visualizer</h3>
-              <p className="text-muted-foreground">Select an ad type from the list to preview how it appears on a typical Indian News Channel layout</p>
+              <h3 className="font-display text-[24px] tracking-tight">Ad Format Visualizer</h3>
+              <p className="text-[15px] text-muted-foreground">Select an ad type from the list to preview how it appears on a typical Indian News Channel layout</p>
             </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Ad Format Selector */}
