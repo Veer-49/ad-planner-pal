@@ -1,27 +1,54 @@
-import { BadgeCheck, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const USEFUL_LINKS = [
-  { label: "Airport Advertising", href: "/services/airport/airport-advertising" },
-  { label: "Akasa Air Advertising", href: "/services/airline/akasa-air-advertising" },
-  { label: "Alive Magazine Advertising", href: "/services/magazine/alive-magazine-advertising" },
-  { label: "Fitsair Airline Advertising", href: "/services/airline/fitsair-airline-advertising" },
-  { label: "Gomantak Newspaper Advertising", href: "/services/newspaper/gomantak-newspaper-advertising" },
-  { label: "Jagran Prakashan Network Radio Advertising", href: "/services/radio/jagran-prakashan-network-radio-advertising" },
-  { label: "Kite Branding", href: "/services/traditional/kite-branding" },
-  { label: "NY Cinema Advertising", href: "/services/cinema/ny-cinema-advertising" },
-  { label: "O Heraldo Newspaper Advertising", href: "/services/newspaper/o-heraldo-newspaper-advertising" },
-  { label: "Petrol Pump Hoarding Advertising", href: "/services/outdoor/petrol-pump-hoarding-advertising" },
-  { label: "Puthiya Thalaimurai News TV Advertising", href: "/services/television/puthiya-thalaimurai-news-tv-advertising" },
-  { label: "Reputation and Visibility Planning", href: "/services/media-production/reputation-and-visibility-planning" },
-  { label: "Cable Car Ropeway Advertising", href: "/services/traditional/cable-car-ropeway-advertising" },
-  { label: "SME and Startup Digital Advertising", href: "/services/digital/sme-and-startup-digital-advertising" },
-  { label: "Suman Saurabh Magazine Advertising", href: "/services/magazine/suman-saurabh-magazine-advertising" },
-  { label: "Technology Digital Advertising", href: "/services/digital/technology-digital-advertising" },
-  { label: "Top FM Advertising", href: "/services/radio/top-fm-advertising" },
-  { label: "UFO Cinema Advertising", href: "/services/cinema/ufo-cinema-advertising" },
-  { label: "Wall Painting Advertising", href: "/services/outdoor/wall-painting-advertising" },
-  { label: "Zee Delhi NCR News TV Advertising", href: "/services/television/zee-delhi-ncr-news-tv-advertising" },
+  { label: "Advertising Train Stations Mumbai India", href: "https://smartads.in/services/media/advertising-train-stations-mumbai-india" },
+  { label: "Advertising On Bus Mumbai Delhi India", href: "https://smartads.in/services/media/advertising-on-bus-mumbai-delhi-india" },
+  { label: "Airport Advertising Airline Ads", href: "https://smartads.in/services/media/airport-advertising-airline-ads" },
+  { label: "Auto Ads Rickshaw Advertising", href: "https://smartads.in/services/media/auto-ads-rickshaw-advertising" },
+  { label: "Auto Rickshaw Advertising Branding", href: "https://smartads.in/services/media/auto-rickshaw-advertising-branding" },
+  { label: "Best Bus Advertising Mumbai India", href: "https://smartads.in/services/media/best-bus-advertising-mumbai-india" },
+  { label: "Best Bus Advertising Rates Mumbai Delhi India", href: "https://smartads.in/services/media/best-bus-advertising-rates-mumbai-delhi-india" },
+  { label: "Best Bus Advertising Rates Delhi Mumbai India", href: "https://smartads.in/services/media/best-bus-advertising-rates-delhi-mumbai-india" },
+  { label: "Bus Advertising Rates Mumbai India", href: "https://smartads.in/services/media/bus-advertising-rates-mumbai-india" },
+  { label: "Bus Advertisement Mumbai Delhi India", href: "https://smartads.in/services/media/bus-advertisement-mumbai-delhi-india" },
+  { label: "Bus Advertising Mumbai Delhi India", href: "https://smartads.in/services/media/bus-advertising-mumbai-delhi-india" },
+  { label: "Bus Advertising Rates Mumbai Delhi India", href: "https://smartads.in/services/media/bus-advertising-rates-mumbai-delhi-india" },
+  { label: "Bus Bench Advertising Mumbai Delhi India", href: "https://smartads.in/services/media/bus-bench-advertising-mumbai-delhi-india" },
+  { label: "Bus Shelter Advertising Mumbai Delhi India", href: "https://smartads.in/services/media/bus-shelter-advertising-mumbai-delhi-india" },
+  { label: "Bus Shelter Advertising Delhi Mumbai India", href: "https://smartads.in/services/media/bus-shelter-advertising-delhi-mumbai-india" },
+  { label: "Bus Stop Ad Mumbai Delhi India", href: "https://smartads.in/services/media/bus-stop-ad-mumbai-delhi-india" },
+  { label: "Bus Stop Billboard Mumbai Delhi India", href: "https://smartads.in/services/media/bus-stop-billboard-mumbai-delhi-india" },
+  { label: "Bus Stop Branding Mumbai Delhi India", href: "https://smartads.in/services/media/bus-stop-branding-mumbai-delhi-india" },
+  { label: "Bus Wrap Advertising Mumbai Delhi India", href: "https://smartads.in/services/media/bus-wrap-advertising-mumbai-delhi-india" },
+  { label: "Canter Activity Advertising Mobile Van Ads", href: "https://smartads.in/services/media/canter-activity-advertising-mobile-van-ads" },
+  { label: "Cinema Advertising", href: "https://smartads.in/services/media/cinema-advertising" },
+  { label: "Cinema Advertising India", href: "https://smartads.in/services/media/cinema-advertising-india" },
+  { label: "College Campus Marketing Brand Promotion", href: "https://smartads.in/services/media/college-campus-marketing-brand-promotion" },
+  { label: "Cycle Advertising Tricycle", href: "https://smartads.in/services/media/cycle-advertising-tricycle" },
+  { label: "Digital Banner Web Banner", href: "https://smartads.in/services/media/digital-banner-web-banner" },
+  { label: "Digital Bus Stop Advertising Mumbai Delhi India", href: "https://smartads.in/services/media/digital-bus-stop-advertising-mumbai-delhi-india" },
+  { label: "Digital Marketing Solutions Online Advertising", href: "https://smartads.in/services/media/digital-marketing-solutions-online-advertising" },
+  { label: "Hotel Advertisement", href: "https://smartads.in/services/media/hotel-advertisement" },
+  { label: "In Store Branding In Shop Branding", href: "https://smartads.in/services/media/in-store-branding-in-shop-branding" },
+  { label: "Lookwalker Activity", href: "https://smartads.in/services/media/lookwalker-activity" },
+  { label: "Magazine Ads Magazine Advertisements", href: "https://smartads.in/services/media/magazine-ads-magazine-advertisements" },
+  { label: "Metro Advertising Mumbai Delhi India", href: "https://smartads.in/services/media/metro-advertising-mumbai-delhi-india" },
+  { label: "Mobile Shop Branding", href: "https://smartads.in/services/media/mobile-shop-branding" },
+  { label: "Mumbai Local Train Advertising Platform Ads", href: "https://smartads.in/services/media/mumbai-local-train-advertising-platform-ads" },
+  { label: "Newspaper Advertising Newspaper Ads", href: "https://smartads.in/services/media/newspaper-advertising-newspaper-ads" },
+  { label: "No Parking Board Advertising", href: "https://smartads.in/services/media/no-parking-board-advertising" },
+  { label: "Non Traditional Advertising", href: "https://smartads.in/services/media/non-traditional-advertising" },
+  { label: "Outdoor Advertising Ooh Advertising", href: "https://smartads.in/services/media/outdoor-advertising-ooh-advertising" },
+  { label: "Pamphlet Distribution Newspaper Inserts", href: "https://smartads.in/services/media/pamphlet-distribution-newspaper-inserts" },
+  { label: "Radio Advertising Fm Radio", href: "https://smartads.in/services/media/radio-advertising-fm-radio" },
+  { label: "Railway Advertisement Mumbai India", href: "https://smartads.in/services/media/railway-advertisement-mumbai-india" },
+  { label: "Railway Advertising Mumbai India", href: "https://smartads.in/services/media/railway-advertising-mumbai-india" },
+  { label: "Train Advertising Mumbai India", href: "https://smartads.in/services/media/train-advertising-mumbai-india" },
+  { label: "Train Branding Mumbai India", href: "https://smartads.in/services/media/train-branding-mumbai-india" },
+  { label: "Tricycle Advertising Tricycle", href: "https://smartads.in/services/media/tricycle-advertising-tricycle" },
+  { label: "Tv Advertising Tv Ads", href: "https://smartads.in/services/media/tv-advertising-tv-ads" },
+  { label: "Uber Car Branding", href: "https://smartads.in/services/media/uber-car-branding" },
 ];
 
 export function Footer() {
@@ -207,9 +234,14 @@ export function Footer() {
           <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
             {USEFUL_LINKS.map((link) => (
               <li key={link.href} className="flex min-w-0 items-start gap-2 text-[13px] leading-5">
-                <BadgeCheck aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                <img
+                  src="https://smartads.in/_next/static/media/smartads_loading.b7f3aca2.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                />
                 <a
-                  href={`https://smartads.in${link.href}`}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-w-0 break-words text-foreground transition-colors hover:text-primary"
