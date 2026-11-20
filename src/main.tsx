@@ -12,6 +12,7 @@ import { ProgrammaticPlanner } from "./components/site/ProgrammaticPlanner";
 import { RadioPlanner } from "./components/site/RadioPlanner";
 import { TVPlanner } from "./components/site/TVPlanner";
 import { UpcomingToolExperience } from "./components/site/UpcomingToolExperience";
+import { Seo } from "./components/site/Seo";
 import "./styles.css";
 
 const TOOLS_MAP: Record<string, React.ComponentType> = {
@@ -48,6 +49,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col justify-between">
+      <Seo slug={activeTool} />
       <Header activeTool={activeTool} />
       <main className="flex-1">
         {ActiveComponent ? <ActiveComponent /> : <HomePage />}
