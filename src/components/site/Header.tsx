@@ -113,22 +113,25 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
           </div>
 
           {/* Free Quote Button */}
-          <ContactModal>
-            <Button className="rounded-[13px] bg-[#f32f38] px-4 py-2 text-[13px] font-extrabold text-white shadow-[0_4px_6px_rgba(0,0,0,0.35)] hover:bg-red-700">
-              FREE<br />QUOTE
-            </Button>
-          </ContactModal>
+          <a
+            href="https://smartads.in/contact-us"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-[13px] bg-[#f32f38] px-4 py-2 text-center text-[13px] font-extrabold text-white shadow-[0_4px_6px_rgba(0,0,0,0.35)] hover:bg-red-700 inline-block"
+          >
+            FREE<br />QUOTE
+          </a>
 
           {/* Menu Icon */}
           <button
             type="button"
-            className="ml-5 flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30"
+            className="ml-5 flex h-[32px] w-[32px] shrink-0 items-center justify-center bg-transparent text-white hover:bg-white/10 lg:hidden"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
-            {mobileOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
+            {mobileOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
           </button>
         </div>
       </div>
