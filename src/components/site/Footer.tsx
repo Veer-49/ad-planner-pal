@@ -69,7 +69,7 @@ export function Footer() {
             <div className="mt-1 mb-3 h-[2px] w-full bg-[#ff1e2d]" />
 
             <div className="grid grid-cols-2 gap-x-4">
-              <ul className="space-y-[6px] text-[14px] leading-[1.45]">
+              <ul className="space-y-[6px] text-[15px] leading-[1.45]">
                 <li>
                   <a href="https://smartads.in/" className="hover:text-[#ff1e2d]">
                     Home
@@ -107,7 +107,7 @@ export function Footer() {
                 </li>
               </ul>
 
-              <ul className="space-y-[6px] text-[14px] leading-[1.45]">
+              <ul className="space-y-[6px] text-[15px] leading-[1.45]">
                 <li>
                   <a href="#" className="hover:text-[#ff1e2d]">
                     Sitemap
@@ -160,7 +160,7 @@ export function Footer() {
 
             <div className="mt-1 mb-3 h-[2px] w-[220px] max-w-full bg-[#ff1e2d]" />
 
-            <div className="space-y-1 break-words text-[14px] leading-[1.45]">
+            <div className="space-y-1 break-words text-[15px] leading-[1.45]">
               <p>CALL: +91 900 400 1000</p>
               <p>Landline: +91 22 4567 0088</p>
               <p>Email: support@smartads.in</p>
@@ -215,7 +215,7 @@ export function Footer() {
               </Button>
             </div>
 
-            <p className="mt-3 text-[14px] font-semibold">
+            <p className="mt-3 text-[15px] font-semibold">
               We never spam!
             </p>
           </div>

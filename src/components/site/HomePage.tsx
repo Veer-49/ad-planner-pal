@@ -33,10 +33,10 @@ export function HomePage() {
             <div className="mb-5 text-xs font-bold uppercase text-smartads-blue-dark">
               India's media planning platform
             </div>
-            <h1 className="max-w-3xl text-5xl font-bold leading-[1.05] md:text-7xl">
+            <h1 className="max-w-3xl text-5xl font-bold leading-[1.05] md:text-6xl">
               Smarter media plans. <span className="text-primary">Stronger campaigns.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/75 md:text-xl">
+            <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-foreground/75">
               Plan, price and pace campaigns across every major Indian media channel with practical tools built by experienced media specialists.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -63,7 +63,7 @@ export function HomePage() {
               ["₹1200Cr", "Media handled"],
             ].map(([v, l]) => (
               <div key={l} className="border-b border-r border-border p-5 last:border-r-0 md:border-b-0">
-                <div className="text-2xl font-bold text-foreground md:text-3xl">{v}</div>
+                <div className="text-2xl font-bold text-foreground">{v}</div>
                 <div className="mt-1 text-xs font-semibold uppercase text-muted-foreground">{l}</div>
               </div>
             ))}
@@ -77,12 +77,12 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <div className="mb-3 text-xs font-bold uppercase text-primary">Media planning tools</div>
-              <h2 className="text-3xl font-bold md:text-4xl">Choose the right tool for your campaign</h2>
-              <p className="mt-2 text-muted-foreground max-w-xl">
+              <h2 className="text-[24px] font-bold md:text-[32px]">Choose the right tool for your campaign</h2>
+              <p className="mt-2 text-[15px] text-muted-foreground max-w-xl">
                 Search by channel or planner type. Every tool is free to use and gives you an immediate planning estimate.
               </p>
             </div>
-            <div className="text-sm font-medium text-muted-foreground">
+            <div className="text-[15px] font-medium text-muted-foreground">
               Showing <span className="font-bold text-foreground">{filtered.length}</span> of {TOOLS.length} tools
             </div>
           </div>
