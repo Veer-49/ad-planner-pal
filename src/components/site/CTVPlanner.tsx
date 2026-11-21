@@ -516,12 +516,22 @@ export function CTVPlanner() {
     gender: "",
     duration: ""
   });
-  useShareablePlan(formData, setFormData);
-
   const [showEstimates, setShowEstimates] = useState(false);
   const [estimate, setEstimate] = useState<any>(null);
   const estimatesRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
+
+  useShareablePlan(formData, setFormData, () => {
+    try {
+      setEstimate(calculateCTVEstimate(formData));
+      setShowEstimates(true);
+      setTimeout(() => {
+        estimatesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    } catch (error) {
+      console.error("Hydration calculation error:", error);
+    }
+  });
 
   const handleCityToggle = (city: string) => {
     setFormData(prev => ({

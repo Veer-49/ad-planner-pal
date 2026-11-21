@@ -127,7 +127,13 @@ export function NewspaperPlanner() {
     contactEmail: "",
     contactPhone: ""
   });
-  useShareablePlan(formData, setFormData);
+  useShareablePlan(formData, setFormData, () => {
+    setCurrentStep(3);
+    calculateAdCost();
+    setTimeout(() => {
+      document.getElementById("newspaper-estimate")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  });
 
   // Handle ad type changes with special logic
   const handleAdTypeChange = (value: string) => {
@@ -967,7 +973,7 @@ export function NewspaperPlanner() {
 
           {/* Results (shown in Step 3 after calculation) */}
           {currentStep === 3 && calculationResult && (
-            <div className="space-y-6">
+            <div id="newspaper-estimate" className="space-y-6">
               <div>
                 <h4 className="text-xl font-semibold mb-4">Your Campaign Estimate</h4>
                 <p className="text-muted-foreground mb-6">Here's your newspaper ad cost estimate</p>

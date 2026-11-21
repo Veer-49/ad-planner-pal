@@ -515,11 +515,18 @@ export function IPLPlanner() {
     targetTeams: [] as string[],
     mediaTypes: [] as string[]
   });
-  useShareablePlan(formData, setFormData);
-
   const [showEstimate, setShowEstimate] = useState(false);
   const [estimate, setEstimate] = useState<any>(null);
   const formRef = useRef<HTMLDivElement>(null);
+  const estimateRef = useRef<HTMLDivElement>(null);
+
+  useShareablePlan(formData, setFormData, () => {
+    setEstimate(calculateIPLEstimate(formData));
+    setShowEstimate(true);
+    setTimeout(() => {
+      estimateRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  });
 
   const handleTeamToggle = (team: string) => {
     setFormData(prev => ({
@@ -900,7 +907,7 @@ export function IPLPlanner() {
 
             {/* Estimate Results */}
             {showEstimate && estimate && (
-              <div className="mt-8 space-y-6">
+              <div ref={estimateRef} className="mt-8 space-y-6">
                 {estimate.warning && (
                   <div className="p-4 rounded-sm border border-red-200 bg-red-50 text-red-800">
                     <div className="text-sm font-medium">{estimate.warning}</div>

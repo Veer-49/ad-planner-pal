@@ -148,8 +148,6 @@ export function ProgrammaticPlanner() {
     contextualKeywords: "",
     audienceSegments: [] as string[]
   });
-  useShareablePlan(formData, setFormData);
-
   const [showResults, setShowResults] = useState(false);
   const [results, setResults] = useState<CampaignEstimates | null>(null);
 
@@ -296,6 +294,18 @@ export function ProgrammaticPlanner() {
 
     return estimates;
   }, [formData, formData.selectedChannels, formData.location, formData.duration, formData.budget, formData.audienceSegments, formData.ageGroup, formData.gender, formData.interests, formData.contextualKeywords]);
+
+  // Runs after a shared ?plan= link hydrates formData — calculateEstimates is
+  // already recomputed from the merged state at this point.
+  useShareablePlan(formData, setFormData, () => {
+    if (calculateEstimates) {
+      setResults(calculateEstimates);
+      setShowResults(true);
+      setTimeout(() => {
+        document.getElementById("programmatic-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  });
 
   const handleGeneratePlan = () => {
     const estimates = calculateEstimates;
@@ -690,7 +700,7 @@ export function ProgrammaticPlanner() {
 
         {/* Results Section */}
         {showResults && results && (
-          <Card className="max-w-6xl mx-auto mt-8 bg-white">
+          <Card id="programmatic-results" className="max-w-6xl mx-auto mt-8 bg-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5 text-primary" />

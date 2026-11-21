@@ -431,13 +431,18 @@ export function RadioPlanner() {
     radioStation: "",
     slots: 5
   });
-  useShareablePlan(formData, setFormData);
-
   const [showEstimates, setShowEstimates] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const estimatesRef = useRef<HTMLDivElement>(null);
   const howItWorksRef = useRef<HTMLDivElement>(null);
   const [selectedCity, setSelectedCity] = useState("");
+
+  useShareablePlan(formData, setFormData, () => {
+    setShowEstimates(true);
+    setTimeout(() => {
+      estimatesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

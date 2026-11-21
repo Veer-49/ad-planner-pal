@@ -1012,13 +1012,20 @@ export function DOOHPlanner() {
     targetAudience: "",
     specialPreferences: ""
   });
-  useShareablePlan(formData, setFormData);
-
   const [showEstimate, setShowEstimate] = useState(false);
   const [estimate, setEstimate] = useState<any>(null);
 
   const formRef = useRef<HTMLDivElement>(null);
   const estimateRef = useRef<HTMLDivElement>(null);
+
+  useShareablePlan(formData, setFormData, () => {
+    const calculatedEstimate = calculateDOOHEstimate(formData);
+    setEstimate(calculatedEstimate);
+    setShowEstimate(true);
+    setTimeout(() => {
+      estimateRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  });
 
   const handleNextStep = () => {
     if (currentStep < 3) {

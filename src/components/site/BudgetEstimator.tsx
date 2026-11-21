@@ -1009,7 +1009,6 @@ export function BudgetEstimator() {
     // Demographics
     ageGroup: "all" as string
   });
-  useShareablePlan(formData, setFormData);
 
   const [showResults, setShowResults] = useState(false);
   const [errors, setErrors] = useState({
@@ -1146,6 +1145,16 @@ export function BudgetEstimator() {
       };
     });
   }, [formData.budget, formData.mediaTypes, formData.locations, formData.ageGroup, formData.brandStage, formData.objective, formData.weeklyDuration, formData.monthlyDuration, budgetRanges]);
+
+  // Runs after a shared ?plan= link hydrates formData — budgetAllocation is
+  // already recomputed from the merged state at this point.
+  useShareablePlan(formData, setFormData, () => {
+    if (formData.mediaTypes.length === 0) return;
+    setShowResults(true);
+    setTimeout(() => {
+      document.getElementById("budget-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  });
 
   const handleMediaTypeChange = (media: MediaType, checked: boolean) => {
     setFormData(prev => {
@@ -1621,7 +1630,7 @@ export function BudgetEstimator() {
 
       {/* Results Section */}
       {showResults && (
-        <section>
+        <section id="budget-results">
           <div className="px-6 md:px-12 lg:px-16 py-4">
             <div className="max-w-6xl mx-auto">
             <div className="text-center mb-6">
