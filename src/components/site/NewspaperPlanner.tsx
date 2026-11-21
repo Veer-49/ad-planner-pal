@@ -1,3 +1,5 @@
+import { SharePlanButton } from "@/components/site/PlanTools";
+import { useShareablePlan } from "@/lib/sharePlan";
 import { useState, useEffect } from "react";
 import { Newspaper, ArrowRight, ArrowLeft, Check, Zap, Calendar, TrendingUp, Shield, Target, DollarSign, Phone, Users, Calculator, BarChart3, Award, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -125,6 +127,7 @@ export function NewspaperPlanner() {
     contactEmail: "",
     contactPhone: ""
   });
+  useShareablePlan(formData, setFormData);
 
   // Handle ad type changes with special logic
   const handleAdTypeChange = (value: string) => {
@@ -1039,6 +1042,7 @@ export function NewspaperPlanner() {
                   buttonText="Download PDF"
                   size="lg"
                 />
+                <SharePlanButton formData={formData} />
                 <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => { setCalculationResult(null); setCurrentStep(1); }}>Start Over</Button>
               </div>
             </div>

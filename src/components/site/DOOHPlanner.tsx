@@ -1,3 +1,5 @@
+import { SharePlanButton, ReversePlanner } from "@/components/site/PlanTools";
+import { useShareablePlan } from "@/lib/sharePlan";
 import { useState, useEffect, useRef } from "react";
 import { Monitor, TrendingUp, ArrowRight, ArrowLeft, ChevronRight, Target, BarChart3, Globe, Smartphone, Clock, Award, MapPin, Train, Building2, AlertCircle, User, Phone, Check } from "lucide-react";
 import toolDoohImage from "@/assets/tool-dooh.jpg";
@@ -1010,6 +1012,7 @@ export function DOOHPlanner() {
     targetAudience: "",
     specialPreferences: ""
   });
+  useShareablePlan(formData, setFormData);
 
   const [showEstimate, setShowEstimate] = useState(false);
   const [estimate, setEstimate] = useState<any>(null);
@@ -1603,6 +1606,8 @@ export function DOOHPlanner() {
                 buttonText="Download PDF"
                 size="lg"
               />
+              <SharePlanButton formData={formData} />
+              <div className="col-span-full w-full basis-full"><ReversePlanner cost={estimate?.estimatedCost || 0} metric={estimate?.estimatedReach || 0} metricLabel="Reach" /></div>
             </div>
           </div>
           </div>

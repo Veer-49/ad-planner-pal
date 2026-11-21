@@ -1,3 +1,5 @@
+import { SharePlanButton } from "@/components/site/PlanTools";
+import { useShareablePlan } from "@/lib/sharePlan";
 import { useState, useMemo } from "react";
 import { Calculator, Sparkles, Zap, BookOpen, HelpCircle, ArrowRight, ArrowLeft, Check, TrendingUp, Target, BarChart3, DollarSign, Users, Phone, Award, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -1007,6 +1009,7 @@ export function BudgetEstimator() {
     // Demographics
     ageGroup: "all" as string
   });
+  useShareablePlan(formData, setFormData);
 
   const [showResults, setShowResults] = useState(false);
   const [errors, setErrors] = useState({
@@ -1775,6 +1778,7 @@ export function BudgetEstimator() {
                   size="lg"
                   className="w-full"
                 />
+                <SharePlanButton formData={formData} />
               </div>
             </div>
           </div>
@@ -1999,4 +2003,4 @@ export function BudgetEstimator() {
       </section>
     </div>
   );
-}
+}

@@ -1,3 +1,5 @@
+import { SharePlanButton, ReversePlanner } from "@/components/site/PlanTools";
+import { useShareablePlan } from "@/lib/sharePlan";
 import { useState, useEffect, useRef } from "react";
 import { Radio, Play, Users, TrendingUp, ArrowRight, Check, Target, Zap, BarChart3, Shield, Globe, Clock, Award, MapPin, ArrowLeft, Phone } from "lucide-react";
 import toolRadioImage from "@/assets/tool-radio.jpg";
@@ -429,6 +431,7 @@ export function RadioPlanner() {
     radioStation: "",
     slots: 5
   });
+  useShareablePlan(formData, setFormData);
 
   const [showEstimates, setShowEstimates] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
@@ -826,6 +829,8 @@ export function RadioPlanner() {
                               size="lg"
                               className="flex-1"
                             />
+                            <SharePlanButton formData={formData} />
+                            <div className="col-span-full w-full basis-full"><ReversePlanner cost={costData.cost} metric={costData.impressions} metricLabel="Impressions" /></div>
                             <a href="tel:9004001000" className="flex-1">
                               <Button className="w-full" variant="outline">
                                 Call 9004001000 for Detailed Plan

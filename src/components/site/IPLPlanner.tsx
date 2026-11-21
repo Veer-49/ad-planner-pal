@@ -1,3 +1,5 @@
+import { SharePlanButton, ReversePlanner } from "@/components/site/PlanTools";
+import { useShareablePlan } from "@/lib/sharePlan";
 import { useState, useRef, useEffect } from "react";
 import { Monitor, Users, TrendingUp, ArrowRight, ArrowLeft, Check, Target, Globe, Smartphone, Tv, MapPin, Award, HelpCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -513,6 +515,7 @@ export function IPLPlanner() {
     targetTeams: [] as string[],
     mediaTypes: [] as string[]
   });
+  useShareablePlan(formData, setFormData);
 
   const [showEstimate, setShowEstimate] = useState(false);
   const [estimate, setEstimate] = useState<any>(null);
@@ -947,6 +950,8 @@ export function IPLPlanner() {
                         size="lg"
                         className="flex-1"
                       />
+                      <SharePlanButton formData={formData} />
+                      <div className="col-span-full w-full basis-full"><ReversePlanner cost={estimate?.estimatedBudget || 0} metric={estimate?.estimatedReach || 0} metricLabel="Reach" /></div>
                       <a href="tel:9004001000" className="flex-1">
                         <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
                           Call 9004001000 for Detailed Plan

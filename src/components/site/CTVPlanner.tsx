@@ -1,3 +1,5 @@
+import { SharePlanButton, ReversePlanner } from "@/components/site/PlanTools";
+import { useShareablePlan } from "@/lib/sharePlan";
 import { useState, useEffect, useRef } from "react";
 import { Play, Users, TrendingUp, ArrowRight, Check, Target, Zap, BarChart3, Globe, Smartphone, Monitor, Radio, ArrowLeft, Phone, Award } from "lucide-react";
 import toolCtvImage from "@/assets/tool-ctv.jpg";
@@ -514,6 +516,7 @@ export function CTVPlanner() {
     gender: "",
     duration: ""
   });
+  useShareablePlan(formData, setFormData);
 
   const [showEstimates, setShowEstimates] = useState(false);
   const [estimate, setEstimate] = useState<any>(null);
@@ -1008,6 +1011,8 @@ export function CTVPlanner() {
                           size="lg"
                           className="flex-1"
                         />
+                        <SharePlanButton formData={formData} />
+                        <div className="col-span-full w-full basis-full"><ReversePlanner cost={formData.budget[0]} metric={estimate?.estimatedImpressions || 0} metricLabel="Impressions" /></div>
                         <a href="tel:9004001000" className="flex-1">
                           <Button className="w-full" variant="outline">
                             Call 9004001000 for Detailed Plan

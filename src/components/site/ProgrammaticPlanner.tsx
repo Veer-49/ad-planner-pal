@@ -1,3 +1,5 @@
+import { SharePlanButton, ReversePlanner } from "@/components/site/PlanTools";
+import { useShareablePlan } from "@/lib/sharePlan";
 import { useState, useMemo, useEffect } from "react";
 import { Target, BarChart3, Zap, Check, HelpCircle, Brain, Clock, Monitor, Volume2, FileText, Play, User, Globe, TrendingUp, Phone, ArrowLeft } from "lucide-react";
 import toolProgrammaticImage from "@/assets/tool-programmatic.jpg";
@@ -146,6 +148,7 @@ export function ProgrammaticPlanner() {
     contextualKeywords: "",
     audienceSegments: [] as string[]
   });
+  useShareablePlan(formData, setFormData);
 
   const [showResults, setShowResults] = useState(false);
   const [results, setResults] = useState<CampaignEstimates | null>(null);
@@ -776,7 +779,7 @@ export function ProgrammaticPlanner() {
                 </p>
               </div>
 
-              <div className="mt-4 flex gap-4">
+              <div className="mt-4 flex flex-wrap gap-4">
                 <DownloadEstimatePdfButton
                   toolType="programmatic"
                   formData={{
@@ -788,6 +791,8 @@ export function ProgrammaticPlanner() {
                   size="lg"
                   className="flex-1"
                 />
+                <SharePlanButton formData={formData} />
+                <div className="col-span-full w-full basis-full"><ReversePlanner cost={formData.budget[0]} metric={results?.totalImpressions || 0} metricLabel="Impressions" /></div>
               </div>
             </CardContent>
           </Card>
