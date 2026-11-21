@@ -1064,9 +1064,9 @@ export function DOOHPlanner() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-4">
+              <h1 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-4">
                 Plan & Estimate Your DOOH Campaign in Minutes
-              </h2>
+              </h1>
               <p className="text-lg text-muted-foreground max-w-3xl mb-4">
                 SmartAds DOOH Planner lets you target by city, venue, screen type, and more—with expert tips at every step. Build data-driven outdoor campaigns that reach your audience where they live, work, and shop.
               </p>
@@ -1739,7 +1739,7 @@ export function DOOHPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <a href="#">
+        <a href="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
           </Button>

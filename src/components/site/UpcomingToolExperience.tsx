@@ -397,7 +397,7 @@ export function UpcomingToolExperience({ kind }: { kind: ToolKind }) {
       </section>
 
       <div className="border-t border-border bg-muted py-8 text-center">
-        <a href="#"><Button variant="outline"><ArrowLeft /> Back to All Tools</Button></a>
+        <a href="/"><Button variant="outline"><ArrowLeft /> Back to All Tools</Button></a>
       </div>
     </div>
   );

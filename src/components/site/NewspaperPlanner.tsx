@@ -435,9 +435,9 @@ export function NewspaperPlanner() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+              <h1 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
                 Plan & Estimate Your Newspaper Ad Campaign Instantly
-              </h2>
+              </h1>
               <p className="text-lg text-muted-foreground max-w-3xl mb-8">
                 SmartAds Newspaper Advertising Planner lets you compare options, understand formats, and get rate estimates—no guesswork.
               </p>
@@ -1564,7 +1564,7 @@ export function NewspaperPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <a href="#">
+        <a href="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
           </Button>

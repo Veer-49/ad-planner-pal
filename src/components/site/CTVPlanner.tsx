@@ -591,9 +591,9 @@ export function CTVPlanner() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+              <h1 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
                 Plan Your Connected TV Advertising Campaign with SmartAds
-              </h2>
+              </h1>
               <p className="text-lg text-muted-foreground max-w-3xl mb-4">
                 Create interactive, highly targeted CTV ad campaigns that engage viewers and drive real results across India's 300+ million connected TV audience.
               </p>
@@ -1420,7 +1420,7 @@ export function CTVPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <a href="#">
+        <a href="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
           </Button>

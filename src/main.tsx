@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
 import { Header } from "./components/site/Header";
 import { Footer } from "./components/site/Footer";
@@ -13,6 +13,7 @@ import { RadioPlanner } from "./components/site/RadioPlanner";
 import { TVPlanner } from "./components/site/TVPlanner";
 import { UpcomingToolExperience } from "./components/site/UpcomingToolExperience";
 import { Seo } from "./components/site/Seo";
+import { installLinkInterceptor, upgradeLegacyHash, useSlug } from "./lib/router";
 import "./styles.css";
 
 const TOOLS_MAP: Record<string, React.ComponentType> = {
@@ -30,26 +31,12 @@ const TOOLS_MAP: Record<string, React.ComponentType> = {
 };
 
 function App() {
-  const [activeTool, setActiveTool] = useState<string>("");
-
-  useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.replace("#", "").split("?")[0];
-      setActiveTool(hash);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    handleHash();
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
-
-  // If on homepage or tool slug doesn't exist, render HomePage
+  const activeTool = useSlug();
   const ActiveComponent = TOOLS_MAP[activeTool];
 
   return (
     <div className="min-h-screen bg-background flex flex-col justify-between">
-      <Seo slug={activeTool} />
+      <Seo slug={ActiveComponent ? activeTool : ""} />
       <Header activeTool={activeTool} />
       <main className="flex-1">
         {ActiveComponent ? <ActiveComponent /> : <HomePage />}
@@ -58,6 +45,9 @@ function App() {
     </div>
   );
 }
+
+upgradeLegacyHash();
+installLinkInterceptor();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

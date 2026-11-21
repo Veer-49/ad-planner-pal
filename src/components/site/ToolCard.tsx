@@ -13,7 +13,7 @@ export function ToolCard({ tool, index }: { tool: Tool; index?: number }) {
   const Icon = tool.icon;
   return (
     <a
-      href={`#${tool.slug}`}
+      href={`/${tool.slug}`}
       className="group relative flex flex-col rounded-lg border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
     >
       <div

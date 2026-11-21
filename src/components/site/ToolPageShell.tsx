@@ -45,7 +45,7 @@ export function ToolPageShell({ name, category, description, icon: Icon, childre
       </section>
 
       <div className="mx-auto max-w-7xl px-4 pb-16 text-center">
-        <a href="#">
+        <a href="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
           </Button>

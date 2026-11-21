@@ -1057,7 +1057,7 @@ export function ProgrammaticPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <a href="#">
+        <a href="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
           </Button>

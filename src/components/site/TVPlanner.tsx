@@ -304,9 +304,9 @@ export function TVPlanner() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <h2 className="font-display text-[32px] md:text-[40px] tracking-tight text-foreground mb-6">
+              <h1 className="font-display text-[32px] md:text-[40px] tracking-tight text-foreground mb-6">
                 Master Indian TV Advertising Formats
-              </h2>
+              </h1>
               <p className="text-[15px] text-muted-foreground max-w-3xl mb-8">
                 Television in India offers a complex ecosystem of advertising formats beyond the standard commercial. From aggressive "L-Bands" to subtle "Laptop Branding," use this interactive guide to visualize and understand every format available.
               </p>
@@ -653,7 +653,7 @@ export function TVPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <a href="#">
+        <a href="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
           </Button>

@@ -109,7 +109,7 @@ export function Footer() {
 
               <ul className="space-y-[6px] text-[15px] leading-[1.45]">
                 <li>
-                  <a href="#" className="hover:text-[#ff1e2d]">
+                  <a href="/sitemap.xml" className="hover:text-[#ff1e2d]">
                     Sitemap
                   </a>
                 </li>

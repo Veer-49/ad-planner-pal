@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSlug } from "@/lib/router";
 import { Menu, X, Phone, Search, LogIn, Heart } from "lucide-react";
 import { TOOLS, getTool } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
@@ -34,19 +35,13 @@ const SERVICE_NAV = [
 
 export function Header({ activeTool: initialTool }: { activeTool?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [currentTool, setCurrentTool] = useState(initialTool || "");
+  const routeSlug = useSlug();
+  const currentTool = routeSlug || initialTool || "";
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.replace("#", "").split("?")[0];
-      setCurrentTool(hash);
-      setMobileOpen(false);
-    };
-    handleHash();
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
+    setMobileOpen(false);
+  }, [routeSlug]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -63,7 +58,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-smartads-blue shadow-sm">
       {/* Top Header Bar */}
       <div className="mx-auto flex min-h-[95px] max-w-7xl items-center justify-between gap-6 px-4 lg:px-6">
-        <a href="#" aria-label="SmartAds home" className="flex w-[195px] shrink-0 items-center">
+        <a href="/" aria-label="SmartAds home" className="flex w-[195px] shrink-0 items-center">
           <img
             src="https://smartads.in/smartadslogo.png"
             alt="SmartAds"
@@ -149,7 +144,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
             <p className="px-3 py-1 text-xs font-bold uppercase text-muted-foreground">Planning tools</p>
             <div className="grid gap-1">
               {TOOLS.map((tool) => (
-                <a key={tool.slug} href={`#${tool.slug}`} className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+                <a key={tool.slug} href={`/${tool.slug}`} className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted">
                   {tool.name}
                 </a>
               ))}

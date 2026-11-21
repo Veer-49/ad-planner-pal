@@ -623,9 +623,9 @@ export function IPLPlanner() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <h2 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
+              <h1 className="font-display text-4xl md:text-5xl tracking-tight text-foreground mb-6">
                 SmartAds IPL Advertising Budget Calculator
-              </h2>
+              </h1>
               <p className="text-lg text-muted-foreground max-w-3xl mb-4">
                 Plan Your IPL Media Campaign with Precision—Instantly Get Customized Budgets and Media Plans
               </p>
@@ -1350,7 +1350,7 @@ export function IPLPlanner() {
 
       {/* Back to All Tools */}
       <section className="text-center py-4">
-        <a href="#">
+        <a href="/">
           <Button variant="outline" className="gap-2">
             Back to All Tools <ArrowLeft className="h-4 w-4" />
           </Button>

@@ -11,3 +11,6 @@
 
 - Shared estimate PDFs paginate measured DOM blocks before rendering each page, keeping cards intact and repeating headers for oversized tables; screenshot slicing cannot honor page-break rules.
 - Shared CardContent uses equal vertical padding when it is the card's only child; suppress top padding only after CardHeader to avoid duplicate spacing.
+
+- SEO lives in src/lib/seo-data.ts; vite-plugins/seo-prerender.ts prerenders per-tool pages and sitemap at build — edit SEO there, not index.html.
+- Tools use real paths (/ctv-planner) via src/lib/router.ts; old #hash links auto-upgrade.
