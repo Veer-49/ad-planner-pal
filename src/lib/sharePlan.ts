@@ -49,7 +49,8 @@ export function mergePlan<T extends Record<string, unknown>>(base: T, incoming: 
 
 export function buildShareUrl(data: Record<string, unknown>): string {
   const url = new URL(window.location.href);
-  url.hash = "";
+  // Keep the hash — it is the app's route (e.g. #ctv-planner). Clearing it
+  // would drop the recipient on the homepage instead of the planner.
   const encoded = encodePlan(data);
   if (encoded && encoded !== encodePlan({})) url.searchParams.set(PARAM, encoded);
   else url.searchParams.delete(PARAM);
@@ -60,18 +61,35 @@ export function buildShareUrl(data: Record<string, unknown>): string {
 export function useShareablePlan<T extends Record<string, unknown>>(
   formData: T,
   setFormData: (updater: (prev: T) => T) => void,
+  onHydrated?: () => void,
 ) {
-  const restored = useRef(false);
+  const didInit = useRef(false);
+  // Holds the pre-hydration formData reference while a ?plan= restore is pending,
+  // so the writer cannot run against stale state and strip the param.
+  const pendingHydration = useRef<T | null>(null);
+
+  // 1. First mount: read URL and populate all form fields
   useEffect(() => {
-    if (restored.current) return;
-    restored.current = true;
+    if (didInit.current) return;
+    didInit.current = true;
     const raw = new URLSearchParams(window.location.search).get(PARAM);
     const data = raw ? decodePlan(raw) : null;
-    if (data) setFormData((prev) => mergePlan(prev, data));
+    if (data) {
+      pendingHydration.current = formData;
+      setFormData((prev) => mergePlan(prev, data));
+      onHydrated?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [setFormData]);
 
+  // 2. Only write to URL after hydration is completely finished
   useEffect(() => {
-    if (!restored.current) return;
+    if (pendingHydration.current) {
+      // mergePlan always returns a new object, so a changed reference means
+      // the hydrated state has been applied and is safe to serialize.
+      if (formData === pendingHydration.current) return;
+      pendingHydration.current = null;
+    }
     const next = buildShareUrl(formData);
     if (next !== window.location.href) window.history.replaceState(window.history.state, "", next);
   }, [formData]);
