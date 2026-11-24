@@ -133,7 +133,13 @@ export function NewspaperPlanner() {
     setTimeout(() => {
       document.getElementById("newspaper-estimate")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 100);
-  });
+  }, [
+    {
+      key: "currentStep",
+      value: currentStep > 1 ? currentStep : undefined,
+      apply: (v) => { if (typeof v === "number" && v >= 1 && v <= 3) setCurrentStep(v); },
+    },
+  ]);
 
   // Handle ad type changes with special logic
   const handleAdTypeChange = (value: string) => {
@@ -1048,7 +1054,7 @@ export function NewspaperPlanner() {
                   buttonText="Download PDF"
                   size="lg"
                 />
-                <SharePlanButton formData={formData} />
+                <SharePlanButton formData={formData} extra={currentStep > 1 ? { currentStep } : undefined} />
                 <Button className="bg-red-600 hover:bg-red-700 text-white" onClick={() => { setCalculationResult(null); setCurrentStep(1); }}>Start Over</Button>
               </div>
             </div>

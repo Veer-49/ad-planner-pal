@@ -1025,7 +1025,13 @@ export function DOOHPlanner() {
     setTimeout(() => {
       estimateRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 100);
-  });
+  }, [
+    {
+      key: "currentStep",
+      value: currentStep > 1 ? currentStep : undefined,
+      apply: (v) => { if (typeof v === "number" && v >= 1 && v <= 3) setCurrentStep(v); },
+    },
+  ]);
 
   const handleNextStep = () => {
     if (currentStep < 3) {
@@ -1613,7 +1619,7 @@ export function DOOHPlanner() {
                 buttonText="Download PDF"
                 size="lg"
               />
-              <SharePlanButton formData={formData} />
+              <SharePlanButton formData={formData} extra={currentStep > 1 ? { currentStep } : undefined} />
               <div className="col-span-full w-full basis-full"><ReversePlanner cost={estimate?.estimatedCost || 0} metric={estimate?.estimatedReach || 0} metricLabel="Reach" /></div>
             </div>
           </div>

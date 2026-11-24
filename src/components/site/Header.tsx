@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useSlug } from "@/lib/router";
+import { useEffect, useRef, useState } from "react";
+import { useSlug, navigate } from "@/lib/router";
 import { Menu, X, Phone, Search, LogIn, Heart } from "lucide-react";
 import { TOOLS, getTool } from "@/lib/tools";
 import { ContactModal } from "@/components/site/ContactModal";
@@ -38,6 +38,41 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
   const routeSlug = useSlug();
   const currentTool = routeSlug || initialTool || "";
   const [isScrolled, setIsScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const searchResults = searchQuery.trim()
+    ? TOOLS.filter((t) => {
+        const q = searchQuery.trim().toLowerCase();
+        return (
+          t.name.toLowerCase().includes(q) ||
+          t.description.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q) ||
+          t.type.toLowerCase().includes(q) ||
+          t.slug.replace(/-/g, " ").includes(q)
+        );
+      }).slice(0, 8)
+    : TOOLS.slice(0, 6);
+
+  const goToTool = (slug: string) => {
+    setSearchOpen(false);
+    setSearchQuery("");
+    navigate(`/${slug}`);
+  };
+
+  useEffect(() => {
+    if (searchOpen) searchInputRef.current?.focus();
+  }, [searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -58,7 +93,7 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-smartads-blue shadow-sm">
       {/* Top Header Bar */}
       <div className="mx-auto flex min-h-[95px] max-w-7xl items-center justify-between gap-6 px-4 lg:px-6">
-        <a href="/" aria-label="SmartAds home" className="flex w-[195px] shrink-0 items-center">
+        <a href="https://smartads.in/" aria-label="SmartAds home" className="flex w-[195px] shrink-0 items-center">
           <img
             src="https://smartads.in/smartadslogo.png"
             alt="SmartAds"
@@ -80,9 +115,15 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
 
         <div className="flex h-[81px] items-center justify-end gap-3 bg-[#ADC9DA] px-8 lg:gap-4 lg:px-8">
           {/* Search Icon */}
-          <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white">
+          <button
+            type="button"
+            onClick={() => setSearchOpen((open) => !open)}
+            aria-label="Search tools"
+            aria-expanded={searchOpen}
+            className={`flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white transition-colors ${searchOpen ? "ring-2 ring-primary" : ""}`}
+          >
             <Search className="h-5 w-5 text-smartads-blue" />
-          </div>
+          </button>
 
           {/* Phone Number */}
           <a
@@ -95,12 +136,16 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
           </a>
 
           {/* Login Icon + Text */}
-          <div className="hidden items-center gap-2 md:flex">
-            <div className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white">
+          <a
+            href="https://smartads.in/"
+            aria-label="Go to SmartAds home page"
+            className="hidden items-center gap-2 md:flex"
+          >
+            <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white">
               <LogIn className="h-5 w-5 text-smartads-blue" />
-            </div>
+            </span>
             <span className="text-[13px] font-bold text-white">LOGIN</span>
-          </div>
+          </a>
 
           {/* Heart Icon */}
           <div className="hidden h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[11px] bg-white md:flex">
@@ -130,6 +175,55 @@ export function Header({ activeTool: initialTool }: { activeTool?: string }) {
           </button>
         </div>
       </div>
+
+      {/* Tool Search Dropdown */}
+      {searchOpen && (
+        <div className="border-t border-border bg-background shadow-lg">
+          <div className="mx-auto max-w-7xl px-4 py-4 lg:px-6">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && searchResults[0]) goToTool(searchResults[0].slug);
+                }}
+                placeholder="Search planning tools — e.g. TV, radio, budget, newspaper"
+                className="w-full rounded-md border border-border bg-card py-3 pl-10 pr-4 text-sm shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </div>
+            <ul className="mt-3 grid gap-1 sm:grid-cols-2 lg:grid-cols-3" role="listbox" aria-label="Planning tools">
+              {searchResults.length === 0 ? (
+                <li className="px-3 py-2 text-sm text-muted-foreground">No tools match “{searchQuery}”.</li>
+              ) : (
+                searchResults.map((tool) => {
+                  const Icon = tool.icon;
+                  return (
+                    <li key={tool.slug}>
+                      <button
+                        type="button"
+                        onClick={() => goToTool(tool.slug)}
+                        className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left transition-colors hover:bg-muted"
+                      >
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-secondary text-smartads-blue-dark">
+                          <Icon className="h-4 w-4" strokeWidth={1.75} />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold text-foreground">{tool.name}</span>
+                          <span className="block truncate text-xs text-muted-foreground">{tool.category} · {tool.type}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })
+              )}
+            </ul>
+            <p className="mt-2 px-1 text-xs text-muted-foreground">Press Enter for the top match · Esc to close</p>
+          </div>
+        </div>
+      )}
 
       {mobileOpen && (
         <nav id="mobile-navigation" aria-label="Mobile navigation" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background px-4 py-3 lg:hidden">

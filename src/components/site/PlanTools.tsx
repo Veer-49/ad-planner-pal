@@ -8,10 +8,10 @@ import { reverseFromBudget, reverseFromGoal } from "@/lib/reversePlan";
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const num = (n: number) => Math.round(n).toLocaleString("en-IN");
 
-export function SharePlanButton({ formData, className = "" }: { formData: Record<string, unknown>; className?: string }) {
+export function SharePlanButton({ formData, extra, className = "" }: { formData: Record<string, unknown>; extra?: Record<string, unknown>; className?: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    const url = buildShareUrl(formData);
+    const url = buildShareUrl({ ...formData, ...extra });
     try {
       await navigator.clipboard.writeText(url);
     } catch {
